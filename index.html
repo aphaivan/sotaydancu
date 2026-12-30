@@ -238,14 +238,38 @@
     .kpi-jade .kpi-value  { color: #146E61; }
     .kpi-sky .kpi-value   { color: #1D5A8A; }
 
-    /* Category Pills */
+    /* Category Pills (3 grouped columns) */
     .cat-pill-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
-    @media (min-width: 640px) { .cat-pill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .cat-pill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 768px) { .cat-pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1040px) { .cat-pill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    .cat-group {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cat-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
     .cat-pill {
       display: flex;
@@ -1270,34 +1294,58 @@ function doPost(e) {
       function renderCategoryPills() {
         const list = state.records, total = list.length;
         const countBy = fn => list.filter(fn).length;
-        const items = [
-          { name: 'Hộ rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ rõ'), type: 'cat', val: 'Hộ rõ', dot: '#0F6A4A', bg: '#E6F5EF', color: '#0F6A4A' },
-          { name: 'Hộ không rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ không rõ'), type: 'cat', val: 'Hộ không rõ', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' },
-          { name: 'Còn ở', count: countBy(r => isActive(r['Còn ở'])), type: 'st', val: 'Còn ở', dot: '#1B8A7A', bg: '#E6F4F2', color: '#146E61' },
-          { name: 'Vắng mặt', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('vắng')), type: 'st', val: 'Vắng mặt', dot: '#C47A12', bg: '#FDF3E1', color: '#9A5B06' },
-          { name: 'Bán nhà', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('bán nhà')), type: 'st', val: 'Bán nhà', dot: '#5B3E96', bg: '#F2EEFB', color: '#5B3E96' },
-          { name: 'Nước ngoài', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('nước ngoài')), type: 'st', val: 'Nước ngoài', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
-          { name: 'Chết', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('chết')), type: 'st', val: 'Chết', dot: '#5F707A', bg: '#EEF2F5', color: '#495A65' },
-          { name: 'Tổng Nam', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nam'), type: 'gen', val: 'Nam', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
-          { name: 'Tổng Nữ', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ'), type: 'gen', val: 'Nữ', dot: '#9B2C5E', bg: '#FBEDF3', color: '#9B2C5E' },
-          { name: 'Dưới 16 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a < 16; }), type: 'age', val: 'u16', dot: '#0284C7', bg: '#F0F9FF', color: '#075985' },
-          { name: 'Từ 18–27 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a >= 18 && a <= 27; }), type: 'age', val: '18_27', dot: '#0F6A4A', bg: '#ECFDF5', color: '#0F6A4A' },
-          { name: 'Trên 60 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 60; }), type: 'age', val: 'o60', dot: '#9C4210', bg: '#FEF0E6', color: '#9C4210' },
-          { name: 'Trên 75 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 75; }), type: 'age', val: 'o75', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' }
+
+        const groups = [
+          {
+            title: 'Quản lý hộ & Giới tính',
+            items: [
+              { name: 'Hộ rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ rõ'), type: 'cat', val: 'Hộ rõ', dot: '#0F6A4A', bg: '#E6F5EF', color: '#0F6A4A' },
+              { name: 'Hộ không rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ không rõ'), type: 'cat', val: 'Hộ không rõ', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' },
+              { name: 'Tổng Nam', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nam'), type: 'gen', val: 'Nam', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
+              { name: 'Tổng Nữ', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ'), type: 'gen', val: 'Nữ', dot: '#9B2C5E', bg: '#FBEDF3', color: '#9B2C5E' }
+            ]
+          },
+          {
+            title: 'Tình trạng cư trú',
+            items: [
+              { name: 'Còn ở', count: countBy(r => isActive(r['Còn ở'])), type: 'st', val: 'Còn ở', dot: '#1B8A7A', bg: '#E6F4F2', color: '#146E61' },
+              { name: 'Vắng mặt', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('vắng')), type: 'st', val: 'Vắng mặt', dot: '#C47A12', bg: '#FDF3E1', color: '#9A5B06' },
+              { name: 'Bán nhà', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('bán nhà')), type: 'st', val: 'Bán nhà', dot: '#5B3E96', bg: '#F2EEFB', color: '#5B3E96' },
+              { name: 'Nước ngoài', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('nước ngoài')), type: 'st', val: 'Nước ngoài', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
+              { name: 'Chết', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('chết')), type: 'st', val: 'Chết', dot: '#5F707A', bg: '#EEF2F5', color: '#495A65' }
+            ]
+          },
+          {
+            title: 'Quản lý độ tuổi',
+            items: [
+              { name: 'Dưới 16 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a < 16; }), type: 'age', val: 'u16', dot: '#0284C7', bg: '#F0F9FF', color: '#075985' },
+              { name: 'Từ 18–27 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a >= 18 && a <= 27; }), type: 'age', val: '18_27', dot: '#0F6A4A', bg: '#ECFDF5', color: '#0F6A4A' },
+              { name: 'Trên 60 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 60; }), type: 'age', val: 'o60', dot: '#9C4210', bg: '#FEF0E6', color: '#9C4210' },
+              { name: 'Trên 75 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 75; }), type: 'age', val: 'o75', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' }
+            ]
+          }
         ];
-        $('categoryPillGrid').innerHTML = items.map(it => {
-          const pct = total ? ((it.count * 100) / total).toFixed(1) : '0.0';
-          return `<button type="button" class="cat-pill" data-filter-type="${it.type}" data-filter-val="${esc(it.val)}" style="background:${it.bg}; border-color:${it.dot}33;">
-            <div class="cat-pill-left">
-              <div class="cat-pill-top">
-                <span class="cat-pill-dot" style="background:${it.dot};"></span>
-                <span class="cat-pill-name">${esc(it.name)}</span>
-              </div>
-              <div class="cat-pill-pct">${pct}% nhân khẩu</div>
+
+        $('categoryPillGrid').innerHTML = groups.map(g => `
+          <div class="cat-group">
+            <div class="cat-group-title">${esc(g.title)}</div>
+            <div class="cat-group-list">
+              ${g.items.map(it => {
+                const pct = total ? ((it.count * 100) / total).toFixed(1) : '0.0';
+                return `<button type="button" class="cat-pill" data-filter-type="${it.type}" data-filter-val="${esc(it.val)}" style="background:${it.bg}; border-color:${it.dot}33;">
+                  <div class="cat-pill-left">
+                    <div class="cat-pill-top">
+                      <span class="cat-pill-dot" style="background:${it.dot};"></span>
+                      <span class="cat-pill-name">${esc(it.name)}</span>
+                    </div>
+                    <div class="cat-pill-pct">${pct}% nhân khẩu</div>
+                  </div>
+                  <span class="cat-pill-count" style="color:${it.color};">${it.count.toLocaleString('vi-VN')}</span>
+                </button>`;
+              }).join('')}
             </div>
-            <span class="cat-pill-count" style="color:${it.color};">${it.count.toLocaleString('vi-VN')}</span>
-          </button>`;
-        }).join('');
+          </div>
+        `).join('');
       }
 
       function renderKPIs() {
