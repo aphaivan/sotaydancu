@@ -642,6 +642,7 @@
       white-space: nowrap;
     }
     tbody tr:hover { background: #F4F8FE; }
+    tbody tr[data-view-hh] { cursor: pointer; }
     tbody td { padding: 12px 14px; }
     .cell-name { font-weight: 700; color: var(--navy); }
     .cell-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
@@ -1132,7 +1133,7 @@
           <div class="page-header">
             <div>
               <h2 class="page-title">Danh sách dân cư</h2>
-              <p class="page-subtitle">Tra cứu, lọc, thêm, sửa và xuất dữ liệu nhân khẩu</p>
+              <p class="page-subtitle">Hiển thị theo chủ hộ — bấm vào hộ hoặc nút Xem cả hộ để xem toàn bộ thành viên</p>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-outline btn-sm" id="btnImportCsv">Nhập CSV</button>
@@ -1216,12 +1217,12 @@
               <table>
                 <thead>
                   <tr>
-                    <th style="width:76px;">STT / Hộ</th>
-                    <th style="min-width:210px;">Thông tin nhân khẩu</th>
-                    <th style="min-width:200px;">Hộ &amp; Gia đình</th>
+                    <th style="width:92px;">STT / Hộ</th>
+                    <th style="min-width:220px;">Chủ hộ</th>
+                    <th style="min-width:190px;">Thành viên &amp; Y tế</th>
                     <th style="min-width:230px;">Địa chỉ cư trú</th>
-                    <th style="min-width:190px;">Trạng thái &amp; Ghi chú</th>
-                    <th style="text-align:right; width:136px;">Thao tác</th>
+                    <th style="min-width:180px;">Trạng thái &amp; Phân loại</th>
+                    <th style="text-align:right; width:146px;">Thao tác</th>
                   </tr>
                 </thead>
                 <tbody id="tableBody"></tbody>
@@ -1937,18 +1938,48 @@ function doPost(e) {
         } else {
           bar.classList.add('hidden');
         }
-        const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+        const hhList = getFilteredHouseholdGroups();
+        const tp = Math.max(1, Math.ceil(hhList.length / PAGE_SIZE));
         if (state.page > tp) state.page = tp;
-        renderResidents();
+        renderResidents(hhList);
       }
 
-      function renderResidents() {
+      function getFilteredHouseholdGroups() {
+        const allGroups = buildHouseholdGroups();
+        const matchedKeys = new Map();
+        state.filtered.forEach(r => {
+          const k = getHouseholdKey(r);
+          matchedKeys.set(k, (matchedKeys.get(k) || 0) + 1);
+        });
+        const result = [];
+        allGroups.forEach((g, key) => {
+          const matchedCount = matchedKeys.get(key) || 0;
+          if (!matchedCount) return;
+          const headNorm = g.chuHo.trim().toLowerCase();
+          const headRecord = g.members.find(m => g.chuHo !== 'Chưa ghi tên' && String(m['Họ và tên'] || '').trim().toLowerCase() === headNorm) || g.members[0];
+          const activeCount = g.members.filter(m => isActive(m['Còn ở'])).length;
+          const bhytCount = g.members.filter(m => isYes(m['BHYT'])).length;
+          const healthCount = g.members.filter(m => isYes(m['Khám sức khỏe'])).length;
+          result.push({
+            ...g,
+            allCount: g.members.length,
+            matchedCount,
+            headRecord,
+            activeCount,
+            bhytCount,
+            healthCount
+          });
+        });
+        return result;
+      }
+
+      function renderResidents(hhListInput) {
         const tbody = $('tableBody'), mobile = $('mobileList'), empty = $('emptyBox');
         tbody.innerHTML = ''; mobile.innerHTML = '';
 
         if (state.records.length === 0) {
           empty.classList.remove('hidden');
-          $('pageInfo').textContent = '0 kết quả';
+          $('pageInfo').textContent = '0 hộ gia đình';
           $('pageNumber').textContent = '1 / 1';
           $('btnPrevPage').disabled = true;
           $('btnNextPage').disabled = true;
@@ -1956,49 +1987,56 @@ function doPost(e) {
         }
         empty.classList.add('hidden');
 
-        const total = state.filtered.length;
+        const hhList = Array.isArray(hhListInput) ? hhListInput : getFilteredHouseholdGroups();
+        const total = hhList.length;
         const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
         const start = (state.page - 1) * PAGE_SIZE;
-        const slice = state.filtered.slice(start, start + PAGE_SIZE);
+        const slice = hhList.slice(start, start + PAGE_SIZE);
+        const isFiltering = state.filtered.length < state.records.length;
 
         if (slice.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:26px; color:var(--text-muted);">Không tìm thấy nhân khẩu phù hợp.</td></tr>';
-          mobile.innerHTML = '<div class="empty-state" style="padding:20px;"><p>Không tìm thấy nhân khẩu phù hợp.</p></div>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:26px; color:var(--text-muted);">Không tìm thấy hộ gia đình phù hợp.</td></tr>';
+          mobile.innerHTML = '<div class="empty-state" style="padding:20px;"><p>Không tìm thấy hộ gia đình phù hợp.</p></div>';
         } else {
-          slice.forEach((r, idx) => {
-            const stt = r['STT'] || (start + idx + 1);
-            const bhyt = isYes(r['BHYT']), health = isYes(r['Khám sức khỏe']);
+          slice.forEach((g, idx) => {
+            const r = g.headRecord || {};
+            const rowNum = start + idx + 1;
             const cat = getCategoryMeta(r['Phân loại']);
             const stCls = getStatusBadge(r['Còn ở']);
             const genCls = String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ' ? 'b-pink' : 'b-blue';
-
-            const noteParts = [r['Ghi chú'], r['Ghi nhận thêm']].filter(v => String(v || '').trim());
-            const noteText = noteParts.join(' • ');
-            const permAddr = r['Nơi thường trú'] || '—';
-            const currAddr = r['Nơi ở hiện tại'] || '—';
+            const permAddr = g.addr || r['Nơi thường trú'] || '—';
+            const currAddr = g.currAddr || r['Nơi ở hiện tại'] || '—';
             const sameAddr = permAddr.trim().toLowerCase() === currAddr.trim().toLowerCase();
+            const matchBadge = isFiltering && g.matchedCount < g.allCount
+              ? `<span class="badge b-warn">${g.matchedCount} khớp lọc</span>`
+              : '';
 
             const tr = document.createElement('tr');
+            tr.dataset.viewHh = g.key;
             tr.innerHTML = `
               <td>
-                <div style="font-weight:700; color:var(--primary);">#${esc(stt)}</div>
-                <div class="info-line"><span class="k">Hộ:</span> <button type="button" class="hh-link" data-view-hh="${esc(getHouseholdKey(r))}" title="Bấm để xem cả hộ">${esc(r['STT hộ'] || '—')}</button></div>
-                <div class="info-line"><span class="k">Tổ:</span> ${esc(r['Tổ'] || '—')}</div>
+                <div style="font-weight:700; color:var(--primary);">#${rowNum}</div>
+                <div class="info-line"><span class="k">Hộ:</span> <strong>${esc(g.sttHo)}</strong></div>
+                <div class="info-line"><span class="k">Tổ:</span> ${esc(g.to)}</div>
               </td>
               <td>
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span class="cell-name">${esc(r['Họ và tên'] || '—')}</span>
-                  <span class="badge ${genCls}">${esc(r['Giới tính'] || '—')}</span>
+                  <button type="button" class="hh-link" style="font-size:0.93rem; font-weight:700;" data-view-hh="${esc(g.key)}">${esc(g.chuHo)}</button>
+                  <span class="hh-head-badge">Chủ hộ</span>
                 </div>
-                <div class="info-line"><span class="k">NS:</span> ${esc(r['Ngày sinh'] || '—')}</div>
-                <div class="info-line"><span class="k">CCCD:</span> ${esc(r['Số ĐDCN/ CCCD/ CMND'] || '—')}</div>
+                <div class="info-line"><span class="k">NS:</span> ${esc(r['Ngày sinh'] || '—')} • <span class="badge ${genCls}">${esc(r['Giới tính'] || '—')}</span></div>
                 <div class="info-line"><span class="k">SĐT:</span> ${esc(r['SĐT'] || '—')}</div>
               </td>
               <td>
-                <div class="info-line" style="margin-top:0;"><span class="k">Chủ hộ:</span> <button type="button" class="hh-link" data-view-hh="${esc(getHouseholdKey(r))}" title="Bấm để xem cả hộ">${esc(r['Họ và tên chủ hộ'] || '—')}</button></div>
-                <div class="info-line"><span class="k">HST:</span> ${esc(r['HST'] || '—')}</div>
-                <div class="info-line"><span class="k">Cha:</span> ${esc(r['Họ tên cha'] || '—')}</div>
-                <div class="info-line"><span class="k">Mẹ:</span> ${esc(r['Họ tên mẹ'] || '—')}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="badge b-blue">${g.allCount} người</span>
+                  <span class="badge b-ok">${g.activeCount} còn ở</span>
+                  ${matchBadge}
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
+                  <span class="badge b-sky">BHYT: ${g.bhytCount}/${g.allCount}</span>
+                  <span class="badge b-plum">KSK: ${g.healthCount}/${g.allCount}</span>
+                </div>
               </td>
               <td>
                 <div class="info-line" style="margin-top:0;"><span class="k">Thường trú:</span> ${esc(permAddr)}</div>
@@ -2009,61 +2047,49 @@ function doPost(e) {
                   <span class="badge ${stCls}">${esc(r['Còn ở'] || '—')}</span>
                   ${r['Phân loại'] ? `<span class="badge ${cat.badge}">${esc(r['Phân loại'])}</span>` : ''}
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
-                  <span class="badge ${bhyt ? 'b-sky' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
-                  <span class="badge ${health ? 'b-ok' : 'b-muted'}">${health ? 'KSK: Có' : 'KSK: Chưa'}</span>
-                </div>
-                ${noteText ? `<div class="info-note">${esc(noteText)}</div>` : ''}
+                ${r['HST'] ? `<div class="info-line" style="margin-top:4px;"><span class="k">HST:</span> ${esc(r['HST'])}</div>` : ''}
               </td>
               <td style="text-align:right; white-space:nowrap;">
-                <button type="button" class="btn-icon" data-action="view" data-id="${esc(r._id)}">Xem</button>
-                <button type="button" class="btn-icon" data-action="edit" data-id="${esc(r._id)}">Sửa</button>
-                <button type="button" class="btn-icon del" data-action="delete" data-id="${esc(r._id)}">Xóa</button>
+                <button type="button" class="btn btn-primary btn-sm" data-view-hh="${esc(g.key)}">Xem cả hộ (${g.allCount})</button>
               </td>`;
             tbody.appendChild(tr);
 
             const card = document.createElement('div');
             card.className = 'resident-card ' + cat.card;
+            card.dataset.viewHh = g.key;
+            card.style.cursor = 'pointer';
             card.innerHTML = `
               <div class="resident-card-top">
                 <div>
-                  <div class="cell-name">${esc(r['Họ và tên'] || '—')}</div>
-                  <div class="cell-sub">STT #${esc(stt)} • <button type="button" class="hh-link" data-view-hh="${esc(getHouseholdKey(r))}">Hộ ${esc(r['STT hộ'] || '—')}</button> • Tổ ${esc(r['Tổ'] || '—')}</div>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="cell-name">${esc(g.chuHo)}</span>
+                    <span class="hh-head-badge">Chủ hộ</span>
+                  </div>
+                  <div class="cell-sub">Hộ ${esc(g.sttHo)} • Tổ ${esc(g.to)} • <strong>${g.allCount} thành viên</strong></div>
                 </div>
                 <span class="badge ${stCls}">${esc(r['Còn ở'] || '—')}</span>
               </div>
-              <div class="card-block card-block-grid">
-                <div><span class="k">Ngày sinh / GT</span>${esc(r['Ngày sinh'] || '—')} <span class="badge ${genCls}">${esc(r['Giới tính'] || '—')}</span></div>
-                <div><span class="k">SĐT</span>${esc(r['SĐT'] || '—')}</div>
-                <div style="grid-column:1 / -1;"><span class="k">Số ĐDCN / CCCD</span>${esc(r['Số ĐDCN/ CCCD/ CMND'] || '—')}</div>
-              </div>
-              <div class="card-block card-block-grid">
-                <div><span class="k">Chủ hộ</span><button type="button" class="hh-link" data-view-hh="${esc(getHouseholdKey(r))}">${esc(r['Họ và tên chủ hộ'] || '—')}</button></div>
-                <div><span class="k">HST</span>${esc(r['HST'] || '—')}</div>
-                <div><span class="k">Cha</span>${esc(r['Họ tên cha'] || '—')}</div>
-                <div><span class="k">Mẹ</span>${esc(r['Họ tên mẹ'] || '—')}</div>
+              <div class="card-block">
+                <div class="action-group">
+                  <span class="badge b-blue">${g.allCount} người</span>
+                  <span class="badge b-ok">${g.activeCount} còn ở</span>
+                  <span class="badge b-sky">BHYT: ${g.bhytCount}/${g.allCount}</span>
+                  <span class="badge b-plum">KSK: ${g.healthCount}/${g.allCount}</span>
+                  ${matchBadge}
+                </div>
               </div>
               <div class="card-block">
                 <div class="info-line" style="margin-top:0;"><span class="k">Thường trú:</span> ${esc(permAddr)}</div>
-                <div class="info-line"><span class="k">Hiện tại:</span> ${sameAddr ? '<span style="color:var(--text-muted);">Giống thường trú</span>' : esc(currAddr)}</div>
-              </div>
-              <div class="card-block">
-                <div class="action-group">
-                  ${r['Phân loại'] ? `<span class="badge ${cat.badge}">${esc(r['Phân loại'])}</span>` : ''}
-                  <span class="badge ${bhyt ? 'b-sky' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
-                  <span class="badge ${health ? 'b-ok' : 'b-muted'}">${health ? 'KSK: Có' : 'KSK: Chưa'}</span>
-                </div>
-                ${noteText ? `<div class="info-note">${esc(noteText)}</div>` : ''}
+                ${sameAddr ? '' : `<div class="info-line"><span class="k">Hiện tại:</span> ${esc(currAddr)}</div>`}
               </div>
               <div class="resident-card-actions">
-                <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${esc(r._id)}">Chi tiết</button>
-                <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${esc(r._id)}">Sửa</button>
-                <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger-dark); border-color:#F8C4C4;" data-action="delete" data-id="${esc(r._id)}">Xóa</button>
+                <button type="button" class="btn btn-primary btn-sm" data-view-hh="${esc(g.key)}">Xem cả hộ (${g.allCount})</button>
+                <button type="button" class="btn btn-outline btn-sm" data-add-hh-stt="${esc(g.sttHo === 'Chưa rõ' ? '' : g.sttHo)}" data-add-hh-head="${esc(g.chuHo === 'Chưa ghi tên' ? '' : g.chuHo)}" data-add-hh-to="${esc(g.to === '—' ? '' : g.to)}">+ Thành viên</button>
               </div>`;
             mobile.appendChild(card);
           });
         }
-        $('pageInfo').textContent = `Hiển thị ${total ? start + 1 : 0}–${Math.min(start + PAGE_SIZE, total)} / ${total.toLocaleString('vi-VN')} nhân khẩu`;
+        $('pageInfo').textContent = `Hiển thị ${total ? start + 1 : 0}–${Math.min(start + PAGE_SIZE, total)} / ${total.toLocaleString('vi-VN')} hộ gia đình (${state.filtered.length.toLocaleString('vi-VN')} nhân khẩu)`;
         $('pageNumber').textContent = `${state.page} / ${tp}`;
         $('btnPrevPage').disabled = state.page <= 1;
         $('btnNextPage').disabled = state.page >= tp;
@@ -2665,7 +2691,7 @@ function doPost(e) {
         $('hhSearch').addEventListener('input', renderHouseholds);
 
         $('btnPrevPage').addEventListener('click', () => { if (state.page > 1) { state.page--; renderResidents(); } });
-        $('btnNextPage').addEventListener('click', () => { const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE)); if (state.page < tp) { state.page++; renderResidents(); } });
+        $('btnNextPage').addEventListener('click', () => { const hhList = getFilteredHouseholdGroups(); const tp = Math.max(1, Math.ceil(hhList.length / PAGE_SIZE)); if (state.page < tp) { state.page++; renderResidents(hhList); } });
 
         $('btnAddResident').addEventListener('click', () => openAddModal());
         $('btnEmptyAdd').addEventListener('click', () => openAddModal());
