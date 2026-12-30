@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Quản Lý Dân Cư — Ấp Hải Vân</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -814,6 +814,62 @@
     .toast.error { background: var(--danger-dark); }
     .toast.warning { background: var(--warning-dark); }
 
+    /* Mobile Connection Dot on Settings Button */
+    .mobile-conn-dot {
+      display: none;
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #FBBF24;
+      border: 2px solid var(--surface);
+    }
+    .mobile-conn-dot.connected { background: #10B981; }
+    .mobile-conn-dot.error { background: #EF4444; }
+    #btnOpenSettings { position: relative; }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 42;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      box-shadow: 0 -4px 16px rgba(15, 30, 58, 0.06);
+    }
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.15s, color 0.15s;
+    }
+    .mobile-nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mobile-nav-btn svg { flex-shrink: 0; }
+
     /* Responsive Mobile Shell */
     @media (max-width: 1023px) {
       .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
@@ -824,16 +880,94 @@
       .topbar { padding: 0 12px; }
       .content { padding: 14px 12px 24px; }
     }
+
+    @media (max-width: 767px) {
+      .mobile-bottom-nav { display: grid; }
+      .menu-toggle { display: none; }
+      .content { padding: 12px 10px calc(82px + env(safe-area-inset-bottom)); }
+      .toast-container { bottom: calc(76px + env(safe-area-inset-bottom)); left: 12px; right: 12px; align-items: stretch; }
+      .toast { max-width: none; text-align: center; }
+
+      /* Prevent iOS Safari zoom on input focus */
+      input, select, textarea, .global-search input, .search-box input, .filter-row select { font-size: 16px !important; }
+
+      /* Better touch targets */
+      .btn { min-height: 40px; }
+      .btn-sm { min-height: 36px; }
+      .filter-row select { height: 40px; }
+      .filter-row > div:last-child { grid-column: 1 / -1; }
+
+      /* Header stacking */
+      .page-header { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px; }
+      .page-title { font-size: 1.24rem; }
+      .page-header .action-group { width: 100%; }
+      .page-header .action-group .btn { flex: 1 1 auto; justify-content: center; }
+      .page-header .date-pill { display: none; }
+      .page-header .search-box { max-width: none; }
+
+      .card-header { padding: 12px 14px; }
+      .card-body { padding: 12px 14px; }
+      .toolbar { padding: 12px; }
+      .search-box { max-width: none; flex: 1 1 100%; }
+
+      .chart-container { height: 220px; }
+      .donut-canvas-wrap { width: 176px; height: 176px; }
+
+      /* Compact table cells inside summary card on phones */
+      #summaryByToBody td, .analytics-row-sub th { padding: 8px 8px; font-size: 0.8rem; }
+      .mini-bar-wrap { min-width: 62px; gap: 4px; }
+
+      /* Pagination layout on phones */
+      .pagination { flex-direction: column; align-items: center; text-align: center; padding: 12px; gap: 8px; }
+      .pagination .action-group { width: 100%; justify-content: space-between; }
+      .pagination .btn { min-width: 84px; }
+    }
+
     @media (max-width: 640px) {
+      .topbar { height: 58px; padding: 0 10px; gap: 8px; }
+      .global-search input { height: 38px; padding-left: 34px; padding-right: 10px; border-radius: 999px; }
+      .global-search .search-icon { left: 11px; }
       .conn-badge { display: none; }
+      .mobile-conn-dot { display: block; }
+      .topbar-right { gap: 6px; }
+      .topbar-right .btn { width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 10px; }
       .topbar-right .btn span.label-desktop { display: none; }
-      .kpi-card { padding: 12px; gap: 10px; }
-      .kpi-icon { width: 38px; height: 38px; border-radius: 10px; }
-      .kpi-value { font-size: 1.18rem; }
+
+      .notice-banner { padding: 10px 12px; font-size: 0.82rem; }
+      .notice-banner .action-group { width: 100%; }
+      .notice-banner .action-group .btn { flex: 1; }
+
+      /* Clean 2-col KPI cards on 360px screens */
+      .kpi-grid { gap: 8px; margin-bottom: 12px; }
+      .kpi-card { padding: 11px 10px; gap: 8px; flex-direction: column; align-items: flex-start; }
+      .kpi-icon { width: 34px; height: 34px; border-radius: 9px; }
+      .kpi-icon svg { width: 18px; height: 18px; }
+      .kpi-content { width: 100%; }
+      .kpi-value { font-size: 1.24rem; }
+      .kpi-label { font-size: 0.78rem; white-space: normal; line-height: 1.25; }
+      .kpi-sub { font-size: 0.71rem; }
+
+      /* Native-feeling Bottom Sheet Modals on phones */
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal, .modal.modal-sm, .modal.modal-lg {
+        max-width: 100%;
+        max-height: 92dvh;
+        border-radius: 18px 18px 0 0;
+      }
+      .modal-header { padding: 14px 16px; }
+      .modal-body { padding: 14px 16px; }
+      .modal-footer { padding: 11px 16px calc(11px + env(safe-area-inset-bottom)); gap: 8px; }
+      .modal-footer .btn { flex: 1 1 auto; }
+      .modal-footer .action-group { width: 100%; }
+
+      .hh-footer .btn { flex: 1 1 auto; }
+      .resident-card-actions { flex-wrap: wrap; }
+      .resident-card-actions .btn { flex: 1 1 auto; }
+      .cat-pill { padding: 10px 12px; }
     }
 
     @media print {
-      .sidebar, .sidebar-overlay, .topbar, .toolbar, .notice-banner, .pagination, .resident-card-actions, .no-print { display: none !important; }
+      .sidebar, .sidebar-overlay, .mobile-bottom-nav, .topbar, .toolbar, .notice-banner, .pagination, .resident-card-actions, .no-print { display: none !important; }
       .main-area { margin-left: 0 !important; }
       body { background: #FFFFFF; }
       .card { box-shadow: none; border-color: #CBD5E1; }
@@ -937,7 +1071,8 @@
             </svg>
             <span class="label-desktop">Làm mới</span>
           </button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnOpenSettings">
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenSettings" aria-label="Kết nối Google Sheets" title="Kết nối Google Sheets">
+            <span id="mobileConnDot" class="mobile-conn-dot" aria-hidden="true"></span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
@@ -1499,6 +1634,35 @@
     </div>
   </div>
 
+  <!-- Thanh điều hướng đáy trên điện thoại -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Điều hướng di động">
+    <button type="button" class="mobile-nav-btn active" data-tab="stats">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path>
+      </svg>
+      <span>Tổng quan</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="residents">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
+      </svg>
+      <span>Dân cư</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="households">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M9 21v-4h6v4"></path><path d="M8 7h2"></path><path d="M14 7h2"></path>
+      </svg>
+      <span>Theo hộ</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="guide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>Cài đặt</span>
+    </button>
+  </nav>
+
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
@@ -1705,6 +1869,12 @@ function doPost(e) {
         sd.classList.remove('connected', 'error');
         if (cls) sd.classList.add(cls);
         $('sidebarStatusText').textContent = text;
+
+        const md = $('mobileConnDot');
+        if (md) {
+          md.classList.remove('connected', 'error');
+          if (cls) md.classList.add(cls);
+        }
       }
 
       function hideStates() {
@@ -2634,13 +2804,14 @@ function doPost(e) {
       }
 
       function switchTab(name) {
-        document.querySelectorAll('.tab-btn').forEach(b => {
+        document.querySelectorAll('.tab-btn, .mobile-nav-btn').forEach(b => {
           const on = b.dataset.tab === name;
           b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (b.classList.contains('tab-btn')) b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
         closeSidebar();
+        if (window.innerWidth <= 767) window.scrollTo({ top: 0, behavior: 'smooth' });
         if (name === 'stats') setTimeout(renderStats, 30);
       }
 
@@ -2657,7 +2828,7 @@ function doPost(e) {
         const now = new Date();
         $('todayPill').textContent = `Ngày ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
 
-        document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        document.querySelectorAll('.tab-btn, .mobile-nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
         $('btnOpenSidebar').addEventListener('click', openSidebar);
         $('btnCloseSidebar').addEventListener('click', closeSidebar);
         $('sidebarOverlay').addEventListener('click', closeSidebar);
