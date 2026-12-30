@@ -10,142 +10,94 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --primary: #1E3A5F;
-      --primary-hover: #152A45;
-      --primary-soft: #EBF1F8;
-      --accent: #0F766E;
-      --accent-hover: #0B5C56;
-      --accent-soft: #E6F4F2;
-      --bg: #F4F6F9;
+      --primary: #0F4C5C;
+      --primary-hover: #0B3A47;
+      --accent: #1B8A7A;
+      --accent-hover: #146E61;
+      --bg: #F4F7F8;
       --surface: #FFFFFF;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text: #1F2937;
-      --text-muted: #64748B;
-      --danger: #B91C1C;
-      --danger-soft: #FEF2F2;
-      --warning: #B45309;
-      --warning-soft: #FFFBEB;
-      --success: #047857;
-      --success-soft: #ECFDF5;
+      --surface-alt: #F8FAFB;
+      --border: #E2E8EC;
+      --border-strong: #C9D3DA;
+      --text: #1B2A32;
+      --text-muted: #5F707A;
+      --danger: #A1312A;
+      --danger-soft: #FCECEB;
+      --warning: #9A5B06;
+      --warning-soft: #FDF3E1;
+      --success: #0F6A4A;
+      --success-soft: #E6F5EF;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 14px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 1px 3px rgba(15, 76, 92, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 76, 92, 0.12);
       --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: var(--font);
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
+    button, input, select, textarea { font-family: inherit; font-size: 0.92rem; }
+    .sr-only { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .hidden { display: none !important; }
 
     /* Header */
     .app-header {
-      background: var(--primary);
+      background: linear-gradient(120deg, var(--primary) 0%, #15616D 100%);
       color: #FFFFFF;
       position: sticky;
       top: 0;
       z-index: 40;
       box-shadow: var(--shadow-sm);
     }
-
     .header-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.14);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-
-    .brand-title {
-      margin: 0;
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      margin: 0;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .brand-title { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.25; }
+    .brand-sub { margin: 0; font-size: 0.76rem; color: rgba(255, 255, 255, 0.82); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .conn-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 500;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
     }
-
-    .conn-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FBBF24;
-    }
-
-    .conn-badge.connected .conn-dot {
-      background: #34D399;
-    }
-
-    .conn-badge.error .conn-dot {
-      background: #F87171;
-    }
+    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; }
+    .conn-badge.connected .conn-dot { background: #34D399; }
+    .conn-badge.error .conn-dot { background: #F87171; }
 
     /* Buttons */
     .btn {
@@ -153,417 +105,167 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
       white-space: nowrap;
     }
-
-    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .cat-pill:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      background: #F8FAFC;
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-header {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #FFFFFF;
-      font-size: 0.85rem;
-      padding: 7px 12px;
-    }
-
-    .btn-header:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #FFFFFF;
-    }
-
-    .btn-danger:hover {
-      background: #991B1B;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.82rem;
-    }
-
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-danger { background: var(--danger); color: #FFFFFF; }
+    .btn-danger:hover { background: #83251F; }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: var(--primary); color: var(--primary); }
+    .btn-header { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #FFFFFF; font-size: 0.84rem; padding: 6px 11px; }
+    .btn-header:hover { background: rgba(255, 255, 255, 0.25); }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
     .btn-icon {
-      padding: 6px;
+      padding: 5px 8px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
+    .btn-icon:hover { background: #E8F3F5; color: var(--primary); border-color: #B4D4DA; }
+    .btn-icon.del:hover { background: var(--danger-soft); color: var(--danger); border-color: #F3C4C1; }
 
-    .btn-icon:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #BFDBFE;
-    }
+    /* Layout & Tabs */
+    .container { max-width: 1280px; margin: 0 auto; padding: 12px 14px 28px; }
 
-    .btn-icon.del:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #FECACA;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Notice Banner */
     .notice-banner {
       background: var(--warning-soft);
-      border: 1px solid #FDE68A;
-      color: #78350F;
+      border: 1px solid #F2D7A1;
+      color: #6E4104;
       border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .notice-banner.hidden {
-      display: none;
-    }
-
-    .notice-banner-text {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      flex: 1 1 260px;
-    }
-
-    /* Navigation Tabs */
     .nav-tabs {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
-
     .tab-btn {
-      padding: 10px 16px;
+      padding: 9px 14px;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
-      display: inline-flex;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 10px;
     }
-
-    .tab-btn:hover {
-      color: var(--primary);
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
+    .card-title { margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--text); }
+    .card-body { padding: 12px 14px; }
 
     /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-
-    @media (min-width: 768px) {
-      .kpi-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 16px;
-      }
-    }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1080px) { .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
+      padding: 12px 14px;
     }
+    .kpi-label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; }
+    .kpi-value { font-size: 1.42rem; font-weight: 700; line-height: 1.2; color: var(--primary); }
+    .kpi-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
 
-    .kpi-label {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
+    .kpi-teal   { border-left-color: #0F4C5C; background: linear-gradient(135deg, #FFF 65%, #EDF4F6 100%); }
+    .kpi-plum   { border-left-color: #5B3E96; background: linear-gradient(135deg, #FFF 65%, #F3EFFB 100%); }
+    .kpi-green  { border-left-color: #0F6A4A; background: linear-gradient(135deg, #FFF 65%, #EBF7F2 100%); }
+    .kpi-amber  { border-left-color: #C47A12; background: linear-gradient(135deg, #FFF 65%, #FEF6E8 100%); }
+    .kpi-jade   { border-left-color: #1B8A7A; background: linear-gradient(135deg, #FFF 65%, #EAF6F4 100%); }
+    .kpi-sky    { border-left-color: #1D5A8A; background: linear-gradient(135deg, #FFF 65%, #ECF4FB 100%); }
 
-    .kpi-value {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1.2;
-    }
+    .kpi-teal .kpi-value  { color: #0F4C5C; }
+    .kpi-plum .kpi-value  { color: #4C3280; }
+    .kpi-green .kpi-value { color: #0F6A4A; }
+    .kpi-amber .kpi-value { color: #9A5B06; }
+    .kpi-jade .kpi-value  { color: #146E61; }
+    .kpi-sky .kpi-value   { color: #1D5A8A; }
 
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* Card / Toolbar */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .card-header {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .card-body {
-      padding: 16px;
-    }
-
-    .toolbar {
-      padding: 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .toolbar-top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1 1 240px;
-      max-width: 440px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 12px 9px 36px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .action-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .filter-row {
+    /* Category Pills */
+    .cat-pill-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
+    @media (min-width: 640px) { .cat-pill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .cat-pill-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-    @media (min-width: 768px) {
-      .filter-row {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
-
-    .filter-row select {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.88rem;
-    }
-
-    /* Table (desktop) & Cards (mobile) */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      display: none;
-    }
-
-    @media (min-width: 900px) {
-      .table-wrap {
-        display: block;
-      }
-      .mobile-list {
-        display: none;
-      }
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      padding: 11px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    th {
-      background: #F8FAFC;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-
-    tbody tr:hover {
-      background: #F8FAFC;
-    }
-
-    .cell-name {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .cell-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .mobile-list {
+    .cat-pill {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 12px;
-    }
-
-    .resident-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-      background: var(--surface);
-    }
-
-    .resident-card-top {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 8px;
-      margin-bottom: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      text-align: left;
+      cursor: pointer;
+      transition: box-shadow 0.15s;
     }
-
-    .resident-meta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      font-size: 0.85rem;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .resident-meta span.lbl {
-      color: var(--text-muted);
-      display: block;
-      font-size: 0.76rem;
-    }
-
-    .resident-card-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
+    .cat-pill:hover { box-shadow: var(--shadow-sm); }
+    .cat-pill-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .cat-pill-top { display: flex; align-items: center; gap: 6px; }
+    .cat-pill-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .cat-pill-name { font-size: 0.82rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-pill-pct { font-size: 0.72rem; color: var(--text-muted); }
+    .cat-pill-count { font-size: 1.18rem; font-weight: 700; line-height: 1.1; }
 
     /* Badges */
     .badge {
@@ -571,159 +273,145 @@
       align-items: center;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .b-ok       { background: #E6F5EF; color: #0F6A4A; border-color: #BFE5D6; }
+    .b-warn     { background: #FDF3E1; color: #9A5B06; border-color: #F4DAA7; }
+    .b-danger   { background: #FCECEB; color: #A1312A; border-color: #F3C4C1; }
+    .b-plum     { background: #F2EEFB; color: #5B3E96; border-color: #DDD2F4; }
+    .b-sky      { background: #E8F3FC; color: #1D5A8A; border-color: #C3DDF2; }
+    .b-jade     { background: #E6F4F2; color: #146E61; border-color: #B9DFD9; }
+    .b-orange   { background: #FEF0E6; color: #9C4210; border-color: #F6CFB4; }
+    .b-pink     { background: #FBEDF3; color: #9B2C5E; border-color: #F1C9DC; }
+    .b-muted    { background: #EEF2F5; color: #495A65; border-color: #DCE3E8; }
+
+    /* Toolbar & Filters */
+    .toolbar { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .toolbar-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .search-box { position: relative; flex: 1 1 220px; max-width: 420px; }
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 768px) { .filter-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .filter-row select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
     }
 
-    .badge-ok {
-      background: var(--success-soft);
-      color: var(--success);
+    /* Table & Mobile Cards */
+    .table-wrap { width: 100%; overflow-x: auto; display: none; }
+    .mobile-list { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+    @media (min-width: 980px) {
+      .table-wrap { display: block; }
+      .mobile-list { display: none; }
     }
 
-    .badge-warn {
-      background: var(--warning-soft);
-      color: var(--warning);
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
+    tbody tr:nth-child(even) { background: #FAFDFE; }
+    tbody tr:hover { background: #EEF6F7; }
+    tbody td { padding: 12px 11px; border-bottom: 1.5px solid #D8E2E8; }
+    .cell-name { font-weight: 700; color: var(--text); }
+    .cell-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .info-line { font-size: 0.8rem; color: var(--text); line-height: 1.45; margin-top: 3px; word-break: break-word; }
+    .info-line .k { color: var(--text-muted); font-weight: 600; }
+    .info-note { margin-top: 5px; padding: 4px 8px; border-radius: 5px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; }
+    .card-block { padding: 7px 0; border-top: 1px dashed var(--border); font-size: 0.81rem; }
+    .card-block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    .card-block .k { color: var(--text-muted); font-size: 0.72rem; font-weight: 600; display: block; }
 
-    .badge-muted {
-      background: #F1F5F9;
-      color: #475569;
+    .resident-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      background: var(--surface);
     }
+    .resident-card.accent-ok     { border-left-color: #0F6A4A; }
+    .resident-card.accent-danger { border-left-color: #A1312A; }
+    .resident-card.accent-sky    { border-left-color: #1D5A8A; }
+    .resident-card.accent-plum   { border-left-color: #5B3E96; }
+    .resident-card.accent-orange { border-left-color: #C47A12; }
+    .resident-card.accent-pink   { border-left-color: #9B2C5E; }
 
-    .badge-primary {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+    .resident-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .resident-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 0.82rem; margin-bottom: 8px; }
+    .resident-meta .lbl { color: var(--text-muted); display: block; font-size: 0.72rem; }
+    .resident-card-actions { display: flex; justify-content: flex-end; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
 
-    .badge-accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Pagination */
     .pagination {
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
+      gap: 8px;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
-    /* Household Cards */
-    .household-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
+    /* Households */
+    .household-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .household-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .hh-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .hh-header { padding: 10px 14px; background: var(--surface-alt); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .hh-title { margin: 0; font-size: 0.94rem; font-weight: 700; color: var(--primary); }
+    .hh-members { list-style: none; margin: 0; padding: 0; }
+    .hh-member-item { padding: 9px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.88rem; }
+    .hh-member-item:last-child { border-bottom: none; }
 
-    @media (min-width: 768px) {
-      .household-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
+    /* Charts & Mini bars */
+    .charts-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 900px) { .charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chart-container { position: relative; height: 230px; width: 100%; }
 
-    .hh-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
+    .mini-bar-wrap { display: flex; align-items: center; gap: 6px; min-width: 76px; }
+    .mini-bar { flex: 1; height: 6px; background: #E2E8EC; border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .mini-bar-fill.sky { background: #1D5A8A; }
 
-    .hh-header {
-      padding: 12px 16px;
-      background: #F8FAFC;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    /* States */
+    .empty-state { text-align: center; padding: 34px 16px; color: var(--text-muted); }
+    .empty-state h3 { margin: 6px 0 4px; color: var(--text); font-size: 1rem; }
+    .spinner { width: 26px; height: 26px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 10px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    .hh-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .hh-members {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .hh-member-item {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-    }
-
-    .hh-member-item:last-child {
-      border-bottom: none;
-    }
-
-    /* Charts Grid */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 900px) {
-      .charts-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .chart-container {
-      position: relative;
-      height: 280px;
-      width: 100%;
-    }
-
-    /* Empty & Loading States */
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--text-muted);
-    }
-
-    .empty-state h3 {
-      margin: 8px 0 4px;
-      color: var(--text);
-      font-size: 1.05rem;
-    }
-
-    .spinner {
-      width: 28px;
-      height: 28px;
-      border: 3px solid var(--border);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      margin: 0 auto 12px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 36, 44, 0.52);
       display: none;
       align-items: center;
       justify-content: center;
@@ -731,427 +419,82 @@
       z-index: 60;
       overflow-y: auto;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
       width: 100%;
-      max-width: 780px;
+      max-width: 760px;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
+    .modal.modal-sm { max-width: 440px; }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-title { margin: 0; font-size: 1.04rem; font-weight: 700; color: var(--primary); }
+    .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+    .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
-    .modal.modal-sm {
-      max-width: 480px;
-    }
-
-    .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      background: #F8FAFC;
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Form Grid */
-    .form-section-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin: 16px 0 10px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .form-section-title:first-child {
-      margin-top: 0;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
+    /* Forms & Details */
+    .form-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+    .form-section-title:first-child { margin-top: 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 640px) {
-      .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .form-group.full {
-        grid-column: 1 / -1;
-      }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-group.full { grid-column: 1 / -1; }
     }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .form-group label .req {
-      color: var(--danger);
-    }
-
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .form-group .req { color: var(--danger); }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--text);
     }
+    .form-group textarea { min-height: 66px; resize: vertical; }
+    .form-error { color: var(--danger); font-size: 0.8rem; margin-top: 4px; }
+    .form-hint { color: var(--text-muted); font-size: 0.78rem; margin-top: 4px; }
+    .pin-input { letter-spacing: 0.28em; font-size: 1.15rem; text-align: center; }
 
-    .form-group textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
+    .detail-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 600px) { .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .detail-item { padding: 8px 11px; background: var(--surface-alt); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    .detail-item.full { grid-column: 1 / -1; }
+    .detail-lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+    .detail-val { font-size: 0.92rem; color: var(--text); margin-top: 2px; word-break: break-word; }
 
-    .form-error {
-      color: var(--danger);
-      font-size: 0.82rem;
-      margin-top: 4px;
-    }
-
-    .form-hint {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      margin-top: 4px;
-    }
-
-    /* Detail Grid */
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 600px) {
-      .detail-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .detail-item {
-      padding: 8px 12px;
-      background: #F8FAFC;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-    }
-
-    .detail-item.full {
-      grid-column: 1 / -1;
-    }
-
-    .detail-lbl {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .detail-val {
-      font-size: 0.94rem;
-      color: var(--text);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    /* Code Block in Guide */
+    /* Guide */
+    .guide-steps { padding-left: 20px; margin: 0 0 14px; font-size: 0.92rem; }
+    .guide-steps li { margin-bottom: 8px; }
     .code-box {
-      background: #0F172A;
-      color: #E2E8F0;
+      background: #132229;
+      color: #DCE7EC;
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       overflow-x: auto;
-      max-height: 360px;
+      max-height: 320px;
       line-height: 1.5;
       white-space: pre;
     }
 
-    .guide-steps {
-      padding-left: 20px;
-      margin: 0 0 16px;
-    }
-
-    .guide-steps li {
-      margin-bottom: 10px;
-    }
-
     /* Toast */
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      right: 16px;
-      left: 16px;
-      z-index: 80;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .toast {
-      pointer-events: auto;
-      max-width: 400px;
-      width: auto;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      color: #FFFFFF;
-      font-size: 0.9rem;
-      font-weight: 500;
-      box-shadow: var(--shadow-md);
-      background: #1E293B;
-    }
-
+    .toast-container { position: fixed; bottom: 18px; right: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+    .toast { pointer-events: auto; max-width: 380px; padding: 11px 15px; border-radius: var(--radius-md); color: #FFFFFF; font-size: 0.88rem; font-weight: 500; box-shadow: var(--shadow-md); background: var(--primary); }
     .toast.success { background: var(--success); }
     .toast.error { background: var(--danger); }
     .toast.warning { background: var(--warning); }
 
     @media print {
-      .app-header, .nav-tabs, .toolbar, .notice-banner, .pagination, .resident-card-actions, .no-print {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF;
-      }
-      .card {
-        border: none;
-        box-shadow: none;
-      }
+      .app-header, .nav-tabs, .toolbar, .notice-banner, .pagination, .resident-card-actions, .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .card { border: none; }
     }
-    /* Dashboard & Color-Coding Enhancements */
-    .kpi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    @media (min-width: 768px) {
-      .kpi-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    @media (min-width: 1080px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-    .kpi-card {
-      position: relative;
-      overflow: hidden;
-      border-left: 4px solid var(--primary);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-    .kpi-card.kpi-blue   { border-left-color: #1D4ED8; background: linear-gradient(135deg, #FFFFFF 60%, #EFF6FF 100%); }
-    .kpi-card.kpi-indigo { border-left-color: #4F46E5; background: linear-gradient(135deg, #FFFFFF 60%, #EEF2FF 100%); }
-    .kpi-card.kpi-green  { border-left-color: #059669; background: linear-gradient(135deg, #FFFFFF 60%, #ECFDF5 100%); }
-    .kpi-card.kpi-teal   { border-left-color: #0D9488; background: linear-gradient(135deg, #FFFFFF 60%, #F0FDFA 100%); }
-    .kpi-card.kpi-sky    { border-left-color: #0284C7; background: linear-gradient(135deg, #FFFFFF 60%, #F0F9FF 100%); }
-    .kpi-card.kpi-amber  { border-left-color: #D97706; background: linear-gradient(135deg, #FFFFFF 60%, #FFFBEB 100%); }
-
-    .kpi-card.kpi-blue .kpi-value   { color: #1E3A8A; }
-    .kpi-card.kpi-indigo .kpi-value { color: #3730A3; }
-    .kpi-card.kpi-green .kpi-value  { color: #065F46; }
-    .kpi-card.kpi-teal .kpi-value   { color: #115E59; }
-    .kpi-card.kpi-sky .kpi-value    { color: #075985; }
-    .kpi-card.kpi-amber .kpi-value  { color: #92400E; }
-
-    /* Category color badges */
-    .badge-cat-thuongtru { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
-    .badge-cat-tamtru    { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
-    .badge-cat-nct       { background: #FFEDD5; color: #9A3412; border: 1px solid #FED7AA; }
-    .badge-cat-ngheo     { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
-    .badge-cat-canngheo  { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-    .badge-cat-treem     { background: #FCE7F3; color: #9D174D; border: 1px solid #FBCFE8; }
-    .badge-cat-horo      { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
-    .badge-cat-hokhongro { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
-    .badge-cat-khac      { background: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }
-    .badge-st-bannha     { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
-    .badge-st-nuocngoai  { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
-    .resident-card.cat-horo      { border-left-color: #059669; }
-    .resident-card.cat-hokhongro { border-left-color: #DC2626; }
-
-    /* Status color badges */
-    .badge-st-con      { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
-    .badge-st-tamvang  { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
-    .badge-st-chuyendi { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
-    .badge-st-mat      { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
-
-    /* Gender subtle tags */
-    .badge-nam { background: #EFF6FF; color: #1D4ED8; }
-    .badge-nu  { background: #FDF2F8; color: #BE185D; }
-
-    /* Mobile card colored left accent */
-    .resident-card { border-left: 4px solid #CBD5E1; }
-    .resident-card.cat-thuongtru { border-left-color: #2563EB; }
-    .resident-card.cat-tamtru    { border-left-color: #7C3AED; }
-    .resident-card.cat-nct       { border-left-color: #EA580C; }
-    .resident-card.cat-ngheo     { border-left-color: #DC2626; }
-    .resident-card.cat-canngheo  { border-left-color: #D97706; }
-    .resident-card.cat-treem     { border-left-color: #DB2777; }
-
-    /* Dashboard category pill grid */
-    .cat-pill-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    @media (min-width: 640px) {
-      .cat-pill-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    @media (min-width: 1024px) {
-      .cat-pill-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-      }
-    }
-    .cat-pill {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      text-align: left;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .cat-pill:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-    }
-    .cat-pill-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .cat-pill-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .cat-pill-count {
-      font-size: 1.35rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    .cat-pill-name {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cat-pill-pct {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* Quick actions row */
-    .quick-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    /* Mini progress bar inside summary table */
-    .mini-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 80px;
-    }
-    .mini-bar {
-      flex: 1;
-      height: 7px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .mini-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: #0D9488;
-    }
-    .mini-bar-fill.health {
-      background: #0284C7;
-    }
-    /* Streamlined, calmer spacing & layout */
-    .header-inner { padding: 10px 16px; }
-    .brand-icon { width: 34px; height: 34px; border-radius: 8px; }
-    .brand-title { font-size: 1.02rem; }
-    .brand-sub { font-size: 0.76rem; }
-    .container { padding: 12px 14px 28px; }
-    .nav-tabs { margin-bottom: 14px; gap: 2px; }
-    .tab-btn { padding: 9px 13px; font-size: 0.88rem; }
-    .kpi-grid { gap: 10px; margin-bottom: 14px; }
-    .kpi-card { padding: 12px 14px; box-shadow: none; }
-    .kpi-card:hover { transform: none; box-shadow: var(--shadow-sm); }
-    .kpi-value { font-size: 1.4rem; }
-    .kpi-label { font-size: 0.76rem; }
-    .kpi-sub { font-size: 0.74rem; }
-    .card { box-shadow: none; border-radius: 10px; }
-    .card-header { padding: 12px 14px; }
-    .card-title { font-size: 0.96rem; }
-    .card-body { padding: 12px 14px; }
-    .toolbar { padding: 12px 14px; gap: 10px; }
-    .chart-container { height: 230px; }
-    .charts-grid { gap: 12px; }
-    .cat-pill-grid { gap: 8px; }
-    .cat-pill { padding: 9px 11px; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
-    .cat-pill-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .cat-pill-top { justify-content: flex-start; gap: 6px; }
-    .cat-pill-count { font-size: 1.15rem; }
-    .cat-pill-name { font-size: 0.8rem; }
-    .cat-pill-pct { font-size: 0.72rem; }
-    .cat-pill:hover { transform: none; }
-    th, td { padding: 9px 10px; font-size: 0.86rem; }
-    .resident-card { padding: 11px 12px; }
-    .resident-meta { font-size: 0.82rem; gap: 4px 10px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -1159,7 +502,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -1168,228 +511,78 @@
         </div>
         <div>
           <h1 class="brand-title">Quản Lý Dân Cư — Ấp Hải Vân</h1>
-          <p class="brand-sub">CSDL dùng chung • Ấp Hải Vân</p>
+          <p class="brand-sub">CSDL dùng chung • Google Sheets</p>
         </div>
       </div>
       <div class="header-actions">
         <span id="connBadge" class="conn-badge" aria-live="polite">
           <span class="conn-dot"></span>
-          <span id="connText">Chưa kết nối Sheet</span>
+          <span id="connText">Chưa kết nối</span>
         </span>
-        <button type="button" class="btn btn-header" id="btnRefresh" title="Tải lại dữ liệu">
-          Làm mới
-        </button>
-        <button type="button" class="btn btn-header" id="btnOpenSettings">
-          Kết nối Sheet
-        </button>
+        <button type="button" class="btn btn-header" id="btnRefresh">Làm mới</button>
+        <button type="button" class="btn btn-header" id="btnOpenSettings">Kết nối Sheet</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <div id="modeBanner" class="notice-banner" role="status">
-      <div class="notice-banner-text">
-        <span><strong>Chế độ cục bộ:</strong> Dữ liệu đang lưu tạm trên trình duyệt này (chưa kết nối Google Sheets). Để nhiều cán bộ dùng chung dữ liệu từ sheet <em>QUAN_LY_DAN_CU_AP_HAI_VAN</em>, hãy cấu hình Web App Apps Script.</span>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm btn-outline" id="btnBannerGuide">Xem hướng dẫn</button>
+      <span><strong>Chế độ cục bộ:</strong> Dữ liệu đang lưu tạm trên thiết bị này. Bấm <strong>Kết nối Sheet</strong> để đồng bộ dữ liệu chung của ấp.</span>
+      <div class="action-group">
+        <button type="button" class="btn btn-sm btn-outline" id="btnBannerGuide">Hướng dẫn</button>
         <button type="button" class="btn btn-sm btn-accent" id="btnBannerConnect">Kết nối ngay</button>
       </div>
     </div>
 
-    <!-- Tabs -->
     <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="stats">
-        Tổng quan
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="residents">
-        Danh sách dân cư
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="households">
-        Quản lý theo hộ
-      </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">
-        Cài đặt &amp; Hướng dẫn
-      </button>
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="stats">Tổng quan</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="residents">Danh sách dân cư</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="households">Quản lý theo hộ</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">Cài đặt &amp; Hướng dẫn</button>
     </nav>
 
-    <!-- Tab 1: Danh sách dân cư -->
-    <section id="tab-residents" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <div class="toolbar">
-          <div class="toolbar-top">
-            <div class="search-box">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <label for="searchInput" style="position:absolute;left:-9999px;">Tìm kiếm nhân khẩu</label>
-              <input type="search" id="searchInput" placeholder="Tìm theo họ tên, CCCD, SĐT, chủ hộ, STT hộ...">
-            </div>
-            <div class="action-group">
-              <button type="button" class="btn btn-outline btn-sm" id="btnImportCsv">Nhập CSV</button>
-              <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
-              <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Xuất CSV</button>
-              <button type="button" class="btn btn-accent" id="btnAddResident">+ Thêm nhân khẩu</button>
-            </div>
-          </div>
-          <div class="filter-row">
-            <div>
-              <label for="filterTo" style="position:absolute;left:-9999px;">Lọc theo tổ</label>
-              <select id="filterTo"><option value="">Tất cả Tổ</option></select>
-            </div>
-            <div>
-              <label for="filterGender" style="position:absolute;left:-9999px;">Lọc giới tính</label>
-              <select id="filterGender">
-                <option value="">Tất cả giới tính</option>
-                <option value="Nam">Nam</option>
-                <option value="Nữ">Nữ</option>
-              </select>
-            </div>
-            <div>
-              <label for="filterStatus" style="position:absolute;left:-9999px;">Lọc còn ở</label>
-              <select id="filterStatus">
-                <option value="">Tất cả cư trú</option>
-                <option value="Còn ở">Còn ở</option>
-                <option value="Vắng mặt">Vắng mặt / Vắng</option>
-                <option value="Bán nhà">Bán nhà</option>
-                <option value="Chết">Chết</option>
-                <option value="Nước ngoài">Nước ngoài</option>
-                <option value="Chuyển đi">Khác / Chưa rõ</option>
-              </select>
-            </div>
-            <div>
-              <label for="filterBhyt" style="position:absolute;left:-9999px;">Lọc BHYT</label>
-              <select id="filterBhyt">
-                <option value="">Tất cả BHYT</option>
-                <option value="Có">Có BHYT</option>
-                <option value="Chưa">Chưa có BHYT</option>
-              </select>
-            </div>
-            <div>
-              <label for="filterCategory" style="position:absolute;left:-9999px;">Lọc phân loại</label>
-              <select id="filterCategory"><option value="">Tất cả phân loại</option></select>
-            </div>
-          </div>
-        </div>
-
-        <div id="loadingBox" class="empty-state" style="display:none;">
-          <div class="spinner"></div>
-          <p>Đang tải dữ liệu từ Google Sheets...</p>
-        </div>
-
-        <div id="errorBox" class="empty-state" style="display:none;">
-          <h3 style="color:var(--danger);">Không thể tải dữ liệu</h3>
-          <p id="errorBoxMsg"></p>
-          <button type="button" class="btn btn-outline btn-sm" id="btnRetry">Thử lại</button>
-        </div>
-
-        <div id="emptyBox" class="empty-state" style="display:none;">
-          <h3>Chưa có dữ liệu nhân khẩu</h3>
-          <p>Google Sheet <em>Danh sách chia hộ</em> hiện chưa có dòng dữ liệu nào. Bạn có thể thêm nhân khẩu mới, nhập từ file CSV, hoặc nạp dữ liệu giả lập để trải nghiệm giao diện.</p>
-          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
-            <button type="button" class="btn btn-accent" id="btnEmptyAdd">+ Thêm nhân khẩu đầu tiên</button>
-            <button type="button" class="btn btn-outline" id="btnLoadDemo">Nạp 6 dòng dữ liệu giả lập</button>
-          </div>
-        </div>
-
-        <div class="table-wrap" id="desktopTableWrap">
-          <table>
-            <thead>
-              <tr>
-                <th>STT</th>
-                <th>Họ và tên / CCCD</th>
-                <th>Ngày sinh / GT</th>
-                <th>Hộ gia đình / Tổ</th>
-                <th>SĐT</th>
-                <th>Còn ở / Phân loại</th>
-                <th>BHYT / KSK</th>
-                <th style="text-align:right;">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-        </div>
-
-        <div class="mobile-list" id="mobileList"></div>
-
-        <div class="pagination" id="paginationBar">
-          <span id="pageInfo">Hiển thị 0 kết quả</span>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="btn btn-outline btn-sm" id="btnPrevPage">Trước</button>
-            <span id="pageNumber">1 / 1</span>
-            <button type="button" class="btn btn-outline btn-sm" id="btnNextPage">Sau</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 2: Quản lý theo hộ -->
-    <section id="tab-households" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:16px;">
-        <div class="card-header">
-          <h2 class="card-title">Danh sách hộ gia đình</h2>
-          <div class="search-box" style="max-width:340px;">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <label for="hhSearch" style="position:absolute;left:-9999px;">Tìm hộ gia đình</label>
-            <input type="search" id="hhSearch" placeholder="Tìm tên chủ hộ, STT hộ, tổ...">
-          </div>
-        </div>
-      </div>
-      <div id="householdContainer" class="household-grid"></div>
-      <div id="householdEmpty" class="card empty-state" style="display:none;">
-        <h3>Không tìm thấy hộ gia đình</h3>
-        <p>Hãy thêm nhân khẩu và điền cột <strong>STT hộ</strong> hoặc <strong>Họ và tên chủ hộ</strong> để tự động gom nhóm theo hộ.</p>
-      </div>
-    </section>
-
-    <!-- Tab Tổng quan (Dashboard) -->
+    <!-- Tab: Tổng quan -->
     <section id="tab-stats" class="tab-panel active" role="tabpanel">
-    <!-- KPI Cards (Color-coded) -->
-    <section class="kpi-grid" aria-label="Thống kê nhanh">
-      <div class="kpi-card kpi-blue">
-        <div class="kpi-label">Tổng nhân khẩu</div>
-        <div class="kpi-value" id="kpiTotal">0</div>
-        <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
-      </div>
-      <div class="kpi-card kpi-indigo">
-        <div class="kpi-label">Số hộ gia đình</div>
-        <div class="kpi-value" id="kpiHouseholds">0</div>
-        <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
-      </div>
-      <div class="kpi-card kpi-green">
-        <div class="kpi-label">Còn ở địa phương</div>
-        <div class="kpi-value" id="kpiActive">0</div>
-        <div class="kpi-sub" id="kpiActivePct">0% nhân khẩu</div>
-      </div>
-      <div class="kpi-card kpi-amber">
-        <div class="kpi-label">Vắng / Chuyển đi</div>
-        <div class="kpi-value" id="kpiLeft">0</div>
-        <div class="kpi-sub" id="kpiLeftSub">0% nhân khẩu</div>
-      </div>
-      <div class="kpi-card kpi-teal">
-        <div class="kpi-label">Có BHYT</div>
-        <div class="kpi-value" id="kpiBhyt">0</div>
-        <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
-      </div>
-      <div class="kpi-card kpi-sky">
-        <div class="kpi-label">Đã khám sức khỏe</div>
-        <div class="kpi-value" id="kpiHealth">0</div>
-        <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
-      </div>
-    </section>
+      <section class="kpi-grid" aria-label="Thống kê nhanh">
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-label">Tổng nhân khẩu</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
+        </div>
+        <div class="kpi-card kpi-plum">
+          <div class="kpi-label">Số hộ gia đình</div>
+          <div class="kpi-value" id="kpiHouseholds">0</div>
+          <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-label">Còn ở địa phương</div>
+          <div class="kpi-value" id="kpiActive">0</div>
+          <div class="kpi-sub" id="kpiActivePct">0% nhân khẩu</div>
+        </div>
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-label">Vắng / Chuyển đi</div>
+          <div class="kpi-value" id="kpiLeft">0</div>
+          <div class="kpi-sub" id="kpiLeftSub">0% nhân khẩu</div>
+        </div>
+        <div class="kpi-card kpi-jade">
+          <div class="kpi-label">Có BHYT</div>
+          <div class="kpi-value" id="kpiBhyt">0</div>
+          <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
+        </div>
+        <div class="kpi-card kpi-sky">
+          <div class="kpi-label">Đã khám sức khỏe</div>
+          <div class="kpi-value" id="kpiHealth">0</div>
+          <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
+        </div>
+      </section>
 
-
-      <div class="card" style="margin-bottom:16px;">
+      <div class="card" style="margin-bottom:12px;">
         <div class="card-header">
           <div>
             <h2 class="card-title">Phân loại nhanh</h2>
-            <div class="cell-sub">Chạm vào nhóm để lọc ngay</div>
+            <div class="cell-sub">Chạm vào từng nhóm màu để lọc trong Danh sách dân cư</div>
           </div>
-          <div class="quick-actions-row no-print">
+          <div class="action-group no-print">
             <button type="button" class="btn btn-accent btn-sm" id="btnDashAdd">+ Thêm nhân khẩu</button>
             <button type="button" class="btn btn-outline btn-sm" id="btnDashViewList">Xem danh sách</button>
             <button type="button" class="btn btn-outline btn-sm" id="btnDashExport">Xuất CSV</button>
@@ -1399,36 +592,19 @@
           <div id="categoryPillGrid" class="cat-pill-grid"></div>
         </div>
       </div>
+
       <div class="charts-grid">
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Phân bố nhân khẩu theo Tổ</h2>
-          </div>
-          <div class="card-body">
-            <div class="chart-container">
-              <canvas id="chartByTo"></canvas>
-            </div>
-          </div>
+          <div class="card-header"><h2 class="card-title">Phân bố nhân khẩu theo Tổ</h2></div>
+          <div class="card-body"><div class="chart-container"><canvas id="chartByTo"></canvas></div></div>
         </div>
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Tỷ lệ BHYT &amp; Khám sức khỏe</h2>
-          </div>
-          <div class="card-body">
-            <div class="chart-container">
-              <canvas id="chartHealth"></canvas>
-            </div>
-          </div>
+          <div class="card-header"><h2 class="card-title">Tỷ lệ BHYT &amp; Khám sức khỏe</h2></div>
+          <div class="card-body"><div class="chart-container"><canvas id="chartHealth"></canvas></div></div>
         </div>
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Phân bố theo nhóm tuổi</h2>
-          </div>
-          <div class="card-body">
-            <div class="chart-container">
-              <canvas id="chartAge"></canvas>
-            </div>
-          </div>
+          <div class="card-header"><h2 class="card-title">Phân bố theo nhóm tuổi</h2></div>
+          <div class="card-body"><div class="chart-container"><canvas id="chartAge"></canvas></div></div>
         </div>
         <div class="card">
           <div class="card-header">
@@ -1456,26 +632,152 @@
       </div>
     </section>
 
-    <!-- Tab 4: Hướng dẫn triển khai -->
-    <section id="tab-guide" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:16px;">
+    <!-- Tab: Danh sách dân cư -->
+    <section id="tab-residents" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="searchInput" class="sr-only">Tìm kiếm nhân khẩu</label>
+              <input type="search" id="searchInput" placeholder="Tìm họ tên, CCCD, SĐT, chủ hộ, STT hộ...">
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-outline btn-sm" id="btnImportCsv">Nhập CSV</button>
+              <input type="file" id="csvFileInput" accept=".csv" class="hidden">
+              <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Xuất CSV</button>
+              <button type="button" class="btn btn-accent btn-sm" id="btnAddResident">+ Thêm</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <div><label for="filterTo" class="sr-only">Lọc theo tổ</label><select id="filterTo"><option value="">Tất cả Tổ</option></select></div>
+            <div>
+              <label for="filterGender" class="sr-only">Lọc giới tính</label>
+              <select id="filterGender">
+                <option value="">Tất cả giới tính</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterStatus" class="sr-only">Lọc cư trú</label>
+              <select id="filterStatus">
+                <option value="">Tất cả cư trú</option>
+                <option value="Còn ở">Còn ở</option>
+                <option value="Vắng mặt">Vắng mặt / Vắng</option>
+                <option value="Bán nhà">Bán nhà</option>
+                <option value="Nước ngoài">Nước ngoài</option>
+                <option value="Chết">Chết</option>
+                <option value="Khác">Khác / Trống</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterBhyt" class="sr-only">Lọc BHYT</label>
+              <select id="filterBhyt">
+                <option value="">Tất cả BHYT</option>
+                <option value="Có">Có BHYT</option>
+                <option value="Chưa">Chưa có BHYT</option>
+              </select>
+            </div>
+            <div><label for="filterCategory" class="sr-only">Lọc phân loại</label><select id="filterCategory"><option value="">Tất cả phân loại</option></select></div>
+          </div>
+          <div id="activeAgeFilterBar" class="hidden" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.82rem;">
+            <span class="badge b-sky" id="activeAgeFilterLabel"></span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearAgeFilter" style="padding:2px 8px; font-size:0.76rem;">Bỏ lọc độ tuổi</button>
+          </div>
+        </div>
+
+        <div id="loadingBox" class="empty-state hidden">
+          <div class="spinner"></div>
+          <p>Đang tải dữ liệu từ Google Sheets...</p>
+        </div>
+
+        <div id="errorBox" class="empty-state hidden">
+          <h3 style="color:var(--danger);">Không thể tải dữ liệu</h3>
+          <p id="errorBoxMsg"></p>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRetry">Thử lại</button>
+        </div>
+
+        <div id="emptyBox" class="empty-state hidden">
+          <h3>Chưa có dữ liệu nhân khẩu</h3>
+          <p>Thêm nhân khẩu mới, nhập từ file CSV, hoặc nạp dữ liệu giả lập để thử giao diện.</p>
+          <div class="action-group" style="justify-content:center; margin-top:10px;">
+            <button type="button" class="btn btn-accent btn-sm" id="btnEmptyAdd">+ Thêm nhân khẩu</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnLoadDemo">Nạp 6 dòng giả lập</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="desktopTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:72px;">STT / Hộ</th>
+                <th style="min-width:210px;">Thông tin nhân khẩu</th>
+                <th style="min-width:200px;">Hộ &amp; Gia đình</th>
+                <th style="min-width:240px;">Địa chỉ cư trú</th>
+                <th style="min-width:200px;">Trạng thái &amp; Ghi chú</th>
+                <th style="text-align:right; width:130px;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-list" id="mobileList"></div>
+
+        <div class="pagination">
+          <span id="pageInfo">0 kết quả</span>
+          <div class="action-group">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPrevPage">Trước</button>
+            <span id="pageNumber">1 / 1</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnNextPage">Sau</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Quản lý theo hộ -->
+    <section id="tab-households" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:12px;">
         <div class="card-header">
-          <h2 class="card-title">Bước 1 — Gắn mã Google Apps Script vào Google Sheets</h2>
-          <a href="https://docs.google.com/spreadsheets/d/15oRVGim4gKpd4P6KAhobH2bwfsRYYEwLgeA748gHhQw/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Mở Google Sheet gốc</a>
+          <h2 class="card-title">Danh sách hộ gia đình</h2>
+          <div class="search-box" style="max-width:320px;">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="hhSearch" class="sr-only">Tìm hộ gia đình</label>
+            <input type="search" id="hhSearch" placeholder="Tìm chủ hộ, STT hộ, tổ...">
+          </div>
+        </div>
+      </div>
+      <div id="householdContainer" class="household-grid"></div>
+      <div id="householdEmpty" class="card empty-state hidden">
+        <h3>Không tìm thấy hộ gia đình</h3>
+        <p>Điền <strong>STT hộ</strong> hoặc <strong>Họ và tên chủ hộ</strong> để tự động gom nhóm.</p>
+      </div>
+    </section>
+
+    <!-- Tab: Cài đặt & Hướng dẫn -->
+    <section id="tab-guide" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-header">
+          <h2 class="card-title">Bước 1 — Gắn mã Apps Script vào Google Sheets</h2>
+          <a href="https://docs.google.com/spreadsheets/d/15oRVGim4gKpd4P6KAhobH2bwfsRYYEwLgeA748gHhQw/edit" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Mở Google Sheet</a>
         </div>
         <div class="card-body">
           <ol class="guide-steps">
-            <li>Mở Google Sheet <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong> (tab <strong>Danh sách chia hộ</strong>, đúng 20 cột từ A đến T).</li>
-            <li>Chọn menu <strong>Tiện ích mở rộng (Extensions)</strong> → <strong>Apps Script</strong>.</li>
-            <li>Xóa toàn bộ mã cũ trong <code>Code.gs</code>, bấm nút <strong>Sao chép mã Code.gs</strong> bên dưới và dán vào.</li>
-            <li>Trong mã <code>Code.gs</code>, đặt <strong>Mã PIN</strong> đăng nhập (<code>ACCESS_PIN</code>) để bảo vệ dữ liệu công dân phía máy chủ Google.</li>
-            <li>Bấm <strong>Triển khai (Deploy)</strong> → <strong>Tùy chọn triển khai mới (New deployment)</strong> → chọn loại <strong>Ứng dụng web (Web app)</strong>.</li>
-            <li>Phần <em>Thực thi dưới dạng</em>: chọn <strong>Tôi (Me)</strong>. Phần <em>Người có quyền truy cập</em>: chọn <strong>Bất kỳ ai (Anyone)</strong> (khuyến nghị giữ <code>ACCESS_PIN</code> để chặn người ngoài xem dữ liệu cá nhân).</li>
-            <li>Bấm <strong>Triển khai</strong>, cấp quyền, rồi sao chép URL dạng <code>https://script.google.com/macros/s/.../exec</code>.</li>
-            <li>Quay lại trang web này → bấm nút <strong>Kết nối Sheet</strong> trên thanh đầu trang → nhập <strong>Mã PIN</strong> đăng nhập (URL đã được cố định sẵn) → bấm <strong>Lưu &amp; Tải dữ liệu</strong>.</li>
+            <li>Mở bảng tính <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong> (tab <strong>Danh sách chia hộ</strong>, 20 cột A–T).</li>
+            <li>Chọn <strong>Tiện ích mở rộng → Apps Script</strong>, dán toàn bộ mã <code>Code.gs</code> bên dưới.</li>
+            <li>Đặt <strong>Mã PIN</strong> đăng nhập tại dòng <code>ACCESS_PIN</code> (chạy trên máy chủ Google, không lộ trên GitHub).</li>
+            <li>Bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi: <strong>Tôi</strong>, Quyền truy cập: <strong>Bất kỳ ai</strong>).</li>
+            <li>Bấm <strong>Kết nối Sheet</strong> trên thanh đầu trang để nhập Mã PIN và tải dữ liệu.</li>
           </ol>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-            <strong>Nội dung file <code>Code.gs</code></strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+            <strong>Mã <code>Code.gs</code></strong>
             <button type="button" class="btn btn-accent btn-sm" id="btnCopyGas">Sao chép mã Code.gs</button>
           </div>
           <div class="code-box" id="gasCodeBox"></div>
@@ -1483,19 +785,14 @@
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Bước 2 — Đưa trang web lên GitHub Pages</h2>
-        </div>
+        <div class="card-header"><h2 class="card-title">Bước 2 — Đưa lên GitHub Pages</h2></div>
         <div class="card-body">
-          <ol class="guide-steps">
-            <li>Đăng nhập GitHub, tạo một repository mới (ví dụ: <code>quan-ly-dan-cu-hai-van</code>), nên chọn <strong>Private</strong> hoặc lưu ý tuyệt đối <strong>không ghi URL Apps Script hay mật khẩu trực tiếp vào file HTML</strong>.</li>
-            <li>Đổi tên file web này thành <code>index.html</code> rồi tải lên (<strong>Add file → Upload files</strong>) và bấm <strong>Commit changes</strong>.</li>
-            <li>Vào <strong>Settings</strong> → <strong>Pages</strong> → mục <em>Branch</em> chọn <strong>main</strong>, thư mục <strong>/(root)</strong> → bấm <strong>Save</strong>.</li>
-            <li>Sau 1–2 phút, GitHub sẽ cấp đường dẫn web. Mở trang trên điện thoại hoặc máy tính của cán bộ, vào <strong>Kết nối Sheet</strong> để nhập URL Apps Script và mã truy cập.</li>
+          <ol class="guide-steps" style="margin-bottom:6px;">
+            <li>Tạo repository trên GitHub và tải file <code>index.html</code> lên thư mục gốc (<code>/</code>).</li>
+            <li>Vào <strong>Settings → Pages</strong> → chọn Branch <strong>main</strong>, thư mục <strong>/(root)</strong> → <strong>Save</strong>.</li>
+            <li>Chia sẻ link GitHub Pages kèm Mã PIN cho lãnh đạo ấp. Mỗi thiết bị chỉ cần nhập Mã PIN đúng 1 lần.</li>
           </ol>
-          <p class="form-hint" style="margin:0;">
-            <strong>Lưu ý bảo mật dữ liệu công dân:</strong> File HTML đưa lên GitHub hoàn toàn <em>không chứa dữ liệu thật</em> và <em>không chứa mật khẩu</em>. Mọi dữ liệu cá nhân (CCCD, SĐT, địa chỉ) chỉ nằm trong Google Sheet riêng của bạn và truyền qua HTTPS.
-          </p>
+          <p class="form-hint" style="margin:0;">File HTML công khai <strong>không chứa dữ liệu thật</strong> và <strong>không chứa Mã PIN</strong>.</p>
         </div>
       </div>
     </section>
@@ -1511,81 +808,32 @@
       <form id="residentForm" novalidate>
         <div class="modal-body">
           <input type="hidden" id="editRowKey">
-
           <div class="form-section-title">1. Thông tin cá nhân</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label for="f_stt">STT</label>
-              <input type="text" id="f_stt" placeholder="Tự động nếu để trống">
-            </div>
-            <div class="form-group">
-              <label for="f_name">Họ và tên <span class="req">*</span></label>
-              <input type="text" id="f_name" required placeholder="Nguyễn Văn A">
-              <div class="form-error" id="err_name"></div>
-            </div>
-            <div class="form-group">
-              <label for="f_dob">Ngày sinh</label>
-              <input type="text" id="f_dob" placeholder="DD/MM/YYYY (VD: 15/08/1985)">
-              <div class="form-hint">Nhập DD/MM/YYYY hoặc chỉ năm sinh (VD: 1985)</div>
-            </div>
+            <div class="form-group"><label for="f_stt">STT</label><input type="text" id="f_stt" placeholder="Tự động nếu để trống"></div>
+            <div class="form-group"><label for="f_name">Họ và tên <span class="req">*</span></label><input type="text" id="f_name" required placeholder="Nguyễn Văn A"><div class="form-error" id="err_name"></div></div>
+            <div class="form-group"><label for="f_dob">Ngày sinh</label><input type="text" id="f_dob" placeholder="DD/MM/YYYY"></div>
             <div class="form-group">
               <label for="f_gender">Giới tính</label>
-              <select id="f_gender">
-                <option value="">-- Chọn --</option>
-                <option value="Nam">Nam</option>
-                <option value="Nữ">Nữ</option>
-                <option value="Khác">Khác</option>
-              </select>
+              <select id="f_gender"><option value="">-- Chọn --</option><option value="Nam">Nam</option><option value="Nữ">Nữ</option></select>
             </div>
-            <div class="form-group">
-              <label for="f_cccd">Số ĐDCN/ CCCD/ CMND</label>
-              <input type="text" id="f_cccd" inputmode="numeric" placeholder="12 chữ số (hoặc 9 số CMND)">
-              <div class="form-error" id="err_cccd"></div>
-            </div>
-            <div class="form-group">
-              <label for="f_phone">SĐT</label>
-              <input type="tel" id="f_phone" inputmode="tel" placeholder="VD: 0901234567">
-              <div class="form-error" id="err_phone"></div>
-            </div>
+            <div class="form-group"><label for="f_cccd">Số ĐDCN/ CCCD/ CMND</label><input type="text" id="f_cccd" inputmode="numeric" placeholder="9 hoặc 12 chữ số"><div class="form-error" id="err_cccd"></div></div>
+            <div class="form-group"><label for="f_phone">SĐT</label><input type="tel" id="f_phone" inputmode="tel" placeholder="09xxxxxxxx"><div class="form-error" id="err_phone"></div></div>
           </div>
 
-          <div class="form-section-title">2. Thông tin hộ gia đình &amp; cư trú</div>
+          <div class="form-section-title">2. Hộ gia đình &amp; cư trú</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label for="f_head">Họ và tên chủ hộ</label>
-              <input type="text" id="f_head" placeholder="Họ tên chủ hộ">
-            </div>
-            <div class="form-group">
-              <label for="f_hst">HST (Quan hệ với chủ hộ / Mã hộ)</label>
-              <input type="text" id="f_hst" placeholder="VD: Chủ hộ, Vợ, Con...">
-            </div>
-            <div class="form-group">
-              <label for="f_hh_stt">STT hộ</label>
-              <input type="text" id="f_hh_stt" placeholder="VD: H001 hoặc 1">
-            </div>
-            <div class="form-group">
-              <label for="f_to">Tổ</label>
-              <input type="text" id="f_to" placeholder="VD: Tổ 1">
-            </div>
-            <div class="form-group full">
-              <label for="f_perm_addr">Nơi thường trú</label>
-              <input type="text" id="f_perm_addr" placeholder="Ấp Hải Vân, ...">
-            </div>
-            <div class="form-group full">
-              <label for="f_curr_addr">Nơi ở hiện tại</label>
-              <input type="text" id="f_curr_addr" placeholder="Nếu giống thường trú có thể ghi lại">
-            </div>
-            <div class="form-group">
-              <label for="f_father">Họ tên cha</label>
-              <input type="text" id="f_father">
-            </div>
-            <div class="form-group">
-              <label for="f_mother">Họ tên mẹ</label>
-              <input type="text" id="f_mother">
-            </div>
+            <div class="form-group"><label for="f_head">Họ và tên chủ hộ</label><input type="text" id="f_head"></div>
+            <div class="form-group"><label for="f_hst">HST</label><input type="text" id="f_hst"></div>
+            <div class="form-group"><label for="f_hh_stt">STT hộ</label><input type="text" id="f_hh_stt"></div>
+            <div class="form-group"><label for="f_to">Tổ</label><input type="text" id="f_to" placeholder="1–12"></div>
+            <div class="form-group full"><label for="f_perm_addr">Nơi thường trú</label><input type="text" id="f_perm_addr"></div>
+            <div class="form-group full"><label for="f_curr_addr">Nơi ở hiện tại</label><input type="text" id="f_curr_addr"></div>
+            <div class="form-group"><label for="f_father">Họ tên cha</label><input type="text" id="f_father"></div>
+            <div class="form-group"><label for="f_mother">Họ tên mẹ</label><input type="text" id="f_mother"></div>
           </div>
 
-          <div class="form-section-title">3. Theo dõi quản lý, BHYT &amp; sức khỏe</div>
+          <div class="form-section-title">3. Phân loại, BHYT &amp; sức khỏe</div>
           <div class="form-grid">
             <div class="form-group">
               <label for="f_active">Còn ở</label>
@@ -1600,43 +848,28 @@
             </div>
             <div class="form-group">
               <label for="f_category">Phân loại</label>
-              <input type="text" id="f_category" list="categorySuggestions" placeholder="VD: Thường trú, Tạm trú, Hộ nghèo...">
-              <datalist id="categorySuggestions">
+              <input type="text" id="f_category" list="catList" placeholder="Hộ rõ / Hộ không rõ">
+              <datalist id="catList">
                 <option value="Hộ rõ"></option>
                 <option value="Hộ không rõ"></option>
                 <option value="Thường trú"></option>
                 <option value="Tạm trú"></option>
                 <option value="Người cao tuổi"></option>
                 <option value="Hộ nghèo"></option>
-                <option value="Hộ cận nghèo"></option>
                 <option value="Trẻ em"></option>
               </datalist>
             </div>
             <div class="form-group">
               <label for="f_bhyt">BHYT</label>
-              <input type="text" id="f_bhyt" list="bhytSuggestions" placeholder="VD: Có / Chưa / Mã thẻ">
-              <datalist id="bhytSuggestions">
-                <option value="Có"></option>
-                <option value="Chưa"></option>
-                <option value="Hết hạn"></option>
-              </datalist>
+              <input type="text" id="f_bhyt" list="yesNoList" placeholder="Có / Không">
             </div>
             <div class="form-group">
               <label for="f_health">Khám sức khỏe</label>
-              <input type="text" id="f_health" list="healthSuggestions" placeholder="VD: Đã khám / Chưa khám / Ngày khám">
-              <datalist id="healthSuggestions">
-                <option value="Đã khám"></option>
-                <option value="Chưa khám"></option>
-              </datalist>
+              <input type="text" id="f_health" list="yesNoList" placeholder="Có / Không">
+              <datalist id="yesNoList"><option value="Có"></option><option value="Không"></option></datalist>
             </div>
-            <div class="form-group full">
-              <label for="f_note">Ghi chú</label>
-              <textarea id="f_note" placeholder="Thông tin lưu ý..."></textarea>
-            </div>
-            <div class="form-group full">
-              <label for="f_extra">Ghi nhận thêm</label>
-              <textarea id="f_extra" placeholder="Ghi nhận bổ sung từ các đợt rà soát..."></textarea>
-            </div>
+            <div class="form-group full"><label for="f_note">Ghi chú</label><textarea id="f_note"></textarea></div>
+            <div class="form-group full"><label for="f_extra">Ghi nhận thêm</label><textarea id="f_extra"></textarea></div>
           </div>
         </div>
         <div class="modal-footer">
@@ -1647,7 +880,7 @@
     </div>
   </div>
 
-  <!-- Modal: Xem chi tiết -->
+  <!-- Modal: Chi tiết -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
     <div class="modal">
       <div class="modal-header">
@@ -1662,15 +895,15 @@
     </div>
   </div>
 
-  <!-- Modal: Xác nhận xóa -->
+  <!-- Modal: Xóa -->
   <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2 class="modal-title" id="deleteModalTitle" style="color:var(--danger);">Xác nhận xóa nhân khẩu</h2>
+        <h2 class="modal-title" id="deleteModalTitle" style="color:var(--danger);">Xác nhận xóa</h2>
         <button type="button" class="btn-icon" id="btnCloseDeleteModal" aria-label="Đóng">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0;">Bạn có chắc chắn muốn xóa hồ sơ của <strong id="deleteTargetName"></strong>? Thao tác này sẽ xóa dòng tương ứng khỏi danh sách (và khỏi Google Sheets nếu đang kết nối).</p>
+        <p style="margin:0;">Xóa hồ sơ của <strong id="deleteTargetName"></strong> khỏi danh sách (và Google Sheets nếu đang kết nối)?</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" id="btnCancelDelete">Hủy</button>
@@ -1679,7 +912,7 @@
     </div>
   </div>
 
-  <!-- Modal: Cài đặt kết nối Google Sheets -->
+  <!-- Modal: Kết nối Sheet -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal modal-sm">
       <div class="modal-header">
@@ -1688,40 +921,29 @@
       </div>
       <form id="settingsForm">
         <div class="modal-body">
-          <p class="form-hint" style="margin-top:0;">Thông tin kết nối chỉ lưu trên trình duyệt của thiết bị này, không đưa lên mã nguồn GitHub.</p>
-          <div class="form-group" style="margin-bottom:12px;">
+          <div class="form-group" style="margin-bottom:10px;">
             <label for="cfgGasUrl">URL Google Apps Script Web App</label>
             <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
-            <div class="form-hint">Xem tab <strong>Cài đặt Google Sheets &amp; GitHub</strong> để lấy mã và cách triển khai.</div>
           </div>
-          <div class="form-group" style="margin-bottom:12px;">
+          <div class="form-group" style="margin-bottom:10px;">
             <label for="cfgApiKey">Mã PIN đăng nhập</label>
-            <input type="password" id="cfgApiKey" inputmode="numeric" placeholder="Nhập mã PIN quản lý ấp" autocomplete="off">
+            <input type="password" id="cfgApiKey" inputmode="numeric" placeholder="••••••••" autocomplete="off">
           </div>
-          <div class="form-group">
-            <label>Bảng tính mục tiêu</label>
-            <div style="font-size:0.86rem; color:var(--text-muted); padding:8px 10px; background:#F8FAFC; border:1px solid var(--border); border-radius:6px;">
-              <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong><br>
-              Tab: <code>Danh sách chia hộ</code> (20 cột A–T)
-            </div>
-          </div>
-        </div>
-        <div style="padding:0 20px 14px; display:flex; flex-direction:column; gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" id="btnCopyShareLink" style="width:100%;">Sao chép link chia sẻ cho lãnh đạo ấp</button>
-          <div class="form-hint" style="margin:0;">Link chia sẻ chỉ kèm URL kết nối Sheet (không kèm mã PIN). Khi mở trên máy khác, chỉ cần nhập mã PIN 1 lần.</div>
+          <p class="form-hint" style="margin-bottom:0;">Link chỉ kèm URL kết nối, không kèm Mã PIN.</p>
         </div>
         <div class="modal-footer" style="justify-content:space-between;">
           <button type="button" class="btn btn-outline btn-sm" id="btnDisconnectSheet">Ngắt kết nối</button>
-          <div style="display:flex; gap:8px;">
+          <div class="action-group">
             <button type="button" class="btn btn-outline" id="btnCancelSettings">Đóng</button>
-            <button type="submit" class="btn btn-accent">Lưu &amp; Tải dữ liệu</button>
+            <button type="submit" class="btn btn-accent">Lưu &amp; Tải</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Đăng nhập bằng Mã PIN -->
+  <!-- Modal: Đăng nhập Mã PIN -->
   <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal modal-sm">
       <div class="modal-header">
@@ -1730,15 +952,15 @@
       </div>
       <form id="authForm">
         <div class="modal-body">
-          <p class="form-hint" style="margin-top:0;">Hệ thống đã kết nối sẵn tới Google Sheet <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong>. Nhập Mã PIN để mở và quản lý dữ liệu chung của ấp.</p>
+          <p class="form-hint" style="margin-top:0;">Đã kết nối tới <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong>. Nhập Mã PIN để mở dữ liệu chung của ấp.</p>
           <div class="form-group">
-            <label for="authKeyInput">Mã PIN (8 chữ số)</label>
-            <input type="password" id="authKeyInput" inputmode="numeric" placeholder="••••••••" autocomplete="off" required style="letter-spacing:0.25em; font-size:1.1rem; text-align:center;">
+            <label for="authKeyInput">Mã PIN</label>
+            <input type="password" id="authKeyInput" class="pin-input" inputmode="numeric" placeholder="••••••••" autocomplete="off" required>
             <div class="form-error" id="authErrorMsg"></div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" id="btnAuthOpenSettings">Đổi URL Sheet</button>
+          <button type="button" class="btn btn-outline" id="btnAuthOpenSettings">Đổi URL</button>
           <button type="submit" class="btn btn-accent">Đăng nhập</button>
         </div>
       </form>
@@ -1751,95 +973,52 @@
     (function () {
       'use strict';
 
-      // ================================================================
-      // CẤU HÌNH CỐ ĐỊNH ĐỂ CHIA SẺ CHO LÃNH ĐẠO ẤP (DÁN 1 LẦN DUY NHẤT)
-      // Dán URL Apps Script Web App (.../exec) vào giữa hai dấu nháy bên dưới
-      // trước khi tải file index.html lên GitHub Pages.
-      // LƯU Ý BẢO MẬT: KHÔNG ghi mật khẩu API_KEY vào đây!
-      // ================================================================
+      // URL Apps Script cố định dùng chung cho lãnh đạo ấp (KHÔNG ghi Mã PIN vào file HTML này)
       const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzuQ1ttuZOhuV1xfJNn7kA-E9P6IogB2_LS64FC8O-Gcb9KI_U5bgzaACuN0PwEkS7w/exec';
-
-      const SHEET_NAME = 'Danh sách chia hộ';
       const STORAGE_CFG = 'ql_dancu_haivan_cfg_v1';
       const STORAGE_DATA = 'ql_dancu_haivan_local_v1';
       const PAGE_SIZE = 15;
 
       const COLUMNS = [
-        'STT',
-        'Họ và tên',
-        'Ngày sinh',
-        'Giới tính',
-        'Số ĐDCN/ CCCD/ CMND',
-        'SĐT',
-        'Họ và tên chủ hộ',
-        'HST',
-        'STT hộ',
-        'Tổ',
-        'Nơi thường trú',
-        'Nơi ở hiện tại',
-        'Họ tên cha',
-        'Họ tên mẹ',
-        'Còn ở',
-        'Ghi chú',
-        'Ghi nhận thêm',
-        'Phân loại',
-        'BHYT',
-        'Khám sức khỏe'
+        'STT', 'Họ và tên', 'Ngày sinh', 'Giới tính', 'Số ĐDCN/ CCCD/ CMND',
+        'SĐT', 'Họ và tên chủ hộ', 'HST', 'STT hộ', 'Tổ',
+        'Nơi thường trú', 'Nơi ở hiện tại', 'Họ tên cha', 'Họ tên mẹ',
+        'Còn ở', 'Ghi chú', 'Ghi nhận thêm', 'Phân loại', 'BHYT', 'Khám sức khỏe'
       ];
 
-      const GAS_SCRIPT = `// Dán toàn bộ mã này vào Google Sheets -> Tiện ích mở rộng -> Apps Script
-// Đặt Mã PIN đăng nhập phía máy chủ Google (ví dụ: '30041975').
-// KHÔNG ghi mã PIN này vào file index.html công khai trên GitHub.
+      const GAS_SCRIPT = `// Dán vào Google Sheets -> Tiện ích mở rộng -> Apps Script
 const SHEET_NAME = 'Danh sách chia hộ';
-const ACCESS_PIN = '';
+const ACCESS_PIN = ''; // Đặt mã PIN đăng nhập tại đây (ví dụ: '30041975')
 
-const HEADERS = [
-  'STT', 'Họ và tên', 'Ngày sinh', 'Giới tính', 'Số ĐDCN/ CCCD/ CMND',
-  'SĐT', 'Họ và tên chủ hộ', 'HST', 'STT hộ', 'Tổ',
-  'Nơi thường trú', 'Nơi ở hiện tại', 'Họ tên cha', 'Họ tên mẹ',
-  'Còn ở', 'Ghi chú', 'Ghi nhận thêm', 'Phân loại', 'BHYT', 'Khám sức khỏe'
-];
+const HEADERS = ${JSON.stringify(COLUMNS)};
 
 function jsonResponse(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function getSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) {
-    sh = ss.getSheets()[0];
-  }
-  return sh;
+  return ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
 }
 
-function checkKey(provided) {
+function checkPin(provided) {
   if (!ACCESS_PIN) return true;
   return String(provided || '').trim() === String(ACCESS_PIN).trim();
 }
 
 function doGet(e) {
   try {
-    const key = e && e.parameter ? (e.parameter.pin || e.parameter.key || '') : '';
-    if (!checkKey(key)) {
-      return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
-    }
+    const pin = e && e.parameter ? (e.parameter.pin || e.parameter.key || '') : '';
+    if (!checkPin(pin)) return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
     const sh = getSheet();
     const lastRow = sh.getLastRow();
-    if (lastRow < 2) {
-      return jsonResponse({ ok: true, records: [] });
-    }
+    if (lastRow < 2) return jsonResponse({ ok: true, records: [] });
     const values = sh.getRange(2, 1, lastRow - 1, HEADERS.length).getDisplayValues();
     const records = [];
     values.forEach((row, idx) => {
-      const hasData = row.some(cell => String(cell).trim() !== '');
-      if (!hasData) return;
+      if (!row.some(cell => String(cell).trim() !== '')) return;
       const obj = { _rowIndex: idx + 2 };
-      HEADERS.forEach((h, cIdx) => {
-        obj[h] = row[cIdx] !== undefined ? String(row[cIdx]) : '';
-      });
+      HEADERS.forEach((h, cIdx) => { obj[h] = row[cIdx] !== undefined ? String(row[cIdx]) : ''; });
       records.push(obj);
     });
     return jsonResponse({ ok: true, records: records });
@@ -1853,41 +1032,29 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const body = JSON.parse(e.postData.contents || '{}');
-    if (!checkKey(body.pin || body.key)) {
-      return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
-    }
-    const action = body.action;
+    if (!checkPin(body.pin || body.key)) return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
     const sh = getSheet();
+    const rec = body.record || {};
+    const row = HEADERS.map(h => rec[h] !== undefined ? String(rec[h]) : '');
 
-    if (action === 'create') {
-      const rec = body.record || {};
-      const row = HEADERS.map(h => rec[h] !== undefined ? String(rec[h]) : '');
+    if (body.action === 'create') {
       if (!row[0]) row[0] = String(Math.max(1, sh.getLastRow()));
       sh.appendRow(row);
       return jsonResponse({ ok: true, rowIndex: sh.getLastRow() });
     }
-
-    if (action === 'update') {
-      const rowIndex = Number(body.rowIndex);
-      if (!rowIndex || rowIndex < 2 || rowIndex > sh.getLastRow()) {
-        return jsonResponse({ ok: false, error: 'Không tìm thấy dòng cần cập nhật' });
-      }
-      const rec = body.record || {};
-      const row = HEADERS.map(h => rec[h] !== undefined ? String(rec[h]) : '');
+    const rowIndex = Number(body.rowIndex);
+    if (!rowIndex || rowIndex < 2 || rowIndex > sh.getLastRow()) {
+      return jsonResponse({ ok: false, error: 'Không tìm thấy dòng cần xử lý' });
+    }
+    if (body.action === 'update') {
       sh.getRange(rowIndex, 1, 1, HEADERS.length).setValues([row]);
       return jsonResponse({ ok: true });
     }
-
-    if (action === 'delete') {
-      const rowIndex = Number(body.rowIndex);
-      if (!rowIndex || rowIndex < 2 || rowIndex > sh.getLastRow()) {
-        return jsonResponse({ ok: false, error: 'Không tìm thấy dòng cần xóa' });
-      }
+    if (body.action === 'delete') {
       sh.deleteRow(rowIndex);
       return jsonResponse({ ok: true });
     }
-
-    return jsonResponse({ ok: false, error: 'Hành động không hợp lệ: ' + action });
+    return jsonResponse({ ok: false, error: 'Hành động không hợp lệ' });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
   } finally {
@@ -1895,164 +1062,167 @@ function doPost(e) {
   }
 }`;
 
-      // State
       const state = {
         records: [],
         filtered: [],
         page: 1,
-        mode: 'local', // 'local' | 'sheet'
+        mode: 'local',
         cfg: { url: '', key: '' },
+        ageFilter: '',
         deleteTargetId: null,
         detailTargetId: null,
         charts: {}
       };
 
-      // Safe localStorage helpers
-      function readStorage(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (err) {
-          return fallback;
-        }
-      }
+      const $ = id => document.getElementById(id);
 
-      function writeStorage(key, val) {
-        try {
-          localStorage.setItem(key, JSON.stringify(val));
-        } catch (err) {
-          // ignore quota/sandbox errors
-        }
+      function readStorage(k, fallback) {
+        try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
       }
-
-      function escapeHtml(str) {
+      function writeStorage(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ }
+      }
+      function esc(str) {
         return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
-
-      function showToast(msg, type = '') {
-        const box = document.getElementById('toastContainer');
+      function uid() { return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7); }
+      function toast(msg, type = '') {
         const el = document.createElement('div');
         el.className = 'toast ' + type;
         el.textContent = msg;
-        box.appendChild(el);
-        setTimeout(() => {
-          el.remove();
-        }, 3600);
+        $('toastContainer').appendChild(el);
+        setTimeout(() => el.remove(), 3400);
       }
-
-      function uid() {
-        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
-      }
-
-      function setBadge(status, text) {
-        const b = document.getElementById('connBadge');
-        b.classList.remove('connected', 'error');
-        if (status) b.classList.add(status);
-        document.getElementById('connText').textContent = text;
-      }
-
-      // Normalize record helpers
-      function isBhytYes(v) {
-        const s = String(v || '').trim().toLowerCase();
-        if (!s || s === 'chưa' || s === 'không' || s === 'hết hạn' || s === '0') return false;
-        return true;
-      }
-
-      function isHealthYes(v) {
-        const s = String(v || '').trim().toLowerCase();
-        if (!s || s.includes('chưa') || s === 'không' || s === '0') return false;
-        return true;
-      }
-
-      function isActiveHere(v) {
-        const s = String(v || '').trim().toLowerCase();
-        if (!s) return false;
-        return s.includes('còn') || s === 'có';
-      }
-
-      function extractBirthYear(dob) {
-        const s = String(dob || '').trim();
-        const m = s.match(/(\d{4})/);
-        if (m) {
-          const y = parseInt(m[1], 10);
-          if (y >= 1900 && y <= new Date().getFullYear()) return y;
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
         }
-        return null;
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(successMsg, 'success'); }
+        catch { toast('Vui lòng sao chép thủ công', 'warning'); }
+        ta.remove();
       }
 
-      // Data Loading
+      // Data predicates & color mapping
+      const isYes = v => {
+        const s = String(v || '').trim().toLowerCase();
+        return Boolean(s && s !== 'chưa' && s !== 'không' && !s.includes('chưa') && s !== 'hết hạn' && s !== '0');
+      };
+      const isActive = v => {
+        const s = String(v || '').trim().toLowerCase();
+        return s.includes('còn') || s === 'có';
+      };
+      const birthYear = dob => {
+        const m = String(dob || '').match(/(\d{4})/);
+        if (!m) return null;
+        const y = parseInt(m[1], 10);
+        return y >= 1900 && y <= new Date().getFullYear() ? y : null;
+      };
+      const calcAge = dob => {
+        const y = birthYear(dob);
+        return y === null ? null : (new Date().getFullYear() - y);
+      };
+      const AGE_LABELS = {
+        u16: 'Độ tuổi: Dưới 16 tuổi',
+        '18_27': 'Độ tuổi: Từ 18–27 tuổi',
+        o60: 'Độ tuổi: Trên 60 tuổi',
+        o75: 'Độ tuổi: Trên 75 tuổi'
+      };
+
+      function getCategoryMeta(cat) {
+        const c = String(cat || '').trim().toLowerCase();
+        if (c.includes('hộ không rõ')) return { badge: 'b-danger', card: 'accent-danger' };
+        if (c.includes('hộ rõ')) return { badge: 'b-ok', card: 'accent-ok' };
+        if (c.includes('thường trú')) return { badge: 'b-sky', card: 'accent-sky' };
+        if (c.includes('tạm trú')) return { badge: 'b-plum', card: 'accent-plum' };
+        if (c.includes('cao tuổi')) return { badge: 'b-orange', card: 'accent-orange' };
+        if (c.includes('nghèo')) return { badge: 'b-danger', card: 'accent-danger' };
+        if (c.includes('trẻ em')) return { badge: 'b-pink', card: 'accent-pink' };
+        return { badge: 'b-jade', card: '' };
+      }
+
+      function getStatusBadge(st) {
+        const s = String(st || '').trim().toLowerCase();
+        if (s.includes('còn') || s === 'có') return 'b-ok';
+        if (s.includes('vắng')) return 'b-warn';
+        if (s.includes('bán nhà')) return 'b-plum';
+        if (s.includes('nước ngoài')) return 'b-sky';
+        if (s.includes('chết') || s.includes('mất')) return 'b-danger';
+        return 'b-muted';
+      }
+
+      function setConn(cls, text) {
+        const b = $('connBadge');
+        b.classList.remove('connected', 'error');
+        if (cls) b.classList.add(cls);
+        $('connText').textContent = text;
+      }
+
+      function hideStates() {
+        $('loadingBox').classList.add('hidden');
+        $('errorBox').classList.add('hidden');
+        $('emptyBox').classList.add('hidden');
+      }
+
       function loadLocalData() {
         state.mode = 'local';
         const saved = readStorage(STORAGE_DATA, []);
         state.records = Array.isArray(saved) ? saved : [];
-        document.getElementById('modeBanner').classList.remove('hidden');
-        setBadge('', 'Chế độ cục bộ');
+        $('modeBanner').classList.remove('hidden');
+        setConn('', 'Chế độ cục bộ');
         hideStates();
         refreshAll();
       }
 
-      function saveLocalData() {
-        writeStorage(STORAGE_DATA, state.records);
-      }
-
-      function hideStates() {
-        document.getElementById('loadingBox').style.display = 'none';
-        document.getElementById('errorBox').style.display = 'none';
-        document.getElementById('emptyBox').style.display = 'none';
-      }
-
       async function fetchFromSheet() {
-        if (!state.cfg.url) {
-          loadLocalData();
-          return;
-        }
+        if (!state.cfg.url) return loadLocalData();
         hideStates();
-        document.getElementById('loadingBox').style.display = 'block';
-        document.getElementById('desktopTableWrap').style.display = 'none';
-        document.getElementById('mobileList').style.display = 'none';
-        setBadge('', 'Đang đồng bộ...');
+        $('loadingBox').classList.remove('hidden');
+        setConn('', 'Đang tải...');
 
         try {
           const sep = state.cfg.url.includes('?') ? '&' : '?';
-          const url = state.cfg.url + sep + 'key=' + encodeURIComponent(state.cfg.key || '') + '&t=' + Date.now();
-          const res = await fetch(url, { method: 'GET' });
+          const url = state.cfg.url + sep + 'pin=' + encodeURIComponent(state.cfg.key || '') + '&t=' + Date.now();
+          const res = await fetch(url);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (!data.ok) {
             if (String(data.error || '').includes('PIN') || String(data.error || '').includes('API_KEY')) {
-              setBadge('error', 'Cần mã truy cập');
+              setConn('error', 'Cần Mã PIN');
               hideStates();
-              document.getElementById('errorBox').style.display = 'block';
-              document.getElementById('errorBoxMsg').textContent = 'Hệ thống đang được bảo vệ bằng Mã PIN. Vui lòng nhập đúng Mã PIN để tải dữ liệu.';
-              document.getElementById('authErrorMsg').textContent = state.cfg.key ? 'Mã PIN không đúng, vui lòng thử lại.' : '';
-              document.getElementById('authKeyInput').value = '';
+              $('errorBox').classList.remove('hidden');
+              $('errorBoxMsg').textContent = 'Nhập đúng Mã PIN để mở dữ liệu.';
+              $('authErrorMsg').textContent = state.cfg.key ? 'Mã PIN không đúng, vui lòng thử lại.' : '';
+              $('authKeyInput').value = '';
               openModal('authModal');
               return;
             }
-            throw new Error(data.error || 'Lỗi không xác định từ Apps Script');
+            throw new Error(data.error || 'Lỗi từ Apps Script');
           }
-
           state.mode = 'sheet';
-          state.records = (data.records || []).map(r => ({
-            ...r,
-            _id: 'row_' + r._rowIndex
-          }));
-          document.getElementById('modeBanner').classList.add('hidden');
-          setBadge('connected', 'Đã kết nối Sheet');
+          state.records = (data.records || []).map(r => ({ ...r, _id: 'row_' + r._rowIndex }));
+          $('modeBanner').classList.add('hidden');
+          setConn('connected', 'Đã kết nối');
           hideStates();
           refreshAll();
-          showToast('Đã tải ' + state.records.length + ' nhân khẩu từ Google Sheets', 'success');
+          toast('Đã tải ' + state.records.length.toLocaleString('vi-VN') + ' nhân khẩu', 'success');
         } catch (err) {
-          setBadge('error', 'Lỗi kết nối');
+          setConn('error', 'Lỗi kết nối');
           hideStates();
-          document.getElementById('errorBox').style.display = 'block';
-          document.getElementById('errorBoxMsg').textContent = 'Chi tiết: ' + err.message + '. Kiểm tra lại URL Web App, Mã PIN và quyền truy cập "Bất kỳ ai".';
-          showToast('Không thể kết nối Google Sheets', 'error');
+          $('errorBox').classList.remove('hidden');
+          $('errorBoxMsg').textContent = 'Chi tiết: ' + err.message;
+          toast('Không thể kết nối Google Sheets', 'error');
         }
       }
 
@@ -2060,148 +1230,68 @@ function doPost(e) {
         const res = await fetch(state.cfg.url, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ ...payload, key: state.cfg.key || '' })
+          body: JSON.stringify({ ...payload, pin: state.cfg.key || '', key: state.cfg.key || '' })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Thao tác thất bại trên Google Sheets');
+        if (!data.ok) throw new Error(data.error || 'Thao tác thất bại');
         return data;
       }
 
-      // Filtering & Rendering
-      function populateFilterOptions() {
-        const toSet = new Set();
-        const catSet = new Set();
+      // Renderers
+      function sortTo(a, b) {
+        const na = parseInt(a, 10), nb = parseInt(b, 10);
+        if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        return a.localeCompare(b, 'vi');
+      }
+
+      function populateFilters() {
+        const tos = new Set(), cats = new Set();
         state.records.forEach(r => {
           const t = String(r['Tổ'] || '').trim();
           const c = String(r['Phân loại'] || '').trim();
-          if (t) toSet.add(t);
-          if (c) catSet.add(c);
+          if (t) tos.add(t);
+          if (c) cats.add(c);
         });
-
-        const toSel = document.getElementById('filterTo');
-        const oldTo = toSel.value;
-        toSel.innerHTML = '<option value="">Tất cả Tổ</option>';
-        Array.from(toSet).sort().forEach(t => {
-          const o = document.createElement('option');
-          o.value = t;
-          o.textContent = t;
-          toSel.appendChild(o);
-        });
-        toSel.value = oldTo;
-
-        const catSel = document.getElementById('filterCategory');
-        const oldCat = catSel.value;
-        catSel.innerHTML = '<option value="">Tất cả phân loại</option>';
-        Array.from(catSet).sort().forEach(c => {
-          const o = document.createElement('option');
-          o.value = c;
-          o.textContent = c;
-          catSel.appendChild(o);
-        });
-        catSel.value = oldCat;
-      }
-
-      function applyFilters() {
-        const q = document.getElementById('searchInput').value.trim().toLowerCase();
-        const fTo = document.getElementById('filterTo').value;
-        const fGen = document.getElementById('filterGender').value;
-        const fSt = document.getElementById('filterStatus').value;
-        const fBhyt = document.getElementById('filterBhyt').value;
-        const fCat = document.getElementById('filterCategory').value;
-
-        state.filtered = state.records.filter(r => {
-          if (q) {
-            const hay = [
-              r['Họ và tên'], r['Số ĐDCN/ CCCD/ CMND'], r['SĐT'],
-              r['Họ và tên chủ hộ'], r['STT hộ'], r['Tổ'], r['Nơi ở hiện tại']
-            ].join(' ').toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          if (fTo && String(r['Tổ'] || '').trim() !== fTo) return false;
-          if (fGen && String(r['Giới tính'] || '').trim() !== fGen) return false;
-          if (fSt) {
-            const st = String(r['Còn ở'] || '').trim().toLowerCase();
-            if (fSt === 'Còn ở' && !isActiveHere(r['Còn ở'])) return false;
-            else if (fSt === 'Vắng mặt' && !st.includes('vắng')) return false;
-            else if (fSt === 'Bán nhà' && !st.includes('bán nhà')) return false;
-            else if (fSt === 'Chết' && !st.includes('chết')) return false;
-            else if (fSt === 'Nước ngoài' && !st.includes('nước ngoài')) return false;
-            else if (fSt === 'Chuyển đi' && (isActiveHere(r['Còn ở']) || st.includes('vắng') || st.includes('bán nhà') || st.includes('chết') || st.includes('nước ngoài'))) return false;
-          }
-          if (fBhyt === 'Có' && !isBhytYes(r['BHYT'])) return false;
-          if (fBhyt === 'Chưa' && isBhytYes(r['BHYT'])) return false;
-          if (fCat && String(r['Phân loại'] || '').trim() !== fCat) return false;
-          return true;
-        });
-
-        const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
-        if (state.page > totalPages) state.page = totalPages;
-        renderResidents();
-      }
-
-      // Color-coding helpers for categories, status, gender
-      function getCategoryMeta(cat) {
-        const c = String(cat || '').trim().toLowerCase();
-        if (c.includes('hộ không rõ')) return { badge: 'badge-cat-hokhongro', card: 'cat-hokhongro', dot: '#DC2626', key: 'Hộ không rõ' };
-        if (c.includes('hộ rõ')) return { badge: 'badge-cat-horo', card: 'cat-horo', dot: '#059669', key: 'Hộ rõ' };
-        if (c.includes('thường trú')) return { badge: 'badge-cat-thuongtru', card: 'cat-thuongtru', dot: '#2563EB', key: 'Thường trú' };
-        if (c.includes('tạm trú')) return { badge: 'badge-cat-tamtru', card: 'cat-tamtru', dot: '#7C3AED', key: 'Tạm trú' };
-        if (c.includes('cao tuổi')) return { badge: 'badge-cat-nct', card: 'cat-nct', dot: '#EA580C', key: 'Người cao tuổi' };
-        if (c.includes('cận nghèo')) return { badge: 'badge-cat-canngheo', card: 'cat-canngheo', dot: '#D97706', key: 'Hộ cận nghèo' };
-        if (c.includes('nghèo')) return { badge: 'badge-cat-ngheo', card: 'cat-ngheo', dot: '#DC2626', key: 'Hộ nghèo' };
-        if (c.includes('trẻ em')) return { badge: 'badge-cat-treem', card: 'cat-treem', dot: '#DB2777', key: 'Trẻ em' };
-        return { badge: 'badge-cat-khac', card: '', dot: '#0284C7', key: cat || 'Chưa phân loại' };
-      }
-
-      function getStatusBadgeClass(status) {
-        const s = String(status || '').trim().toLowerCase();
-        if (s.includes('còn') || s === 'có') return 'badge-st-con';
-        if (s.includes('vắng')) return 'badge-st-tamvang';
-        if (s.includes('bán nhà')) return 'badge-st-bannha';
-        if (s.includes('nước ngoài')) return 'badge-st-nuocngoai';
-        if (s.includes('mất') || s.includes('chết')) return 'badge-st-mat';
-        return 'badge-st-chuyendi';
-      }
-
-      function getGenderBadgeClass(gender) {
-        const g = String(gender || '').trim().toLowerCase();
-        if (g === 'nam') return 'badge-nam';
-        if (g === 'nữ') return 'badge-nu';
-        return 'badge-muted';
+        const fill = (id, label, items, sorter) => {
+          const sel = $(id), prev = sel.value;
+          sel.innerHTML = `<option value="">${label}</option>`;
+          Array.from(items).sort(sorter).forEach(v => {
+            const o = document.createElement('option');
+            o.value = v; o.textContent = v;
+            sel.appendChild(o);
+          });
+          sel.value = prev;
+        };
+        fill('filterTo', 'Tất cả Tổ', tos, sortTo);
+        fill('filterCategory', 'Tất cả phân loại', cats);
       }
 
       function renderCategoryPills() {
-        const grid = document.getElementById('categoryPillGrid');
-        if (!grid) return;
-        const list = state.records;
-        const total = list.length;
-
-        const cHoRo = list.filter(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ rõ').length;
-        const cHoKoRo = list.filter(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ không rõ').length;
-        const cConO = list.filter(r => isActiveHere(r['Còn ở'])).length;
-        const cVang = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('vắng')).length;
-        const cBanNha = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('bán nhà')).length;
-        const cNuocNgoai = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('nước ngoài')).length;
-        const cChet = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('chết')).length;
-
+        const list = state.records, total = list.length;
+        const countBy = fn => list.filter(fn).length;
         const items = [
-          { name: 'Hộ rõ', count: cHoRo, filterType: 'cat', val: 'Hộ rõ', dot: '#059669', bg: '#ECFDF5', color: '#065F46' },
-          { name: 'Hộ không rõ', count: cHoKoRo, filterType: 'cat', val: 'Hộ không rõ', dot: '#DC2626', bg: '#FEF2F2', color: '#991B1B' },
-          { name: 'Còn ở', count: cConO, filterType: 'st', val: 'Còn ở', dot: '#10B981', bg: '#F0FDF4', color: '#047857' },
-          { name: 'Vắng mặt', count: cVang, filterType: 'st', val: 'Vắng mặt', dot: '#D97706', bg: '#FFFBEB', color: '#92400E' },
-          { name: 'Bán nhà', count: cBanNha, filterType: 'st', val: 'Bán nhà', dot: '#7C3AED', bg: '#F5F3FF', color: '#5B21B6' },
-          { name: 'Nước ngoài', count: cNuocNgoai, filterType: 'st', val: 'Nước ngoài', dot: '#2563EB', bg: '#EFF6FF', color: '#1E40AF' },
-          { name: 'Chết', count: cChet, filterType: 'st', val: 'Chết', dot: '#475569', bg: '#F1F5F9', color: '#334155' }
+          { name: 'Hộ rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ rõ'), type: 'cat', val: 'Hộ rõ', dot: '#0F6A4A', bg: '#E6F5EF', color: '#0F6A4A' },
+          { name: 'Hộ không rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ không rõ'), type: 'cat', val: 'Hộ không rõ', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' },
+          { name: 'Còn ở', count: countBy(r => isActive(r['Còn ở'])), type: 'st', val: 'Còn ở', dot: '#1B8A7A', bg: '#E6F4F2', color: '#146E61' },
+          { name: 'Vắng mặt', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('vắng')), type: 'st', val: 'Vắng mặt', dot: '#C47A12', bg: '#FDF3E1', color: '#9A5B06' },
+          { name: 'Bán nhà', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('bán nhà')), type: 'st', val: 'Bán nhà', dot: '#5B3E96', bg: '#F2EEFB', color: '#5B3E96' },
+          { name: 'Nước ngoài', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('nước ngoài')), type: 'st', val: 'Nước ngoài', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
+          { name: 'Chết', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('chết')), type: 'st', val: 'Chết', dot: '#5F707A', bg: '#EEF2F5', color: '#495A65' },
+          { name: 'Tổng Nam', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nam'), type: 'gen', val: 'Nam', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
+          { name: 'Tổng Nữ', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ'), type: 'gen', val: 'Nữ', dot: '#9B2C5E', bg: '#FBEDF3', color: '#9B2C5E' },
+          { name: 'Dưới 16 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a < 16; }), type: 'age', val: 'u16', dot: '#0284C7', bg: '#F0F9FF', color: '#075985' },
+          { name: 'Từ 18–27 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a >= 18 && a <= 27; }), type: 'age', val: '18_27', dot: '#0F6A4A', bg: '#ECFDF5', color: '#0F6A4A' },
+          { name: 'Trên 60 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 60; }), type: 'age', val: 'o60', dot: '#9C4210', bg: '#FEF0E6', color: '#9C4210' },
+          { name: 'Trên 75 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 75; }), type: 'age', val: 'o75', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' }
         ];
-
-        grid.innerHTML = items.map(it => {
+        $('categoryPillGrid').innerHTML = items.map(it => {
           const pct = total ? ((it.count * 100) / total).toFixed(1) : '0.0';
-          return `<button type="button" class="cat-pill" data-filter-type="${it.filterType}" data-filter-val="${escapeHtml(it.val)}" style="background:${it.bg}; border-color:${it.dot}33;">
+          return `<button type="button" class="cat-pill" data-filter-type="${it.type}" data-filter-val="${esc(it.val)}" style="background:${it.bg}; border-color:${it.dot}33;">
             <div class="cat-pill-left">
               <div class="cat-pill-top">
                 <span class="cat-pill-dot" style="background:${it.dot};"></span>
-                <span class="cat-pill-name">${escapeHtml(it.name)}</span>
+                <span class="cat-pill-name">${esc(it.name)}</span>
               </div>
               <div class="cat-pill-pct">${pct}% nhân khẩu</div>
             </div>
@@ -2211,233 +1301,263 @@ function doPost(e) {
       }
 
       function renderKPIs() {
-        const list = state.records;
-        const total = list.length;
+        const list = state.records, total = list.length;
         const male = list.filter(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nam').length;
         const female = list.filter(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ').length;
         const hhKeys = new Set();
         list.forEach(r => {
-          const k = String(r['STT hộ'] || '').trim() || String(r['Họ và tên chủ hộ'] || '').trim();
+          const k = String(r['STT hộ'] || '').trim() || String(r['HST'] || '').trim() || String(r['Họ và tên chủ hộ'] || '').trim();
           if (k) hhKeys.add(k.toLowerCase());
         });
-        const hhCount = hhKeys.size;
-        const active = list.filter(r => isActiveHere(r['Còn ở'])).length;
+        const hh = hhKeys.size;
+        const active = list.filter(r => isActive(r['Còn ở'])).length;
         const left = total - active;
-        const bhyt = list.filter(r => isBhytYes(r['BHYT'])).length;
-        const health = list.filter(r => isHealthYes(r['Khám sức khỏe'])).length;
+        const bhyt = list.filter(r => isYes(r['BHYT'])).length;
+        const health = list.filter(r => isYes(r['Khám sức khỏe'])).length;
+        const pct = n => total ? `${Math.round(n * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
 
-        document.getElementById('kpiTotal').textContent = total.toLocaleString('vi-VN');
-        document.getElementById('kpiTotalSub').textContent = `${male} nam • ${female} nữ`;
-        document.getElementById('kpiHouseholds').textContent = hhCount.toLocaleString('vi-VN');
-        document.getElementById('kpiAvgHH').textContent = hhCount ? `TB ${(total / hhCount).toFixed(1)} người/hộ` : 'Chưa có mã hộ';
-        document.getElementById('kpiActive').textContent = active.toLocaleString('vi-VN');
-        document.getElementById('kpiActivePct').textContent = total ? `${Math.round(active * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
-        document.getElementById('kpiLeft').textContent = left.toLocaleString('vi-VN');
-        document.getElementById('kpiLeftSub').textContent = total ? `${Math.round(left * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
+        $('kpiTotal').textContent = total.toLocaleString('vi-VN');
+        $('kpiTotalSub').textContent = `${male.toLocaleString('vi-VN')} nam • ${female.toLocaleString('vi-VN')} nữ`;
+        $('kpiHouseholds').textContent = hh.toLocaleString('vi-VN');
+        $('kpiAvgHH').textContent = hh ? `TB ${(total / hh).toFixed(1)} người/hộ` : 'Chưa có mã hộ';
+        $('kpiActive').textContent = active.toLocaleString('vi-VN');
+        $('kpiActivePct').textContent = pct(active);
+        $('kpiLeft').textContent = left.toLocaleString('vi-VN');
+        $('kpiLeftSub').textContent = pct(left);
+        $('kpiBhyt').textContent = bhyt.toLocaleString('vi-VN');
+        $('kpiBhytPct').textContent = pct(bhyt);
+        $('kpiHealth').textContent = health.toLocaleString('vi-VN');
+        $('kpiHealthPct').textContent = pct(health);
         renderCategoryPills();
-        document.getElementById('kpiBhyt').textContent = bhyt.toLocaleString('vi-VN');
-        document.getElementById('kpiBhytPct').textContent = total ? `${Math.round(bhyt * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
-        document.getElementById('kpiHealth').textContent = health.toLocaleString('vi-VN');
-        document.getElementById('kpiHealthPct').textContent = total ? `${Math.round(health * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
+      }
+
+      function applyFilters() {
+        const q = $('searchInput').value.trim().toLowerCase();
+        const fTo = $('filterTo').value;
+        const fGen = $('filterGender').value;
+        const fSt = $('filterStatus').value;
+        const fBhyt = $('filterBhyt').value;
+        const fCat = $('filterCategory').value;
+
+        state.filtered = state.records.filter(r => {
+          if (q) {
+            const hay = [r['Họ và tên'], r['Số ĐDCN/ CCCD/ CMND'], r['SĐT'], r['Họ và tên chủ hộ'], r['STT hộ'], r['Tổ'], r['Nơi ở hiện tại']].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          if (fTo && String(r['Tổ'] || '').trim() !== fTo) return false;
+          if (fGen && String(r['Giới tính'] || '').trim() !== fGen) return false;
+          if (fSt) {
+            const st = String(r['Còn ở'] || '').trim().toLowerCase();
+            if (fSt === 'Còn ở' && !isActive(r['Còn ở'])) return false;
+            else if (fSt === 'Vắng mặt' && !st.includes('vắng')) return false;
+            else if (fSt === 'Bán nhà' && !st.includes('bán nhà')) return false;
+            else if (fSt === 'Nước ngoài' && !st.includes('nước ngoài')) return false;
+            else if (fSt === 'Chết' && !st.includes('chết')) return false;
+            else if (fSt === 'Khác' && (isActive(r['Còn ở']) || st.includes('vắng') || st.includes('bán nhà') || st.includes('nước ngoài') || st.includes('chết'))) return false;
+          }
+          if (fBhyt === 'Có' && !isYes(r['BHYT'])) return false;
+          if (fBhyt === 'Chưa' && isYes(r['BHYT'])) return false;
+          if (fCat && String(r['Phân loại'] || '').trim() !== fCat) return false;
+          if (state.ageFilter) {
+            const age = calcAge(r['Ngày sinh']);
+            if (age === null) return false;
+            if (state.ageFilter === 'u16' && !(age < 16)) return false;
+            if (state.ageFilter === '18_27' && !(age >= 18 && age <= 27)) return false;
+            if (state.ageFilter === 'o60' && !(age > 60)) return false;
+            if (state.ageFilter === 'o75' && !(age > 75)) return false;
+          }
+          return true;
+        });
+
+        const bar = $('activeAgeFilterBar');
+        if (state.ageFilter) {
+          $('activeAgeFilterLabel').textContent = AGE_LABELS[state.ageFilter] || state.ageFilter;
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+        const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+        if (state.page > tp) state.page = tp;
+        renderResidents();
       }
 
       function renderResidents() {
-        const tbody = document.getElementById('tableBody');
-        const mobileList = document.getElementById('mobileList');
-        const emptyBox = document.getElementById('emptyBox');
-        const deskWrap = document.getElementById('desktopTableWrap');
-
-        tbody.innerHTML = '';
-        mobileList.innerHTML = '';
+        const tbody = $('tableBody'), mobile = $('mobileList'), empty = $('emptyBox');
+        tbody.innerHTML = ''; mobile.innerHTML = '';
 
         if (state.records.length === 0) {
-          emptyBox.style.display = 'block';
-          deskWrap.style.display = '';
-          mobileList.style.display = '';
-          document.getElementById('pageInfo').textContent = '0 kết quả';
-          document.getElementById('pageNumber').textContent = '1 / 1';
-          document.getElementById('btnPrevPage').disabled = true;
-          document.getElementById('btnNextPage').disabled = true;
+          empty.classList.remove('hidden');
+          $('pageInfo').textContent = '0 kết quả';
+          $('pageNumber').textContent = '1 / 1';
+          $('btnPrevPage').disabled = true;
+          $('btnNextPage').disabled = true;
           return;
         }
-
-        emptyBox.style.display = 'none';
-        deskWrap.style.display = '';
-        mobileList.style.display = '';
+        empty.classList.add('hidden');
 
         const total = state.filtered.length;
-        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
         const start = (state.page - 1) * PAGE_SIZE;
         const slice = state.filtered.slice(start, start + PAGE_SIZE);
 
         if (slice.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">Không tìm thấy nhân khẩu phù hợp với bộ lọc hiện tại.</td></tr>';
-          mobileList.innerHTML = '<div class="empty-state" style="padding:24px;"><p>Không tìm thấy nhân khẩu phù hợp.</p></div>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Không tìm thấy nhân khẩu phù hợp.</td></tr>';
+          mobile.innerHTML = '<div class="empty-state" style="padding:20px;"><p>Không tìm thấy nhân khẩu phù hợp.</p></div>';
         } else {
           slice.forEach((r, idx) => {
-            const bhyt = isBhytYes(r['BHYT']);
-            const health = isHealthYes(r['Khám sức khỏe']);
-            const sttShow = r['STT'] || (start + idx + 1);
-            const catMeta = getCategoryMeta(r['Phân loại']);
-            const stClass = getStatusBadgeClass(r['Còn ở']);
-            const genClass = getGenderBadgeClass(r['Giới tính']);
+            const stt = r['STT'] || (start + idx + 1);
+            const bhyt = isYes(r['BHYT']), health = isYes(r['Khám sức khỏe']);
+            const cat = getCategoryMeta(r['Phân loại']);
+            const stCls = getStatusBadge(r['Còn ở']);
+            const genCls = String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ' ? 'b-pink' : 'b-sky';
+
+            const noteParts = [r['Ghi chú'], r['Ghi nhận thêm']].filter(v => String(v || '').trim());
+            const noteText = noteParts.join(' • ');
+            const permAddr = r['Nơi thường trú'] || '—';
+            const currAddr = r['Nơi ở hiện tại'] || '—';
+            const sameAddr = permAddr.trim().toLowerCase() === currAddr.trim().toLowerCase();
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-              <td>${escapeHtml(sttShow)}</td>
               <td>
-                <div class="cell-name">${escapeHtml(r['Họ và tên'] || '—')}</div>
-                <div class="cell-sub">${escapeHtml(r['Số ĐDCN/ CCCD/ CMND'] || 'Chưa có CCCD')}</div>
+                <div style="font-weight:700; color:var(--primary);">#${esc(stt)}</div>
+                <div class="info-line"><span class="k">Hộ:</span> ${esc(r['STT hộ'] || '—')}</div>
+                <div class="info-line"><span class="k">Tổ:</span> ${esc(r['Tổ'] || '—')}</div>
               </td>
               <td>
-                <div>${escapeHtml(r['Ngày sinh'] || '—')}</div>
-                <div style="margin-top:3px;"><span class="badge ${genClass}">${escapeHtml(r['Giới tính'] || '—')}</span></div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="cell-name">${esc(r['Họ và tên'] || '—')}</span>
+                  <span class="badge ${genCls}">${esc(r['Giới tính'] || '—')}</span>
+                </div>
+                <div class="info-line"><span class="k">NS:</span> ${esc(r['Ngày sinh'] || '—')}</div>
+                <div class="info-line"><span class="k">CCCD:</span> ${esc(r['Số ĐDCN/ CCCD/ CMND'] || '—')}</div>
+                <div class="info-line"><span class="k">SĐT:</span> ${esc(r['SĐT'] || '—')}</div>
               </td>
               <td>
-                <div>${escapeHtml(r['Họ và tên chủ hộ'] || '—')}</div>
-                <div class="cell-sub">Hộ: ${escapeHtml(r['STT hộ'] || '—')} • ${escapeHtml(r['Tổ'] || '—')}</div>
-              </td>
-              <td>${escapeHtml(r['SĐT'] || '—')}</td>
-              <td>
-                <span class="badge ${stClass}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
-                ${r['Phân loại'] ? `<div style="margin-top:4px;"><span class="badge ${catMeta.badge}">${escapeHtml(r['Phân loại'])}</span></div>` : ''}
+                <div class="info-line" style="margin-top:0;"><span class="k">Chủ hộ:</span> <strong>${esc(r['Họ và tên chủ hộ'] || '—')}</strong></div>
+                <div class="info-line"><span class="k">HST:</span> ${esc(r['HST'] || '—')}</div>
+                <div class="info-line"><span class="k">Cha:</span> ${esc(r['Họ tên cha'] || '—')}</div>
+                <div class="info-line"><span class="k">Mẹ:</span> ${esc(r['Họ tên mẹ'] || '—')}</div>
               </td>
               <td>
-                <span class="badge ${bhyt ? 'badge-accent' : 'badge-warn'}">${bhyt ? 'Có BHYT' : 'Chưa BHYT'}</span>
-                <div style="margin-top:4px;"><span class="badge ${health ? 'badge-ok' : 'badge-muted'}">${health ? 'Đã KSK' : 'Chưa KSK'}</span></div>
+                <div class="info-line" style="margin-top:0;"><span class="k">Thường trú:</span> ${esc(permAddr)}</div>
+                <div class="info-line"><span class="k">Hiện tại:</span> ${sameAddr ? '<span style="color:var(--text-muted);">Giống thường trú</span>' : esc(currAddr)}</div>
+              </td>
+              <td>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  <span class="badge ${stCls}">${esc(r['Còn ở'] || '—')}</span>
+                  ${r['Phân loại'] ? `<span class="badge ${cat.badge}">${esc(r['Phân loại'])}</span>` : ''}
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
+                  <span class="badge ${bhyt ? 'b-jade' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
+                  <span class="badge ${health ? 'b-ok' : 'b-muted'}">${health ? 'KSK: Có' : 'KSK: Chưa'}</span>
+                </div>
+                ${noteText ? `<div class="info-note">${esc(noteText)}</div>` : ''}
               </td>
               <td style="text-align:right; white-space:nowrap;">
-                <button type="button" class="btn-icon" data-action="view" data-id="${escapeHtml(r._id)}" title="Xem chi tiết">Xem</button>
-                <button type="button" class="btn-icon" data-action="edit" data-id="${escapeHtml(r._id)}" title="Chỉnh sửa">Sửa</button>
-                <button type="button" class="btn-icon del" data-action="delete" data-id="${escapeHtml(r._id)}" title="Xóa">Xóa</button>
-              </td>
-            `;
+                <button type="button" class="btn-icon" data-action="view" data-id="${esc(r._id)}">Xem</button>
+                <button type="button" class="btn-icon" data-action="edit" data-id="${esc(r._id)}">Sửa</button>
+                <button type="button" class="btn-icon del" data-action="delete" data-id="${esc(r._id)}">Xóa</button>
+              </td>`;
             tbody.appendChild(tr);
 
             const card = document.createElement('div');
-            card.className = 'resident-card ' + catMeta.card;
+            card.className = 'resident-card ' + cat.card;
             card.innerHTML = `
               <div class="resident-card-top">
                 <div>
-                  <div class="cell-name">${escapeHtml(r['Họ và tên'] || '—')}</div>
-                  <div class="cell-sub">STT ${escapeHtml(sttShow)} • ${escapeHtml(r['Số ĐDCN/ CCCD/ CMND'] || 'Chưa có CCCD')}</div>
+                  <div class="cell-name">${esc(r['Họ và tên'] || '—')}</div>
+                  <div class="cell-sub">STT #${esc(stt)} • Hộ ${esc(r['STT hộ'] || '—')} • Tổ ${esc(r['Tổ'] || '—')}</div>
                 </div>
-                <span class="badge ${stClass}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
+                <span class="badge ${stCls}">${esc(r['Còn ở'] || '—')}</span>
               </div>
-              <div class="resident-meta">
-                <div><span class="lbl">Ngày sinh / GT</span>${escapeHtml(r['Ngày sinh'] || '—')} <span class="badge ${genClass}" style="margin-left:2px;">${escapeHtml(r['Giới tính'] || '—')}</span></div>
-                <div><span class="lbl">SĐT</span>${escapeHtml(r['SĐT'] || '—')}</div>
-                <div><span class="lbl">Chủ hộ</span>${escapeHtml(r['Họ và tên chủ hộ'] || '—')}</div>
-                <div><span class="lbl">STT hộ / Tổ</span>${escapeHtml(r['STT hộ'] || '—')} • ${escapeHtml(r['Tổ'] || '—')}</div>
+              <div class="card-block card-block-grid">
+                <div><span class="k">Ngày sinh / GT</span>${esc(r['Ngày sinh'] || '—')} <span class="badge ${genCls}">${esc(r['Giới tính'] || '—')}</span></div>
+                <div><span class="k">SĐT</span>${esc(r['SĐT'] || '—')}</div>
+                <div style="grid-column:1 / -1;"><span class="k">Số ĐDCN / CCCD</span>${esc(r['Số ĐDCN/ CCCD/ CMND'] || '—')}</div>
               </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-                <span class="badge ${bhyt ? 'badge-accent' : 'badge-warn'}">${bhyt ? 'Có BHYT' : 'Chưa BHYT'}</span>
-                <span class="badge ${health ? 'badge-ok' : 'badge-muted'}">${health ? 'Đã KSK' : 'Chưa KSK'}</span>
-                ${r['Phân loại'] ? `<span class="badge ${catMeta.badge}">${escapeHtml(r['Phân loại'])}</span>` : ''}
+              <div class="card-block card-block-grid">
+                <div><span class="k">Chủ hộ</span><strong>${esc(r['Họ và tên chủ hộ'] || '—')}</strong></div>
+                <div><span class="k">HST</span>${esc(r['HST'] || '—')}</div>
+                <div><span class="k">Cha</span>${esc(r['Họ tên cha'] || '—')}</div>
+                <div><span class="k">Mẹ</span>${esc(r['Họ tên mẹ'] || '—')}</div>
+              </div>
+              <div class="card-block">
+                <div class="info-line" style="margin-top:0;"><span class="k">Thường trú:</span> ${esc(permAddr)}</div>
+                <div class="info-line"><span class="k">Hiện tại:</span> ${sameAddr ? '<span style="color:var(--text-muted);">Giống thường trú</span>' : esc(currAddr)}</div>
+              </div>
+              <div class="card-block">
+                <div class="action-group">
+                  ${r['Phân loại'] ? `<span class="badge ${cat.badge}">${esc(r['Phân loại'])}</span>` : ''}
+                  <span class="badge ${bhyt ? 'b-jade' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
+                  <span class="badge ${health ? 'b-ok' : 'b-muted'}">${health ? 'KSK: Có' : 'KSK: Chưa'}</span>
+                </div>
+                ${noteText ? `<div class="info-note">${esc(noteText)}</div>` : ''}
               </div>
               <div class="resident-card-actions">
-                <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${escapeHtml(r._id)}">Chi tiết</button>
-                <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${escapeHtml(r._id)}">Sửa</button>
-                <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#FECACA;" data-action="delete" data-id="${escapeHtml(r._id)}">Xóa</button>
-              </div>
-            `;
-            mobileList.appendChild(card);
+                <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${esc(r._id)}">Chi tiết</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${esc(r._id)}">Sửa</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#F3C4C1;" data-action="delete" data-id="${esc(r._id)}">Xóa</button>
+              </div>`;
+            mobile.appendChild(card);
           });
         }
-
-        const from = total ? start + 1 : 0;
-        const to = Math.min(start + PAGE_SIZE, total);
-        document.getElementById('pageInfo').textContent = `Hiển thị ${from}–${to} / ${total} nhân khẩu`;
-        document.getElementById('pageNumber').textContent = `${state.page} / ${totalPages}`;
-        document.getElementById('btnPrevPage').disabled = state.page <= 1;
-        document.getElementById('btnNextPage').disabled = state.page >= totalPages;
+        $('pageInfo').textContent = `Hiển thị ${total ? start + 1 : 0}–${Math.min(start + PAGE_SIZE, total)} / ${total.toLocaleString('vi-VN')} nhân khẩu`;
+        $('pageNumber').textContent = `${state.page} / ${tp}`;
+        $('btnPrevPage').disabled = state.page <= 1;
+        $('btnNextPage').disabled = state.page >= tp;
       }
 
       function renderHouseholds() {
-        const container = document.getElementById('householdContainer');
-        const empty = document.getElementById('householdEmpty');
-        const q = document.getElementById('hhSearch').value.trim().toLowerCase();
-
+        const container = $('householdContainer'), empty = $('householdEmpty');
+        const q = $('hhSearch').value.trim().toLowerCase();
         const groups = new Map();
         state.records.forEach(r => {
           const sttHo = String(r['STT hộ'] || '').trim();
           const chuHo = String(r['Họ và tên chủ hộ'] || '').trim();
           const key = (sttHo || chuHo || 'Chưa phân hộ').toLowerCase();
           if (!groups.has(key)) {
-            groups.set(key, {
-              sttHo: sttHo || 'Chưa rõ',
-              chuHo: chuHo || 'Chưa ghi tên chủ hộ',
-              to: r['Tổ'] || 'Chưa rõ',
-              addr: r['Nơi thường trú'] || r['Nơi ở hiện tại'] || '',
-              members: []
-            });
+            groups.set(key, { sttHo: sttHo || 'Chưa rõ', chuHo: chuHo || 'Chưa ghi tên', to: r['Tổ'] || '—', addr: r['Nơi thường trú'] || '', members: [] });
           }
           groups.get(key).members.push(r);
         });
-
-        const arr = Array.from(groups.values()).filter(g => {
-          if (!q) return true;
-          return [g.sttHo, g.chuHo, g.to, g.addr].join(' ').toLowerCase().includes(q);
-        });
-
+        const list = Array.from(groups.values()).filter(g => !q || [g.sttHo, g.chuHo, g.to, g.addr].join(' ').toLowerCase().includes(q));
         container.innerHTML = '';
-        if (arr.length === 0) {
-          empty.style.display = 'block';
-          return;
-        }
-        empty.style.display = 'none';
-
-        arr.forEach(g => {
+        if (!list.length) { empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+        list.slice(0, 60).forEach(g => {
           const card = document.createElement('div');
           card.className = 'hh-card';
-          const memberRows = g.members.map(m => `
-            <li class="hh-member-item">
-              <div>
-                <strong>${escapeHtml(m['Họ và tên'] || '—')}</strong>
-                <div class="cell-sub">${escapeHtml(m['HST'] || 'Thành viên')} • ${escapeHtml(m['Ngày sinh'] || '—')} • ${escapeHtml(m['Giới tính'] || '—')}</div>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${escapeHtml(m._id)}">Xem</button>
-            </li>
-          `).join('');
-
           card.innerHTML = `
             <div class="hh-header">
-              <div>
-                <h3 class="hh-title">Hộ ${escapeHtml(g.sttHo)} — ${escapeHtml(g.chuHo)}</h3>
-                <div class="cell-sub">${escapeHtml(g.to)} ${g.addr ? '• ' + escapeHtml(g.addr) : ''}</div>
-              </div>
-              <span class="badge badge-primary">${g.members.length} người</span>
+              <div><h3 class="hh-title">Hộ ${esc(g.sttHo)} — ${esc(g.chuHo)}</h3><div class="cell-sub">Tổ ${esc(g.to)} ${g.addr ? '• ' + esc(g.addr) : ''}</div></div>
+              <span class="badge b-sky">${g.members.length} người</span>
             </div>
-            <ul class="hh-members">${memberRows}</ul>
-            <div style="padding:10px 16px; background:#F8FAFC; border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
-              <button type="button" class="btn btn-outline btn-sm" data-add-hh-stt="${escapeHtml(g.sttHo === 'Chưa rõ' ? '' : g.sttHo)}" data-add-hh-head="${escapeHtml(g.chuHo === 'Chưa ghi tên chủ hộ' ? '' : g.chuHo)}" data-add-hh-to="${escapeHtml(g.to === 'Chưa rõ' ? '' : g.to)}">+ Thêm thành viên</button>
-            </div>
-          `;
+            <ul class="hh-members">${g.members.map(m => `<li class="hh-member-item"><div><strong>${esc(m['Họ và tên'] || '—')}</strong><div class="cell-sub">${esc(m['Ngày sinh'] || '—')} • ${esc(m['Giới tính'] || '—')}</div></div><button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${esc(m._id)}">Xem</button></li>`).join('')}</ul>
+            <div style="padding:8px 14px; background:var(--surface-alt); border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-outline btn-sm" data-add-hh-stt="${esc(g.sttHo === 'Chưa rõ' ? '' : g.sttHo)}" data-add-hh-head="${esc(g.chuHo === 'Chưa ghi tên' ? '' : g.chuHo)}" data-add-hh-to="${esc(g.to === '—' ? '' : g.to)}">+ Thêm thành viên</button>
+            </div>`;
           container.appendChild(card);
         });
       }
 
       function renderStats() {
-        const list = state.records;
-        const toMap = new Map();
+        const list = state.records, toMap = new Map();
         const ageBins = { '0–17': 0, '18–35': 0, '36–59': 0, '60+': 0, 'Chưa rõ': 0 };
         const nowYear = new Date().getFullYear();
         let bhytYes = 0, healthYes = 0;
 
         list.forEach(r => {
-          const to = String(r['Tổ'] || '').trim() || 'Chưa phân tổ';
-          if (!toMap.has(to)) {
-            toMap.set(to, { hh: new Set(), total: 0, active: 0, bhyt: 0, health: 0 });
-          }
+          const to = String(r['Tổ'] || '').trim() || 'Khác';
+          if (!toMap.has(to)) toMap.set(to, { hh: new Set(), total: 0, active: 0, bhyt: 0, health: 0 });
           const st = toMap.get(to);
           st.total++;
-          const hk = String(r['STT hộ'] || '').trim() || String(r['Họ và tên chủ hộ'] || '').trim();
+          const hk = String(r['STT hộ'] || '').trim() || String(r['HST'] || '').trim() || String(r['Họ và tên chủ hộ'] || '').trim();
           if (hk) st.hh.add(hk.toLowerCase());
-          if (isActiveHere(r['Còn ở'])) st.active++;
-          if (isBhytYes(r['BHYT'])) { st.bhyt++; bhytYes++; }
-          if (isHealthYes(r['Khám sức khỏe'])) { st.health++; healthYes++; }
-
-          const y = extractBirthYear(r['Ngày sinh']);
+          if (isActive(r['Còn ở'])) st.active++;
+          if (isYes(r['BHYT'])) { st.bhyt++; bhytYes++; }
+          if (isYes(r['Khám sức khỏe'])) { st.health++; healthYes++; }
+          const y = birthYear(r['Ngày sinh']);
           if (!y) ageBins['Chưa rõ']++;
           else {
             const age = nowYear - y;
@@ -2448,161 +1568,100 @@ function doPost(e) {
           }
         });
 
-        // Summary table
-        const tbody = document.getElementById('summaryByToBody');
-        tbody.innerHTML = '';
-        const sortedTos = Array.from(toMap.keys()).sort((a, b) => {
-          const na = parseInt(a, 10), nb = parseInt(b, 10);
-          if (!isNaN(na) && !isNaN(nb)) return na - nb;
-          return a.localeCompare(b, 'vi');
-        });
-        if (sortedTos.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Chưa có dữ liệu thống kê</td></tr>';
-        } else {
-          sortedTos.forEach(t => {
-            const d = toMap.get(t);
-            const tr = document.createElement('tr');
-            const bp = d.total ? Math.round(d.bhyt * 100 / d.total) : 0;
-            const hp = d.total ? Math.round(d.health * 100 / d.total) : 0;
-            tr.innerHTML = `
-              <td><strong>${escapeHtml(t)}</strong></td>
-              <td>${d.hh.size}</td>
-              <td>${d.total}</td>
-              <td><span class="badge badge-st-con">${d.active}</span></td>
-              <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill" style="width:${bp}%;"></div></div><span>${d.bhyt}</span></div></td>
-              <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill health" style="width:${hp}%;"></div></div><span>${d.health}</span></div></td>
-            `;
-            tbody.appendChild(tr);
-          });
-        }
+        const sortedTos = Array.from(toMap.keys()).sort(sortTo);
+        const tbody = $('summaryByToBody');
+        tbody.innerHTML = sortedTos.length ? sortedTos.map(t => {
+          const d = toMap.get(t);
+          const bp = d.total ? Math.round(d.bhyt * 100 / d.total) : 0;
+          const hp = d.total ? Math.round(d.health * 100 / d.total) : 0;
+          return `<tr>
+            <td><strong>${isNaN(Number(t)) ? esc(t) : 'Tổ ' + esc(t)}</strong></td>
+            <td>${d.hh.size}</td>
+            <td>${d.total}</td>
+            <td><span class="badge b-ok">${d.active}</span></td>
+            <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill" style="width:${bp}%;"></div></div><span>${d.bhyt}</span></div></td>
+            <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill sky" style="width:${hp}%;"></div></div><span>${d.health}</span></div></td>
+          </tr>`;
+        }).join('') : '<tr><td colspan="6" style="text-align:center; padding:18px; color:var(--text-muted);">Chưa có dữ liệu</td></tr>';
 
         if (typeof Chart === 'undefined') return;
+        Object.values(state.charts).forEach(c => c && c.destroy());
 
-        // Destroy old charts
-        Object.keys(state.charts).forEach(k => {
-          if (state.charts[k]) state.charts[k].destroy();
-        });
-
-        const toCtx = document.getElementById('chartByTo').getContext('2d');
-        state.charts.to = new Chart(toCtx, {
+        state.charts.to = new Chart($('chartByTo'), {
           type: 'bar',
           data: {
-            labels: sortedTos.length ? sortedTos : ['Chưa có'],
-            datasets: [{
-              label: 'Nhân khẩu',
-              data: sortedTos.length ? sortedTos.map(t => toMap.get(t).total) : [0],
-              backgroundColor: ['#1D4ED8', '#0D9488', '#4F46E5', '#0284C7', '#D97706', '#7C3AED'],
-              borderRadius: 6
-            }]
+            labels: sortedTos.length ? sortedTos.map(t => isNaN(Number(t)) ? t : 'Tổ ' + t) : ['Chưa có'],
+            datasets: [{ label: 'Nhân khẩu', data: sortedTos.length ? sortedTos.map(t => toMap.get(t).total) : [0], backgroundColor: ['#0F4C5C', '#1B8A7A', '#1D5A8A', '#5B3E96', '#C47A12', '#2E7D6F'], borderRadius: 5 }]
           },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-          }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
         });
 
-        const hCtx = document.getElementById('chartHealth').getContext('2d');
-        state.charts.health = new Chart(hCtx, {
+        state.charts.health = new Chart($('chartHealth'), {
           type: 'bar',
           data: {
             labels: ['BHYT', 'Khám sức khỏe'],
             datasets: [
-              { label: 'Đã có / Đã khám', data: [bhytYes, healthYes], backgroundColor: '#0F766E', borderRadius: 6 },
-              { label: 'Chưa có / Chưa khám', data: [Math.max(0, list.length - bhytYes), Math.max(0, list.length - healthYes)], backgroundColor: '#CBD5E1', borderRadius: 6 }
+              { label: 'Có / Đã khám', data: [bhytYes, healthYes], backgroundColor: '#1B8A7A', borderRadius: 5 },
+              { label: 'Chưa / Trống', data: [Math.max(0, list.length - bhytYes), Math.max(0, list.length - healthYes)], backgroundColor: '#CFD8DF', borderRadius: 5 }
             ]
           },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } }
-          }
+          options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }
         });
 
-        const aCtx = document.getElementById('chartAge').getContext('2d');
-        state.charts.age = new Chart(aCtx, {
+        state.charts.age = new Chart($('chartAge'), {
           type: 'doughnut',
           data: {
             labels: Object.keys(ageBins),
-            datasets: [{
-              data: Object.values(ageBins),
-              backgroundColor: ['#38BDF8', '#1E3A5F', '#0F766E', '#B45309', '#94A3B8']
-            }]
+            datasets: [{ data: Object.values(ageBins), backgroundColor: ['#4BA3C3', '#0F4C5C', '#1B8A7A', '#C47A12', '#B0BEC5'] }]
           },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
-          }
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
         });
       }
 
       function refreshAll() {
-        populateFilterOptions();
+        populateFilters();
         renderKPIs();
         applyFilters();
         renderHouseholds();
         renderStats();
       }
 
-      // Modals
-      function openModal(id) {
-        document.getElementById(id).classList.add('open');
-      }
-
-      function closeModal(id) {
-        document.getElementById(id).classList.remove('open');
-      }
-
-      function clearFormErrors() {
-        ['err_name', 'err_cccd', 'err_phone'].forEach(id => {
-          document.getElementById(id).textContent = '';
-        });
-      }
+      // Modals & CRUD
+      const openModal = id => $(id).classList.add('open');
+      const closeModal = id => $(id).classList.remove('open');
+      const clearErr = () => ['err_name', 'err_cccd', 'err_phone'].forEach(i => $(i).textContent = '');
 
       function openAddModal(prefill) {
-        clearFormErrors();
-        document.getElementById('residentForm').reset();
-        document.getElementById('editRowKey').value = '';
-        document.getElementById('residentModalTitle').textContent = 'Thêm nhân khẩu mới';
-        document.getElementById('f_active').value = 'Còn ở';
-        document.getElementById('f_stt').value = String(state.records.length + 1);
+        clearErr();
+        $('residentForm').reset();
+        $('editRowKey').value = '';
+        $('residentModalTitle').textContent = 'Thêm nhân khẩu mới';
+        $('f_active').value = 'Còn ở';
+        $('f_stt').value = String(state.records.length + 1);
         if (prefill) {
-          if (prefill.sttHo) document.getElementById('f_hh_stt').value = prefill.sttHo;
-          if (prefill.chuHo) document.getElementById('f_head').value = prefill.chuHo;
-          if (prefill.to) document.getElementById('f_to').value = prefill.to;
+          if (prefill.sttHo) $('f_hh_stt').value = prefill.sttHo;
+          if (prefill.chuHo) $('f_head').value = prefill.chuHo;
+          if (prefill.to) $('f_to').value = prefill.to;
         }
         openModal('residentModal');
-        setTimeout(() => document.getElementById('f_name').focus(), 50);
+        setTimeout(() => $('f_name').focus(), 40);
       }
 
       function openEditModal(id) {
         const r = state.records.find(x => x._id === id);
         if (!r) return;
-        clearFormErrors();
-        document.getElementById('editRowKey').value = r._id;
-        document.getElementById('residentModalTitle').textContent = 'Chỉnh sửa nhân khẩu';
-        document.getElementById('f_stt').value = r['STT'] || '';
-        document.getElementById('f_name').value = r['Họ và tên'] || '';
-        document.getElementById('f_dob').value = r['Ngày sinh'] || '';
-        document.getElementById('f_gender').value = r['Giới tính'] || '';
-        document.getElementById('f_cccd').value = r['Số ĐDCN/ CCCD/ CMND'] || '';
-        document.getElementById('f_phone').value = r['SĐT'] || '';
-        document.getElementById('f_head').value = r['Họ và tên chủ hộ'] || '';
-        document.getElementById('f_hst').value = r['HST'] || '';
-        document.getElementById('f_hh_stt').value = r['STT hộ'] || '';
-        document.getElementById('f_to').value = r['Tổ'] || '';
-        document.getElementById('f_perm_addr').value = r['Nơi thường trú'] || '';
-        document.getElementById('f_curr_addr').value = r['Nơi ở hiện tại'] || '';
-        document.getElementById('f_father').value = r['Họ tên cha'] || '';
-        document.getElementById('f_mother').value = r['Họ tên mẹ'] || '';
-        document.getElementById('f_active').value = r['Còn ở'] || 'Còn ở';
-        document.getElementById('f_note').value = r['Ghi chú'] || '';
-        document.getElementById('f_extra').value = r['Ghi nhận thêm'] || '';
-        document.getElementById('f_category').value = r['Phân loại'] || '';
-        document.getElementById('f_bhyt').value = r['BHYT'] || '';
-        document.getElementById('f_health').value = r['Khám sức khỏe'] || '';
+        clearErr();
+        $('editRowKey').value = r._id;
+        $('residentModalTitle').textContent = 'Chỉnh sửa nhân khẩu';
+        const map = {
+          f_stt: 'STT', f_name: 'Họ và tên', f_dob: 'Ngày sinh', f_gender: 'Giới tính',
+          f_cccd: 'Số ĐDCN/ CCCD/ CMND', f_phone: 'SĐT', f_head: 'Họ và tên chủ hộ',
+          f_hst: 'HST', f_hh_stt: 'STT hộ', f_to: 'Tổ', f_perm_addr: 'Nơi thường trú',
+          f_curr_addr: 'Nơi ở hiện tại', f_father: 'Họ tên cha', f_mother: 'Họ tên mẹ',
+          f_active: 'Còn ở', f_note: 'Ghi chú', f_extra: 'Ghi nhận thêm',
+          f_category: 'Phân loại', f_bhyt: 'BHYT', f_health: 'Khám sức khỏe'
+        };
+        Object.entries(map).forEach(([elId, col]) => { $(elId).value = r[col] || ''; });
         openModal('residentModal');
       }
 
@@ -2610,537 +1669,313 @@ function doPost(e) {
         const r = state.records.find(x => x._id === id);
         if (!r) return;
         state.detailTargetId = id;
-        const body = document.getElementById('detailBody');
-        body.innerHTML = '<div class="detail-grid">' + COLUMNS.map(col => {
-          const isWide = col.includes('Nơi') || col.includes('Ghi');
-          return `<div class="detail-item ${isWide ? 'full' : ''}">
-            <div class="detail-lbl">${escapeHtml(col)}</div>
-            <div class="detail-val">${escapeHtml(r[col] || '—')}</div>
-          </div>`;
-        }).join('') + '</div>';
+        $('detailBody').innerHTML = '<div class="detail-grid">' + COLUMNS.map(c =>
+          `<div class="detail-item ${c.includes('Nơi') || c.includes('Ghi') ? 'full' : ''}"><div class="detail-lbl">${esc(c)}</div><div class="detail-val">${esc(r[c] || '—')}</div></div>`
+        ).join('') + '</div>';
         openModal('detailModal');
       }
 
-      function openDeleteModal(id) {
-        const r = state.records.find(x => x._id === id);
-        if (!r) return;
-        state.deleteTargetId = id;
-        document.getElementById('deleteTargetName').textContent = r['Họ và tên'] || 'hồ sơ này';
-        openModal('deleteModal');
-      }
-
-      // Form Submit
-      async function handleResidentSubmit(e) {
+      async function handleSubmit(e) {
         e.preventDefault();
-        clearFormErrors();
-
-        const name = document.getElementById('f_name').value.trim();
-        const cccd = document.getElementById('f_cccd').value.trim().replace(/\s+/g, '');
-        const phone = document.getElementById('f_phone').value.trim().replace(/\s+/g, '');
-
-        let valid = true;
-        if (!name) {
-          document.getElementById('err_name').textContent = 'Vui lòng nhập họ và tên.';
-          valid = false;
-        }
-        if (cccd && !/^\d{9}(\d{3})?$/.test(cccd)) {
-          document.getElementById('err_cccd').textContent = 'CCCD/CMND chỉ gồm 9 hoặc 12 chữ số.';
-          valid = false;
-        }
-        if (phone && !/^\d{9,11}$/.test(phone)) {
-          document.getElementById('err_phone').textContent = 'SĐT chỉ gồm 9 đến 11 chữ số.';
-          valid = false;
-        }
-        if (!valid) return;
+        clearErr();
+        const name = $('f_name').value.trim();
+        const cccd = $('f_cccd').value.trim().replace(/\s+/g, '');
+        const phone = $('f_phone').value.trim().replace(/\s+/g, '');
+        let ok = true;
+        if (!name) { $('err_name').textContent = 'Vui lòng nhập họ và tên.'; ok = false; }
+        if (cccd && !/^\d{9}(\d{3})?$/.test(cccd)) { $('err_cccd').textContent = 'CCCD/CMND gồm 9 hoặc 12 số.'; ok = false; }
+        if (phone && !/^\d{9,11}$/.test(phone)) { $('err_phone').textContent = 'SĐT gồm 9–11 số.'; ok = false; }
+        if (!ok) return;
 
         const record = {
-          'STT': document.getElementById('f_stt').value.trim(),
-          'Họ và tên': name,
-          'Ngày sinh': document.getElementById('f_dob').value.trim(),
-          'Giới tính': document.getElementById('f_gender').value,
-          'Số ĐDCN/ CCCD/ CMND': cccd,
-          'SĐT': phone,
-          'Họ và tên chủ hộ': document.getElementById('f_head').value.trim(),
-          'HST': document.getElementById('f_hst').value.trim(),
-          'STT hộ': document.getElementById('f_hh_stt').value.trim(),
-          'Tổ': document.getElementById('f_to').value.trim(),
-          'Nơi thường trú': document.getElementById('f_perm_addr').value.trim(),
-          'Nơi ở hiện tại': document.getElementById('f_curr_addr').value.trim(),
-          'Họ tên cha': document.getElementById('f_father').value.trim(),
-          'Họ tên mẹ': document.getElementById('f_mother').value.trim(),
-          'Còn ở': document.getElementById('f_active').value,
-          'Ghi chú': document.getElementById('f_note').value.trim(),
-          'Ghi nhận thêm': document.getElementById('f_extra').value.trim(),
-          'Phân loại': document.getElementById('f_category').value.trim(),
-          'BHYT': document.getElementById('f_bhyt').value.trim(),
-          'Khám sức khỏe': document.getElementById('f_health').value.trim()
+          'STT': $('f_stt').value.trim(), 'Họ và tên': name, 'Ngày sinh': $('f_dob').value.trim(),
+          'Giới tính': $('f_gender').value, 'Số ĐDCN/ CCCD/ CMND': cccd, 'SĐT': phone,
+          'Họ và tên chủ hộ': $('f_head').value.trim(), 'HST': $('f_hst').value.trim(),
+          'STT hộ': $('f_hh_stt').value.trim(), 'Tổ': $('f_to').value.trim(),
+          'Nơi thường trú': $('f_perm_addr').value.trim(), 'Nơi ở hiện tại': $('f_curr_addr').value.trim(),
+          'Họ tên cha': $('f_father').value.trim(), 'Họ tên mẹ': $('f_mother').value.trim(),
+          'Còn ở': $('f_active').value, 'Ghi chú': $('f_note').value.trim(),
+          'Ghi nhận thêm': $('f_extra').value.trim(), 'Phân loại': $('f_category').value.trim(),
+          'BHYT': $('f_bhyt').value.trim(), 'Khám sức khỏe': $('f_health').value.trim()
         };
 
-        const editId = document.getElementById('editRowKey').value;
-        const saveBtn = document.getElementById('btnSaveResident');
-        saveBtn.disabled = true;
-        saveBtn.textContent = 'Đang lưu...';
-
+        const editId = $('editRowKey').value;
+        const btn = $('btnSaveResident');
+        btn.disabled = true; btn.textContent = 'Đang lưu...';
         try {
           if (state.mode === 'sheet') {
             if (editId) {
               const target = state.records.find(x => x._id === editId);
               await postToSheet({ action: 'update', rowIndex: target._rowIndex, record });
-              showToast('Đã cập nhật lên Google Sheets', 'success');
+              toast('Đã cập nhật lên Google Sheets', 'success');
             } else {
               await postToSheet({ action: 'create', record });
-              showToast('Đã thêm nhân khẩu vào Google Sheets', 'success');
+              toast('Đã thêm vào Google Sheets', 'success');
             }
             closeModal('residentModal');
             await fetchFromSheet();
           } else {
             if (editId) {
-              const idx = state.records.findIndex(x => x._id === editId);
-              if (idx !== -1) state.records[idx] = { ...record, _id: editId };
-              showToast('Đã cập nhật hồ sơ (cục bộ)', 'success');
+              const i = state.records.findIndex(x => x._id === editId);
+              if (i !== -1) state.records[i] = { ...record, _id: editId };
             } else {
               state.records.push({ ...record, _id: uid() });
-              showToast('Đã thêm nhân khẩu (cục bộ)', 'success');
             }
-            saveLocalData();
+            writeStorage(STORAGE_DATA, state.records);
             closeModal('residentModal');
             refreshAll();
+            toast('Đã lưu cục bộ', 'success');
           }
         } catch (err) {
-          showToast('Lỗi khi lưu: ' + err.message, 'error');
+          toast('Lỗi lưu: ' + err.message, 'error');
         } finally {
-          saveBtn.disabled = false;
-          saveBtn.textContent = 'Lưu thông tin';
+          btn.disabled = false; btn.textContent = 'Lưu thông tin';
         }
       }
 
       async function confirmDelete() {
-        const id = state.deleteTargetId;
-        const target = state.records.find(x => x._id === id);
+        const target = state.records.find(x => x._id === state.deleteTargetId);
         if (!target) return;
-
-        const btn = document.getElementById('btnConfirmDelete');
-        btn.disabled = true;
-        btn.textContent = 'Đang xóa...';
-
+        const btn = $('btnConfirmDelete');
+        btn.disabled = true; btn.textContent = 'Đang xóa...';
         try {
           if (state.mode === 'sheet') {
             await postToSheet({ action: 'delete', rowIndex: target._rowIndex });
             closeModal('deleteModal');
-            showToast('Đã xóa khỏi Google Sheets', 'success');
+            toast('Đã xóa khỏi Google Sheets', 'success');
             await fetchFromSheet();
           } else {
-            state.records = state.records.filter(x => x._id !== id);
-            saveLocalData();
+            state.records = state.records.filter(x => x._id !== state.deleteTargetId);
+            writeStorage(STORAGE_DATA, state.records);
             closeModal('deleteModal');
             refreshAll();
-            showToast('Đã xóa hồ sơ (cục bộ)', 'success');
+            toast('Đã xóa cục bộ', 'success');
           }
         } catch (err) {
-          showToast('Lỗi khi xóa: ' + err.message, 'error');
+          toast('Lỗi xóa: ' + err.message, 'error');
         } finally {
-          btn.disabled = false;
-          btn.textContent = 'Xóa hồ sơ';
+          btn.disabled = false; btn.textContent = 'Xóa hồ sơ';
         }
       }
 
-      // CSV Export & Import
-      function csvEscape(v) {
-        const s = String(v == null ? '' : v);
-        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
-        return s;
-      }
-
+      // CSV
       function exportCsv() {
-        if (state.filtered.length === 0) {
-          showToast('Không có dữ liệu để xuất CSV', 'warning');
-          return;
-        }
-        const rows = [COLUMNS.map(csvEscape).join(',')];
-        state.filtered.forEach(r => {
-          rows.push(COLUMNS.map(c => csvEscape(r[c] || '')).join(','));
-        });
-        const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
+        if (!state.filtered.length) return toast('Không có dữ liệu để xuất', 'warning');
+        const q = v => { const s = String(v == null ? '' : v); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+        const rows = [COLUMNS.map(q).join(','), ...state.filtered.map(r => COLUMNS.map(c => q(r[c] || '')).join(','))];
         const a = document.createElement('a');
-        a.href = url;
+        a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
         a.download = 'quan-ly-dan-cu-ap-hai-van.csv';
-        document.body.appendChild(a);
         a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Đã xuất ' + state.filtered.length + ' dòng ra file CSV', 'success');
+        URL.revokeObjectURL(a.href);
+        toast('Đã xuất ' + state.filtered.length + ' dòng CSV', 'success');
       }
 
       function parseCsvLine(line) {
-        const out = [];
-        let cur = '';
-        let inQ = false;
+        const out = []; let cur = '', inQ = false;
         for (let i = 0; i < line.length; i++) {
           const ch = line[i];
-          if (ch === '"') {
-            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-            else inQ = !inQ;
-          } else if (ch === ',' && !inQ) {
-            out.push(cur);
-            cur = '';
-          } else {
-            cur += ch;
-          }
+          if (ch === '"') { if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+          else if (ch === ',' && !inQ) { out.push(cur); cur = ''; }
+          else cur += ch;
         }
-        out.push(cur);
-        return out;
+        out.push(cur); return out;
       }
 
-      function handleCsvImport(e) {
+      function importCsv(e) {
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function (ev) {
-          const text = String(ev.target.result || '').replace(/^\uFEFF/, '');
-          const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
-          if (lines.length < 2) {
-            showToast('File CSV không có dữ liệu', 'warning');
-            return;
-          }
-          const headers = parseCsvLine(lines[0]).map(h => h.trim());
+        reader.onload = ev => {
+          const lines = String(ev.target.result || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+          if (lines.length < 2) return toast('File CSV trống', 'warning');
+          const hdrs = parseCsvLine(lines[0]).map(h => h.trim());
           let count = 0;
           for (let i = 1; i < lines.length; i++) {
-            const cols = parseCsvLine(lines[i]);
-            const obj = { _id: uid() };
-            COLUMNS.forEach((c, idx) => {
-              const hIdx = headers.indexOf(c);
-              obj[c] = (hIdx !== -1 ? cols[hIdx] : cols[idx]) || '';
-            });
-            if (obj['Họ và tên'].trim()) {
-              state.records.push(obj);
-              count++;
-            }
+            const cols = parseCsvLine(lines[i]), obj = { _id: uid() };
+            COLUMNS.forEach((c, idx) => { const hIdx = hdrs.indexOf(c); obj[c] = (hIdx !== -1 ? cols[hIdx] : cols[idx]) || ''; });
+            if (obj['Họ và tên'].trim()) { state.records.push(obj); count++; }
           }
-          if (state.mode === 'local') saveLocalData();
+          if (state.mode === 'local') writeStorage(STORAGE_DATA, state.records);
           refreshAll();
-          showToast('Đã nhập ' + count + ' nhân khẩu vào chế độ xem cục bộ' + (state.mode === 'sheet' ? ' (bấm sửa/lưu để đẩy lên Sheet)' : ''), 'success');
+          toast('Đã nhập ' + count + ' nhân khẩu', 'success');
         };
         reader.readAsText(file, 'UTF-8');
         e.target.value = '';
       }
 
-      function loadDemoRecords() {
-        const sample = [
-          {
-            _id: uid(), 'STT': '1', 'Họ và tên': 'Nguyễn Minh An (Mẫu)', 'Ngày sinh': '12/05/1978', 'Giới tính': 'Nam',
-            'Số ĐDCN/ CCCD/ CMND': '000000000001', 'SĐT': '0900000001', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)',
-            'HST': 'Chủ hộ', 'STT hộ': 'H01', 'Tổ': 'Tổ 1', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
-            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
-            'Ghi chú': 'Dữ liệu giả lập để thử giao diện', 'Ghi nhận thêm': '', 'Phân loại': 'Thường trú',
-            'BHYT': 'Có', 'Khám sức khỏe': 'Đã khám'
-          },
-          {
-            _id: uid(), 'STT': '2', 'Họ và tên': 'Trần Thị Bình (Mẫu)', 'Ngày sinh': '20/11/1982', 'Giới tính': 'Nữ',
-            'Số ĐDCN/ CCCD/ CMND': '000000000002', 'SĐT': '0900000002', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)',
-            'HST': 'Vợ', 'STT hộ': 'H01', 'Tổ': 'Tổ 1', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
-            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
-            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Thường trú', 'BHYT': 'Có', 'Khám sức khỏe': 'Chưa khám'
-          },
-          {
-            _id: uid(), 'STT': '3', 'Họ và tên': 'Nguyễn Gia Bảo (Mẫu)', 'Ngày sinh': '04/09/2012', 'Giới tính': 'Nam',
-            'Số ĐDCN/ CCCD/ CMND': '000000000003', 'SĐT': '', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)',
-            'HST': 'Con', 'STT hộ': 'H01', 'Tổ': 'Tổ 1', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
-            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': 'Nguyễn Minh An (Mẫu)', 'Họ tên mẹ': 'Trần Thị Bình (Mẫu)',
-            'Còn ở': 'Còn ở', 'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Trẻ em', 'BHYT': 'Có', 'Khám sức khỏe': 'Đã khám'
-          },
-          {
-            _id: uid(), 'STT': '4', 'Họ và tên': 'Lê Văn Cường (Mẫu)', 'Ngày sinh': '18/02/1960', 'Giới tính': 'Nam',
-            'Số ĐDCN/ CCCD/ CMND': '000000000004', 'SĐT': '0900000004', 'Họ và tên chủ hộ': 'Lê Văn Cường (Mẫu)',
-            'HST': 'Chủ hộ', 'STT hộ': 'H02', 'Tổ': 'Tổ 2', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
-            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
-            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Người cao tuổi', 'BHYT': 'Có', 'Khám sức khỏe': 'Đã khám'
-          },
-          {
-            _id: uid(), 'STT': '5', 'Họ và tên': 'Phạm Thu Dung (Mẫu)', 'Ngày sinh': '07/07/1995', 'Giới tính': 'Nữ',
-            'Số ĐDCN/ CCCD/ CMND': '000000000005', 'SĐT': '0900000005', 'Họ và tên chủ hộ': 'Phạm Thu Dung (Mẫu)',
-            'HST': 'Chủ hộ', 'STT hộ': 'H03', 'Tổ': 'Tổ 2', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
-            'Nơi ở hiện tại': 'Đi làm xa', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Tạm vắng',
-            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Thường trú', 'BHYT': 'Chưa', 'Khám sức khỏe': 'Chưa khám'
-          },
-          {
-            _id: uid(), 'STT': '6', 'Họ và tên': 'Võ Hoàng Em (Mẫu)', 'Ngày sinh': '15/03/2001', 'Giới tính': 'Nam',
-            'Số ĐDCN/ CCCD/ CMND': '000000000006', 'SĐT': '0900000006', 'Họ và tên chủ hộ': 'Võ Hoàng Em (Mẫu)',
-            'HST': 'Chủ hộ', 'STT hộ': 'H04', 'Tổ': 'Tổ 3', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
-            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
-            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Tạm trú', 'BHYT': 'Chưa', 'Khám sức khỏe': 'Đã khám'
-          }
+      function loadDemo() {
+        state.records = [
+          { _id: uid(), 'STT': '1', 'Họ và tên': 'Nguyễn Minh An (Mẫu)', 'Ngày sinh': '12/05/1978', 'Giới tính': 'Nam', 'Số ĐDCN/ CCCD/ CMND': '000000000001', 'SĐT': '0900000001', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)', 'HST': 'H01', 'STT hộ': '1', 'Tổ': '1', 'Nơi thường trú': 'Ấp Hải Vân', 'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở', 'Ghi chú': 'Dữ liệu giả lập', 'Ghi nhận thêm': '', 'Phân loại': 'Hộ rõ', 'BHYT': 'Có', 'Khám sức khỏe': 'Có' },
+          { _id: uid(), 'STT': '2', 'Họ và tên': 'Trần Thị Bình (Mẫu)', 'Ngày sinh': '20/11/1982', 'Giới tính': 'Nữ', 'Số ĐDCN/ CCCD/ CMND': '000000000002', 'SĐT': '0900000002', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)', 'HST': 'H01', 'STT hộ': '1', 'Tổ': '1', 'Nơi thường trú': 'Ấp Hải Vân', 'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Vắng mặt', 'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Hộ rõ', 'BHYT': 'Có', 'Khám sức khỏe': 'Không' },
+          { _id: uid(), 'STT': '3', 'Họ và tên': 'Lê Văn Cường (Mẫu)', 'Ngày sinh': '18/02/1960', 'Giới tính': 'Nam', 'Số ĐDCN/ CCCD/ CMND': '000000000003', 'SĐT': '0900000003', 'Họ và tên chủ hộ': 'Lê Văn Cường (Mẫu)', 'HST': 'H02', 'STT hộ': '2', 'Tổ': '2', 'Nơi thường trú': 'Ấp Hải Vân', 'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Bán nhà', 'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Hộ rõ', 'BHYT': 'Có', 'Khám sức khỏe': 'Có' },
+          { _id: uid(), 'STT': '4', 'Họ và tên': 'Phạm Thu Dung (Mẫu)', 'Ngày sinh': '07/07/1995', 'Giới tính': 'Nữ', 'Số ĐDCN/ CCCD/ CMND': '000000000004', 'SĐT': '0900000004', 'Họ và tên chủ hộ': 'Phạm Thu Dung (Mẫu)', 'HST': 'H03', 'STT hộ': '3', 'Tổ': '3', 'Nơi thường trú': 'Ấp Hải Vân', 'Nơi ở hiện tại': 'Nước ngoài', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Nước ngoài', 'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Hộ không rõ', 'BHYT': 'Không', 'Khám sức khỏe': 'Không' },
+          { _id: uid(), 'STT': '5', 'Họ và tên': 'Võ Hoàng Em (Mẫu)', 'Ngày sinh': '15/03/2008', 'Giới tính': 'Nam', 'Số ĐDCN/ CCCD/ CMND': '000000000005', 'SĐT': '', 'Họ và tên chủ hộ': 'Võ Hoàng Em (Mẫu)', 'HST': 'H04', 'STT hộ': '4', 'Tổ': '4', 'Nơi thường trú': 'Ấp Hải Vân', 'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở', 'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Hộ rõ', 'BHYT': 'Có', 'Khám sức khỏe': 'Có' },
+          { _id: uid(), 'STT': '6', 'Họ và tên': 'Đặng Văn Phú (Mẫu)', 'Ngày sinh': '01/01/1950', 'Giới tính': 'Nam', 'Số ĐDCN/ CCCD/ CMND': '000000000006', 'SĐT': '', 'Họ và tên chủ hộ': 'Đặng Văn Phú (Mẫu)', 'HST': 'H05', 'STT hộ': '5', 'Tổ': '5', 'Nơi thường trú': 'Ấp Hải Vân', 'Nơi ở hiện tại': '—', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Chết', 'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Hộ không rõ', 'BHYT': '', 'Khám sức khỏe': '' }
         ];
-        state.records = sample;
-        saveLocalData();
+        writeStorage(STORAGE_DATA, state.records);
         refreshAll();
-        showToast('Đã nạp 6 dòng dữ liệu giả lập (có thể xóa bất cứ lúc nào)', 'success');
+        toast('Đã nạp 6 dòng dữ liệu giả lập', 'success');
       }
 
-      // Tabs
       function switchTab(name) {
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          const active = btn.dataset.tab === name;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const on = b.dataset.tab === name;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
-        document.querySelectorAll('.tab-panel').forEach(p => {
-          p.classList.toggle('active', p.id === 'tab-' + name);
-        });
-        if (name === 'stats') {
-          setTimeout(renderStats, 30);
-        }
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+        if (name === 'stats') setTimeout(renderStats, 30);
       }
 
-      // Copy GAS
-      function copyGasCode() {
-        const text = GAS_SCRIPT;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast('Đã sao chép mã Code.gs', 'success');
-          }).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
+      function openSettings() {
+        $('cfgGasUrl').value = state.cfg.url || DEFAULT_GAS_URL || '';
+        $('cfgApiKey').value = state.cfg.key || '';
+        openModal('settingsModal');
       }
 
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('Đã sao chép mã Code.gs', 'success');
-        } catch (err) {
-          showToast('Vui lòng bôi đen và sao chép thủ công', 'warning');
-        }
-        ta.remove();
-      }
-
-      // Event Listeners
+      // Wire events
       document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('gasCodeBox').textContent = GAS_SCRIPT;
+        $('gasCodeBox').textContent = GAS_SCRIPT;
+        document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
-        // Tabs
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-        });
+        $('btnBannerGuide').addEventListener('click', () => switchTab('guide'));
+        $('btnBannerConnect').addEventListener('click', openSettings);
+        $('btnOpenSettings').addEventListener('click', openSettings);
+        $('btnRefresh').addEventListener('click', () => state.cfg.url ? fetchFromSheet() : refreshAll());
+        $('btnRetry').addEventListener('click', fetchFromSheet);
 
-        // Banner buttons
-        document.getElementById('btnBannerGuide').addEventListener('click', () => switchTab('guide'));
-        document.getElementById('btnBannerConnect').addEventListener('click', () => openSettingsModal());
-
-        // Header buttons
-        document.getElementById('btnOpenSettings').addEventListener('click', () => openSettingsModal());
-        document.getElementById('btnRefresh').addEventListener('click', () => {
-          if (state.cfg.url) fetchFromSheet();
-          else refreshAll();
-        });
-        document.getElementById('btnRetry').addEventListener('click', fetchFromSheet);
-
-        // Filters & Search
         ['searchInput', 'filterTo', 'filterGender', 'filterStatus', 'filterBhyt', 'filterCategory'].forEach(id => {
-          const el = document.getElementById(id);
-          el.addEventListener(id === 'searchInput' ? 'input' : 'change', () => {
-            state.page = 1;
-            applyFilters();
-          });
+          $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { state.page = 1; applyFilters(); });
+        });
+        $('hhSearch').addEventListener('input', renderHouseholds);
+
+        $('btnPrevPage').addEventListener('click', () => { if (state.page > 1) { state.page--; renderResidents(); } });
+        $('btnNextPage').addEventListener('click', () => { const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE)); if (state.page < tp) { state.page++; renderResidents(); } });
+
+        $('btnAddResident').addEventListener('click', () => openAddModal());
+        $('btnEmptyAdd').addEventListener('click', () => openAddModal());
+        $('btnDashAdd').addEventListener('click', () => openAddModal());
+        $('btnDashViewList').addEventListener('click', () => switchTab('residents'));
+        $('btnDashExport').addEventListener('click', exportCsv);
+        $('btnExportCsv').addEventListener('click', exportCsv);
+        $('btnImportCsv').addEventListener('click', () => $('csvFileInput').click());
+        $('csvFileInput').addEventListener('change', importCsv);
+        $('btnLoadDemo').addEventListener('click', loadDemo);
+        $('btnPrintReport').addEventListener('click', () => window.print());
+        $('btnCopyGas').addEventListener('click', () => copyText(GAS_SCRIPT, 'Đã sao chép mã Code.gs'));
+
+        $('btnClearAgeFilter').addEventListener('click', () => {
+          state.ageFilter = '';
+          state.page = 1;
+          applyFilters();
         });
 
-        document.getElementById('hhSearch').addEventListener('input', renderHouseholds);
-
-        // Pagination
-        document.getElementById('btnPrevPage').addEventListener('click', () => {
-          if (state.page > 1) { state.page--; renderResidents(); }
-        });
-        document.getElementById('btnNextPage').addEventListener('click', () => {
-          const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
-          if (state.page < tp) { state.page++; renderResidents(); }
-        });
-
-        // Actions
-        document.getElementById('btnAddResident').addEventListener('click', () => openAddModal());
-        document.getElementById('btnEmptyAdd').addEventListener('click', () => openAddModal());
-        document.getElementById('btnLoadDemo').addEventListener('click', loadDemoRecords);
-        document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
-        document.getElementById('btnImportCsv').addEventListener('click', () => document.getElementById('csvFileInput').click());
-        document.getElementById('csvFileInput').addEventListener('change', handleCsvImport);
-        document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
-        document.getElementById('btnCopyGas').addEventListener('click', copyGasCode);
-
-        // Dashboard quick action buttons
-        document.getElementById('btnDashAdd').addEventListener('click', () => openAddModal());
-        document.getElementById('btnDashViewList').addEventListener('click', () => switchTab('residents'));
-        document.getElementById('btnDashExport').addEventListener('click', exportCsv);
-
-        // Clickable category pills filter residents directly
-        document.getElementById('categoryPillGrid').addEventListener('click', e => {
+        $('categoryPillGrid').addEventListener('click', e => {
           const pill = e.target.closest('[data-filter-val]');
           if (!pill) return;
-          const fType = pill.dataset.filterType;
-          const fVal = pill.dataset.filterVal;
-          document.getElementById('filterCategory').value = '';
-          document.getElementById('filterStatus').value = '';
-          if (fType === 'st') {
-            document.getElementById('filterStatus').value = fVal;
-          } else {
-            const sel = document.getElementById('filterCategory');
-            let exists = false;
-            for (let i = 0; i < sel.options.length; i++) {
-              if (sel.options[i].value.toLowerCase() === fVal.toLowerCase()) {
-                sel.value = sel.options[i].value;
-                exists = true;
-                break;
-              }
+          const t = pill.dataset.filterType, val = pill.dataset.filterVal;
+          $('filterCategory').value = '';
+          $('filterStatus').value = '';
+          $('filterGender').value = '';
+          state.ageFilter = '';
+
+          if (t === 'st') $('filterStatus').value = val;
+          else if (t === 'gen') $('filterGender').value = val;
+          else if (t === 'age') state.ageFilter = val;
+          else {
+            const sel = $('filterCategory');
+            if (!Array.from(sel.options).some(o => o.value.toLowerCase() === val.toLowerCase())) {
+              const o = document.createElement('option'); o.value = val; o.textContent = val; sel.appendChild(o);
             }
-            if (!exists) {
-              const opt = document.createElement('option');
-              opt.value = fVal;
-              opt.textContent = fVal;
-              sel.appendChild(opt);
-              sel.value = fVal;
-            }
+            sel.value = val;
           }
           state.page = 1;
           applyFilters();
           switchTab('residents');
         });
 
-        // Delegated clicks for View/Edit/Delete & Add Household member
         document.addEventListener('click', e => {
-          const actBtn = e.target.closest('[data-action]');
-          if (actBtn) {
-            const act = actBtn.dataset.action;
-            const id = actBtn.dataset.id;
-            if (act === 'view') openDetailModal(id);
-            else if (act === 'edit') openEditModal(id);
-            else if (act === 'delete') openDeleteModal(id);
+          const act = e.target.closest('[data-action]');
+          if (act) {
+            const { action, id } = act.dataset;
+            if (action === 'view') openDetailModal(id);
+            else if (action === 'edit') openEditModal(id);
+            else if (action === 'delete') {
+              const r = state.records.find(x => x._id === id);
+              if (!r) return;
+              state.deleteTargetId = id;
+              $('deleteTargetName').textContent = r['Họ và tên'] || 'hồ sơ này';
+              openModal('deleteModal');
+            }
             return;
           }
-          const addHh = e.target.closest('[data-add-hh-stt]');
-          if (addHh) {
-            openAddModal({
-              sttHo: addHh.dataset.addHhStt,
-              chuHo: addHh.dataset.addHhHead,
-              to: addHh.dataset.addHhTo
-            });
-          }
+          const hh = e.target.closest('[data-add-hh-stt]');
+          if (hh) openAddModal({ sttHo: hh.dataset.addHhStt, chuHo: hh.dataset.addHhHead, to: hh.dataset.addHhTo });
         });
 
-        // Resident Modal
-        document.getElementById('residentForm').addEventListener('submit', handleResidentSubmit);
-        document.getElementById('btnCloseResidentModal').addEventListener('click', () => closeModal('residentModal'));
-        document.getElementById('btnCancelResident').addEventListener('click', () => closeModal('residentModal'));
+        $('residentForm').addEventListener('submit', handleSubmit);
+        $('btnCloseResidentModal').addEventListener('click', () => closeModal('residentModal'));
+        $('btnCancelResident').addEventListener('click', () => closeModal('residentModal'));
 
-        // Detail Modal
-        document.getElementById('btnCloseDetailModal').addEventListener('click', () => closeModal('detailModal'));
-        document.getElementById('btnDetailOk').addEventListener('click', () => closeModal('detailModal'));
-        document.getElementById('btnDetailEdit').addEventListener('click', () => {
-          closeModal('detailModal');
-          if (state.detailTargetId) openEditModal(state.detailTargetId);
-        });
+        $('btnCloseDetailModal').addEventListener('click', () => closeModal('detailModal'));
+        $('btnDetailOk').addEventListener('click', () => closeModal('detailModal'));
+        $('btnDetailEdit').addEventListener('click', () => { closeModal('detailModal'); if (state.detailTargetId) openEditModal(state.detailTargetId); });
 
-        // Delete Modal
-        document.getElementById('btnCloseDeleteModal').addEventListener('click', () => closeModal('deleteModal'));
-        document.getElementById('btnCancelDelete').addEventListener('click', () => closeModal('deleteModal'));
-        document.getElementById('btnConfirmDelete').addEventListener('click', confirmDelete);
+        $('btnCloseDeleteModal').addEventListener('click', () => closeModal('deleteModal'));
+        $('btnCancelDelete').addEventListener('click', () => closeModal('deleteModal'));
+        $('btnConfirmDelete').addEventListener('click', confirmDelete);
 
-        // Settings Modal
-        function openSettingsModal() {
-          document.getElementById('cfgGasUrl').value = state.cfg.url || '';
-          document.getElementById('cfgApiKey').value = state.cfg.key || '';
-          openModal('settingsModal');
-        }
-        document.getElementById('btnCloseSettingsModal').addEventListener('click', () => closeModal('settingsModal'));
-        document.getElementById('btnCancelSettings').addEventListener('click', () => closeModal('settingsModal'));
-        document.getElementById('settingsForm').addEventListener('submit', e => {
+        $('btnCloseSettingsModal').addEventListener('click', () => closeModal('settingsModal'));
+        $('btnCancelSettings').addEventListener('click', () => closeModal('settingsModal'));
+        $('settingsForm').addEventListener('submit', e => {
           e.preventDefault();
-          const url = document.getElementById('cfgGasUrl').value.trim();
-          const key = document.getElementById('cfgApiKey').value.trim();
-          if (url && !url.startsWith('https://script.google.com/')) {
-            showToast('URL phải bắt đầu bằng https://script.google.com/', 'warning');
-            return;
-          }
+          const url = $('cfgGasUrl').value.trim(), key = $('cfgApiKey').value.trim();
+          if (url && !url.startsWith('https://script.google.com/')) return toast('URL phải bắt đầu bằng https://script.google.com/', 'warning');
           state.cfg = { url, key };
           writeStorage(STORAGE_CFG, state.cfg);
           closeModal('settingsModal');
-          if (url) fetchFromSheet();
-          else loadLocalData();
+          url ? fetchFromSheet() : loadLocalData();
         });
-        document.getElementById('btnDisconnectSheet').addEventListener('click', () => {
+        $('btnDisconnectSheet').addEventListener('click', () => {
           state.cfg = { url: '', key: '' };
           writeStorage(STORAGE_CFG, state.cfg);
           closeModal('settingsModal');
           loadLocalData();
-          showToast('Đã ngắt kết nối Google Sheets', '');
+          toast('Đã ngắt kết nối Google Sheets');
+        });
+        $('btnCopyShareLink').addEventListener('click', () => {
+          const gasUrl = $('cfgGasUrl').value.trim() || state.cfg.url || DEFAULT_GAS_URL;
+          if (!gasUrl || !gasUrl.startsWith('https://script.google.com/')) return toast('Chưa có URL hợp lệ', 'warning');
+          copyText(location.origin + location.pathname + '?gas=' + encodeURIComponent(gasUrl), 'Đã sao chép link chia sẻ');
         });
 
-        // Close modals on Escape or backdrop click
-        document.querySelectorAll('.modal-backdrop').forEach(bd => {
-          bd.addEventListener('click', e => {
-            if (e.target === bd) bd.classList.remove('open');
-          });
-        });
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape') {
-            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-          }
-        });
-
-        // Copy share link (URL only, never API_KEY)
-        document.getElementById('btnCopyShareLink').addEventListener('click', () => {
-          const gasUrl = document.getElementById('cfgGasUrl').value.trim() || state.cfg.url || DEFAULT_GAS_URL;
-          if (!gasUrl || !gasUrl.startsWith('https://script.google.com/')) {
-            showToast('Hãy nhập và lưu URL Apps Script hợp lệ trước', 'warning');
-            return;
-          }
-          const base = window.location.origin + window.location.pathname;
-          const shareUrl = base + '?gas=' + encodeURIComponent(gasUrl);
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(() => {
-              showToast('Đã sao chép link chia sẻ (gửi kèm Mã PIN riêng cho lãnh đạo ấp)', 'success');
-            }).catch(() => fallbackCopy(shareUrl));
-          } else {
-            fallbackCopy(shareUrl);
-          }
-        });
-
-        // Auth modal handlers
-        document.getElementById('btnCloseAuthModal').addEventListener('click', () => closeModal('authModal'));
-        document.getElementById('btnAuthOpenSettings').addEventListener('click', () => {
-          closeModal('authModal');
-          openSettingsModal();
-        });
-        document.getElementById('authForm').addEventListener('submit', e => {
+        $('btnCloseAuthModal').addEventListener('click', () => closeModal('authModal'));
+        $('btnAuthOpenSettings').addEventListener('click', () => { closeModal('authModal'); openSettings(); });
+        $('authForm').addEventListener('submit', e => {
           e.preventDefault();
-          const key = document.getElementById('authKeyInput').value.trim();
-          state.cfg.key = key;
+          state.cfg.key = $('authKeyInput').value.trim();
           writeStorage(STORAGE_CFG, state.cfg);
-          document.getElementById('authErrorMsg').textContent = '';
+          $('authErrorMsg').textContent = '';
           closeModal('authModal');
           fetchFromSheet();
         });
 
-        // Init priority: ?gas= query param > saved localStorage > DEFAULT_GAS_URL
-        const params = new URLSearchParams(window.location.search);
-        const paramGas = (params.get('gas') || '').trim();
-        const savedCfg = readStorage(STORAGE_CFG, null) || { url: '', key: '' };
+        document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); });
 
+        // Init: ?gas= > localStorage > DEFAULT_GAS_URL
+        const paramGas = (new URLSearchParams(location.search).get('gas') || '').trim();
+        const saved = readStorage(STORAGE_CFG, null) || { url: '', key: '' };
         if (paramGas && paramGas.startsWith('https://script.google.com/')) {
-          state.cfg = {
-            url: paramGas,
-            key: savedCfg.url === paramGas ? (savedCfg.key || '') : ''
-          };
+          state.cfg = { url: paramGas, key: saved.url === paramGas ? (saved.key || '') : '' };
           writeStorage(STORAGE_CFG, state.cfg);
           fetchFromSheet();
-        } else if (savedCfg.url) {
-          state.cfg = savedCfg;
+        } else if (saved.url) {
+          state.cfg = saved;
           fetchFromSheet();
-        } else if (DEFAULT_GAS_URL && DEFAULT_GAS_URL.startsWith('https://script.google.com/')) {
-          state.cfg = { url: DEFAULT_GAS_URL, key: savedCfg.key || '' };
+        } else if (DEFAULT_GAS_URL) {
+          state.cfg = { url: DEFAULT_GAS_URL, key: saved.key || '' };
           fetchFromSheet();
         } else {
           loadLocalData();
