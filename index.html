@@ -782,6 +782,49 @@
     .modal-footer { flex-shrink: 0; padding: 13px 20px; border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
     body.modal-open { overflow: hidden; }
 
+    /* Read-only (Viewer PIN) mode */
+    body.role-viewer #btnDashAdd,
+    body.role-viewer #btnAddResident,
+    body.role-viewer #btnEmptyAdd,
+    body.role-viewer #btnImportCsv,
+    body.role-viewer #btnLoadDemo,
+    body.role-viewer #btnDetailEdit,
+    body.role-viewer #btnHouseholdAddMember,
+    body.role-viewer [data-action="edit"],
+    body.role-viewer [data-action="delete"],
+    body.role-viewer [data-add-hh-stt],
+    body.role-viewer [data-tab="guide"],
+    body.role-viewer #tab-guide,
+    body.role-viewer .nav-system-group,
+    body.role-viewer #btnOpenSettings,
+    body.role-viewer #btnBannerGuide,
+    body.role-viewer #btnBannerConnect {
+      display: none !important;
+    }
+    body.role-viewer .mobile-bottom-nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .conn-badge.viewer {
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      border-color: #C2DAFE;
+    }
+    .conn-badge.viewer .conn-dot { background: var(--primary); }
+    .viewer-banner {
+      background: var(--primary-soft);
+      border: 1px solid #C2DAFE;
+      color: var(--primary-hover);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
     /* Forms & Details */
     .form-section-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin: 16px 0 9px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
     .form-section-title:first-child { margin-top: 0; }
@@ -1043,7 +1086,7 @@
           <span>Quản lý theo hộ</span>
         </button>
 
-        <div class="nav-label" style="margin-top:10px;">Hệ thống</div>
+        <div class="nav-label nav-system-group" style="margin-top:10px;">Hệ thống</div>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
@@ -1126,6 +1169,11 @@
             <button type="button" class="btn btn-sm btn-outline" id="btnBannerGuide">Hướng dẫn</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnBannerConnect">Kết nối ngay</button>
           </div>
+        </div>
+
+        <div id="viewerBanner" class="viewer-banner hidden" role="status">
+          <span><strong>Chế độ chỉ xem:</strong> Bạn có thể xem thống kê, tìm kiếm và xem chi tiết từng hộ. Không có quyền thêm, sửa hoặc xóa dữ liệu.</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnSwitchPin">Đổi mã PIN</button>
         </div>
 
         <!-- Tab: Tổng quan -->
@@ -1456,7 +1504,7 @@
               <ol class="guide-steps">
                 <li>Mở bảng tính <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong> (tab <strong>Danh sách chia hộ</strong>, 20 cột A–T).</li>
                 <li>Chọn <strong>Tiện ích mở rộng → Apps Script</strong>, dán toàn bộ mã <code>Code.gs</code> bên dưới.</li>
-                <li>Đặt <strong>Mã PIN</strong> đăng nhập tại dòng <code>ACCESS_PIN</code> (chạy trên máy chủ Google, không lộ trên GitHub).</li>
+                <li>Đặt 2 mã PIN tại dòng <code>ADMIN_PIN</code> (toàn quyền) và <code>VIEW_PIN</code> (chỉ xem, tìm kiếm — không được sửa/xóa). Cả 2 chạy phía máy chủ Google, không lộ trên GitHub.</li>
                 <li>Bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi: <strong>Tôi</strong>, Quyền truy cập: <strong>Bất kỳ ai</strong>).</li>
                 <li>Bấm <strong>Kết nối Sheet</strong> trên thanh đầu trang để nhập Mã PIN và tải dữ liệu.</li>
               </ol>
@@ -1720,10 +1768,24 @@
       ];
 
       const GAS_SCRIPT = `// Dán vào Google Sheets -> Tiện ích mở rộng -> Apps Script
-const SHEET_NAME = 'Danh sách chia hộ';
-const ACCESS_PIN = ''; // Đặt mã PIN đăng nhập tại đây (ví dụ: '30041975')
+// Sau khi chỉnh sửa mã PIN, nhớ bấm: Triển khai -> Quản lý triển khai -> Sửa -> Phiên bản mới -> Triển khai
 
-const HEADERS = ${JSON.stringify(COLUMNS)};
+const SHEET_NAME = 'Danh sách chia hộ';
+
+// 1. Mã PIN QUẢN TRỊ (toàn quyền: xem, tìm kiếm, thêm, sửa, xóa)
+//    Ví dụ: const ADMIN_PIN = '30041975';
+const ADMIN_PIN = '';
+
+// 2. Mã PIN CHỈ XEM (chỉ được xem, thống kê, tìm kiếm; KHÔNG được thêm/sửa/xóa)
+//    Ví dụ: const VIEW_PIN = '123456';
+const VIEW_PIN = '';
+
+const HEADERS = [
+  'STT', 'Họ và tên', 'Ngày sinh', 'Giới tính', 'Số ĐDCN/ CCCD/ CMND',
+  'SĐT', 'Họ và tên chủ hộ', 'HST', 'STT hộ', 'Tổ',
+  'Nơi thường trú', 'Nơi ở hiện tại', 'Họ tên cha', 'Họ tên mẹ',
+  'Còn ở', 'Ghi chú', 'Ghi nhận thêm', 'Phân loại', 'BHYT', 'Khám sức khỏe'
+];
 
 function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -1734,18 +1796,30 @@ function getSheet() {
   return ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
 }
 
-function checkPin(provided) {
-  if (!ACCESS_PIN) return true;
-  return String(provided || '').trim() === String(ACCESS_PIN).trim();
+// Trả về: 'admin' | 'viewer' | null
+function resolveRole(provided) {
+  const adminPin = String(ADMIN_PIN || '').trim();
+  const viewPin = String(VIEW_PIN || '').trim();
+  const pin = String(provided || '').trim();
+
+  // Nếu chưa đặt cả 2 mã PIN thì tạm cho quyền admin để tránh khóa nhầm
+  if (!adminPin && !viewPin) return 'admin';
+
+  if (adminPin && pin === adminPin) return 'admin';
+  if (viewPin && pin === viewPin) return 'viewer';
+  return null;
 }
 
 function doGet(e) {
   try {
     const pin = e && e.parameter ? (e.parameter.pin || e.parameter.key || '') : '';
-    if (!checkPin(pin)) return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
+    const role = resolveRole(pin);
+    if (!role) return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
+
     const sh = getSheet();
     const lastRow = sh.getLastRow();
-    if (lastRow < 2) return jsonResponse({ ok: true, records: [] });
+    if (lastRow < 2) return jsonResponse({ ok: true, role: role, records: [] });
+
     const values = sh.getRange(2, 1, lastRow - 1, HEADERS.length).getDisplayValues();
     const records = [];
     values.forEach((row, idx) => {
@@ -1754,7 +1828,7 @@ function doGet(e) {
       HEADERS.forEach((h, cIdx) => { obj[h] = row[cIdx] !== undefined ? String(row[cIdx]) : ''; });
       records.push(obj);
     });
-    return jsonResponse({ ok: true, records: records });
+    return jsonResponse({ ok: true, role: role, records: records });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
   }
@@ -1765,7 +1839,12 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const body = JSON.parse(e.postData.contents || '{}');
-    if (!checkPin(body.pin || body.key)) return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
+    const role = resolveRole(body.pin || body.key);
+    if (!role) return jsonResponse({ ok: false, error: 'Sai mã PIN đăng nhập' });
+    if (role !== 'admin') {
+      return jsonResponse({ ok: false, error: 'Mã PIN này chỉ có quyền xem, không được phép chỉnh sửa dữ liệu' });
+    }
+
     const sh = getSheet();
     const rec = body.record || {};
     const row = HEADERS.map(h => rec[h] !== undefined ? String(rec[h]) : '');
@@ -1775,18 +1854,22 @@ function doPost(e) {
       sh.appendRow(row);
       return jsonResponse({ ok: true, rowIndex: sh.getLastRow() });
     }
+
     const rowIndex = Number(body.rowIndex);
     if (!rowIndex || rowIndex < 2 || rowIndex > sh.getLastRow()) {
       return jsonResponse({ ok: false, error: 'Không tìm thấy dòng cần xử lý' });
     }
+
     if (body.action === 'update') {
       sh.getRange(rowIndex, 1, 1, HEADERS.length).setValues([row]);
       return jsonResponse({ ok: true });
     }
+
     if (body.action === 'delete') {
       sh.deleteRow(rowIndex);
       return jsonResponse({ ok: true });
     }
+
     return jsonResponse({ ok: false, error: 'Hành động không hợp lệ' });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err) });
@@ -1800,6 +1883,7 @@ function doPost(e) {
         filtered: [],
         page: 1,
         mode: 'local',
+        role: 'viewer',
         cfg: { url: '', key: '' },
         ageFilter: '',
         deleteTargetId: null,
@@ -1896,21 +1980,35 @@ function doPost(e) {
         return 'b-muted';
       }
 
+      const isViewer = () => state.role === 'viewer';
+
+      function applyRoleUI() {
+        const viewer = isViewer() && state.mode === 'sheet';
+        document.body.classList.toggle('role-viewer', viewer);
+        const vb = $('viewerBanner');
+        if (vb) vb.classList.toggle('hidden', !viewer);
+        const sbBtn = $('btnSidebarConnect');
+        if (sbBtn) sbBtn.textContent = viewer ? 'Đổi mã PIN' : 'Kết nối Sheet';
+        if (viewer && $('tab-guide').classList.contains('active')) {
+          switchTab('stats');
+        }
+      }
+
       function setConn(cls, text) {
         const b = $('connBadge');
-        b.classList.remove('connected', 'error');
+        b.classList.remove('connected', 'error', 'viewer');
         if (cls) b.classList.add(cls);
         $('connText').textContent = text;
 
         const sd = $('sidebarStatusDot');
         sd.classList.remove('connected', 'error');
-        if (cls) sd.classList.add(cls);
+        if (cls) sd.classList.add(cls === 'viewer' ? 'connected' : cls);
         $('sidebarStatusText').textContent = text;
 
         const md = $('mobileConnDot');
         if (md) {
           md.classList.remove('connected', 'error');
-          if (cls) md.classList.add(cls);
+          if (cls) md.classList.add(cls === 'viewer' ? 'connected' : cls);
         }
       }
 
@@ -1922,9 +2020,11 @@ function doPost(e) {
 
       function loadLocalData() {
         state.mode = 'local';
+        state.role = 'admin';
         const saved = readStorage(STORAGE_DATA, []);
         state.records = Array.isArray(saved) ? saved : [];
         $('modeBanner').classList.remove('hidden');
+        applyRoleUI();
         setConn('', 'Chế độ cục bộ');
         hideStates();
         refreshAll();
@@ -1956,12 +2056,19 @@ function doPost(e) {
             throw new Error(data.error || 'Lỗi từ Apps Script');
           }
           state.mode = 'sheet';
+          const rawRole = String(data.role || '').trim().toLowerCase();
+          state.role = rawRole === 'admin' ? 'admin' : 'viewer';
+          if (!rawRole) {
+            toast('Lưu ý: Bản Apps Script đang chạy chưa trả về phân quyền (role), tạm khóa về Chỉ xem. Hãy tạo Phiên bản mới khi triển khai Code.gs.', 'warning');
+          }
           state.records = (data.records || []).map(r => ({ ...r, _id: 'row_' + r._rowIndex }));
           $('modeBanner').classList.add('hidden');
-          setConn('connected', 'Đã kết nối');
+          applyRoleUI();
+          setConn(isViewer() ? 'viewer' : 'connected', isViewer() ? 'Chỉ xem' : 'Đã kết nối');
           hideStates();
           refreshAll();
-          toast('Đã tải ' + state.records.length.toLocaleString('vi-VN') + ' nhân khẩu', 'success');
+          const roleNote = isViewer() ? ' (chế độ chỉ xem)' : '';
+          toast('Đã tải ' + state.records.length.toLocaleString('vi-VN') + ' nhân khẩu' + roleNote, 'success');
         } catch (err) {
           setConn('error', 'Lỗi kết nối');
           hideStates();
@@ -2650,6 +2757,7 @@ function doPost(e) {
       const clearErr = () => ['err_name', 'err_cccd', 'err_phone'].forEach(i => $(i).textContent = '');
 
       function openAddModal(prefill) {
+        if (isViewer()) return toast('Mã PIN này chỉ có quyền xem, không được phép chỉnh sửa.', 'warning');
         clearErr();
         $('residentForm').reset();
         $('editRowKey').value = '';
@@ -2666,6 +2774,7 @@ function doPost(e) {
       }
 
       function openEditModal(id) {
+        if (isViewer()) return toast('Mã PIN này chỉ có quyền xem, không được phép chỉnh sửa.', 'warning');
         const r = state.records.find(x => x._id === id);
         if (!r) return;
         clearErr();
@@ -2699,6 +2808,7 @@ function doPost(e) {
 
       async function handleSubmit(e) {
         e.preventDefault();
+        if (isViewer()) return toast('Mã PIN này chỉ có quyền xem, không được phép chỉnh sửa.', 'warning');
         clearErr();
         const name = $('f_name').value.trim();
         const cccd = $('f_cccd').value.trim().replace(/\s+/g, '');
@@ -2756,6 +2866,7 @@ function doPost(e) {
       }
 
       async function confirmDelete() {
+        if (isViewer()) return toast('Mã PIN này chỉ có quyền xem, không được phép chỉnh sửa.', 'warning');
         const target = state.records.find(x => x._id === state.deleteTargetId);
         if (!target) return;
         const btn = $('btnConfirmDelete');
@@ -2805,6 +2916,7 @@ function doPost(e) {
       }
 
       function importCsv(e) {
+        if (isViewer()) { e.target.value = ''; return toast('Mã PIN này chỉ có quyền xem, không được phép nhập CSV.', 'warning'); }
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
@@ -2841,6 +2953,9 @@ function doPost(e) {
       }
 
       function switchTab(name) {
+        if (isViewer() && state.mode === 'sheet' && name === 'guide') {
+          name = 'stats';
+        }
         document.querySelectorAll('.tab-btn, .mobile-nav-btn').forEach(b => {
           const on = b.dataset.tab === name;
           b.classList.toggle('active', on);
@@ -2854,6 +2969,12 @@ function doPost(e) {
 
       function openSettings() {
         closeSidebar();
+        if (isViewer() && state.mode === 'sheet') {
+          $('authErrorMsg').textContent = '';
+          $('authKeyInput').value = '';
+          openModal('authModal');
+          return;
+        }
         $('cfgGasUrl').value = state.cfg.url || DEFAULT_GAS_URL || '';
         $('cfgApiKey').value = state.cfg.key || '';
         openModal('settingsModal');
@@ -2963,8 +3084,9 @@ function doPost(e) {
           if (act) {
             const { action, id } = act.dataset;
             if (action === 'view') { closeModal('householdModal'); openDetailModal(id); }
-            else if (action === 'edit') { closeModal('householdModal'); openEditModal(id); }
+            else if (action === 'edit') { if (isViewer()) return toast('Chế độ chỉ xem, không thể sửa.', 'warning'); closeModal('householdModal'); openEditModal(id); }
             else if (action === 'delete') {
+              if (isViewer()) return toast('Chế độ chỉ xem, không thể xóa.', 'warning');
               const r = state.records.find(x => x._id === id);
               if (!r) return;
               state.deleteTargetId = id;
@@ -2975,6 +3097,7 @@ function doPost(e) {
           }
           const hhAdd = e.target.closest('[data-add-hh-stt]');
           if (hhAdd) {
+            if (isViewer() && state.mode === 'sheet') return toast('Chế độ chỉ xem, không thể thêm thành viên.', 'warning');
             closeModal('householdModal');
             openAddModal({ sttHo: hhAdd.dataset.addHhStt, chuHo: hhAdd.dataset.addHhHead, to: hhAdd.dataset.addHhTo });
             return;
@@ -3025,6 +3148,11 @@ function doPost(e) {
           copyText(location.origin + location.pathname + '?gas=' + encodeURIComponent(gasUrl), 'Đã sao chép link chia sẻ');
         });
 
+        $('btnSwitchPin').addEventListener('click', () => {
+          $('authErrorMsg').textContent = '';
+          $('authKeyInput').value = '';
+          openModal('authModal');
+        });
         $('btnCloseAuthModal').addEventListener('click', () => closeModal('authModal'));
         $('btnAuthOpenSettings').addEventListener('click', () => { closeModal('authModal'); openSettings(); });
         $('authForm').addEventListener('submit', e => {
