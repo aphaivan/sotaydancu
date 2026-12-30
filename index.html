@@ -956,6 +956,164 @@
         box-shadow: none;
       }
     }
+    /* Dashboard & Color-Coding Enhancements */
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1080px) {
+      .kpi-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      border-left: 4px solid var(--primary);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-card.kpi-blue   { border-left-color: #1D4ED8; background: linear-gradient(135deg, #FFFFFF 60%, #EFF6FF 100%); }
+    .kpi-card.kpi-indigo { border-left-color: #4F46E5; background: linear-gradient(135deg, #FFFFFF 60%, #EEF2FF 100%); }
+    .kpi-card.kpi-green  { border-left-color: #059669; background: linear-gradient(135deg, #FFFFFF 60%, #ECFDF5 100%); }
+    .kpi-card.kpi-teal   { border-left-color: #0D9488; background: linear-gradient(135deg, #FFFFFF 60%, #F0FDFA 100%); }
+    .kpi-card.kpi-sky    { border-left-color: #0284C7; background: linear-gradient(135deg, #FFFFFF 60%, #F0F9FF 100%); }
+    .kpi-card.kpi-amber  { border-left-color: #D97706; background: linear-gradient(135deg, #FFFFFF 60%, #FFFBEB 100%); }
+
+    .kpi-card.kpi-blue .kpi-value   { color: #1E3A8A; }
+    .kpi-card.kpi-indigo .kpi-value { color: #3730A3; }
+    .kpi-card.kpi-green .kpi-value  { color: #065F46; }
+    .kpi-card.kpi-teal .kpi-value   { color: #115E59; }
+    .kpi-card.kpi-sky .kpi-value    { color: #075985; }
+    .kpi-card.kpi-amber .kpi-value  { color: #92400E; }
+
+    /* Category color badges */
+    .badge-cat-thuongtru { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-cat-tamtru    { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+    .badge-cat-nct       { background: #FFEDD5; color: #9A3412; border: 1px solid #FED7AA; }
+    .badge-cat-ngheo     { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+    .badge-cat-canngheo  { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-cat-treem     { background: #FCE7F3; color: #9D174D; border: 1px solid #FBCFE8; }
+    .badge-cat-khac      { background: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }
+
+    /* Status color badges */
+    .badge-st-con      { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+    .badge-st-tamvang  { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-st-chuyendi { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+    .badge-st-mat      { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+
+    /* Gender subtle tags */
+    .badge-nam { background: #EFF6FF; color: #1D4ED8; }
+    .badge-nu  { background: #FDF2F8; color: #BE185D; }
+
+    /* Mobile card colored left accent */
+    .resident-card { border-left: 4px solid #CBD5E1; }
+    .resident-card.cat-thuongtru { border-left-color: #2563EB; }
+    .resident-card.cat-tamtru    { border-left-color: #7C3AED; }
+    .resident-card.cat-nct       { border-left-color: #EA580C; }
+    .resident-card.cat-ngheo     { border-left-color: #DC2626; }
+    .resident-card.cat-canngheo  { border-left-color: #D97706; }
+    .resident-card.cat-treem     { border-left-color: #DB2777; }
+
+    /* Dashboard category pill grid */
+    .cat-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .cat-pill-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .cat-pill-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+    .cat-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cat-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-pill-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cat-pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .cat-pill-count {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .cat-pill-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-pill-pct {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Quick actions row */
+    .quick-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Mini progress bar inside summary table */
+    .mini-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 80px;
+    }
+    .mini-bar {
+      flex: 1;
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #0D9488;
+    }
+    .mini-bar-fill.health {
+      background: #0284C7;
+    }
   </style>
 </head>
 <body>
@@ -1001,30 +1159,35 @@
       </div>
     </div>
 
-    <!-- KPI Cards -->
+    <!-- KPI Cards (Color-coded) -->
     <section class="kpi-grid" aria-label="Thống kê nhanh">
-      <div class="kpi-card">
+      <div class="kpi-card kpi-blue">
         <div class="kpi-label">Tổng nhân khẩu</div>
         <div class="kpi-value" id="kpiTotal">0</div>
         <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card kpi-indigo">
         <div class="kpi-label">Số hộ gia đình</div>
         <div class="kpi-value" id="kpiHouseholds">0</div>
         <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card kpi-green">
         <div class="kpi-label">Còn ở địa phương</div>
         <div class="kpi-value" id="kpiActive">0</div>
-        <div class="kpi-sub" id="kpiLeftSub">0 đã chuyển đi</div>
+        <div class="kpi-sub" id="kpiActivePct">0% nhân khẩu</div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-label">Vắng / Chuyển đi</div>
+        <div class="kpi-value" id="kpiLeft">0</div>
+        <div class="kpi-sub" id="kpiLeftSub">0% nhân khẩu</div>
+      </div>
+      <div class="kpi-card kpi-teal">
         <div class="kpi-label">Có BHYT</div>
         <div class="kpi-value" id="kpiBhyt">0</div>
         <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Khám sức khỏe</div>
+      <div class="kpi-card kpi-sky">
+        <div class="kpi-label">Đã khám sức khỏe</div>
         <div class="kpi-value" id="kpiHealth">0</div>
         <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
       </div>
@@ -1032,22 +1195,22 @@
 
     <!-- Tabs -->
     <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="residents">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="stats">
+        Tổng quan (Dashboard)
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="residents">
         Danh sách dân cư
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="households">
         Quản lý theo hộ
       </button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stats">
-        Thống kê &amp; Báo cáo
-      </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">
-        Cài đặt Google Sheets &amp; GitHub
+        Cài đặt &amp; Hướng dẫn
       </button>
     </nav>
 
     <!-- Tab 1: Danh sách dân cư -->
-    <section id="tab-residents" class="tab-panel active" role="tabpanel">
+    <section id="tab-residents" class="tab-panel" role="tabpanel">
       <div class="card">
         <div class="toolbar">
           <div class="toolbar-top">
@@ -1175,8 +1338,24 @@
       </div>
     </section>
 
-    <!-- Tab 3: Thống kê & Báo cáo -->
-    <section id="tab-stats" class="tab-panel" role="tabpanel">
+    <!-- Tab Tổng quan (Dashboard) -->
+    <section id="tab-stats" class="tab-panel active" role="tabpanel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Phân loại dân cư theo màu sắc</h2>
+            <div class="cell-sub">Bấm vào từng nhóm để lọc nhanh trong Danh sách dân cư</div>
+          </div>
+          <div class="quick-actions-row no-print">
+            <button type="button" class="btn btn-accent btn-sm" id="btnDashAdd">+ Thêm nhân khẩu</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnDashViewList">Xem danh sách</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnDashExport">Xuất CSV</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="categoryPillGrid" class="cat-pill-grid"></div>
+        </div>
+      </div>
       <div class="charts-grid">
         <div class="card">
           <div class="card-header">
@@ -1907,6 +2086,74 @@ function doPost(e) {
         renderResidents();
       }
 
+      // Color-coding helpers for categories, status, gender
+      function getCategoryMeta(cat) {
+        const c = String(cat || '').trim().toLowerCase();
+        if (c.includes('thường trú')) return { badge: 'badge-cat-thuongtru', card: 'cat-thuongtru', dot: '#2563EB', key: 'Thường trú' };
+        if (c.includes('tạm trú')) return { badge: 'badge-cat-tamtru', card: 'cat-tamtru', dot: '#7C3AED', key: 'Tạm trú' };
+        if (c.includes('cao tuổi')) return { badge: 'badge-cat-nct', card: 'cat-nct', dot: '#EA580C', key: 'Người cao tuổi' };
+        if (c.includes('cận nghèo')) return { badge: 'badge-cat-canngheo', card: 'cat-canngheo', dot: '#D97706', key: 'Hộ cận nghèo' };
+        if (c.includes('nghèo')) return { badge: 'badge-cat-ngheo', card: 'cat-ngheo', dot: '#DC2626', key: 'Hộ nghèo' };
+        if (c.includes('trẻ em')) return { badge: 'badge-cat-treem', card: 'cat-treem', dot: '#DB2777', key: 'Trẻ em' };
+        return { badge: 'badge-cat-khac', card: '', dot: '#0284C7', key: cat || 'Chưa phân loại' };
+      }
+
+      function getStatusBadgeClass(status) {
+        const s = String(status || '').trim().toLowerCase();
+        if (!s || s.includes('còn') || s === 'có') return 'badge-st-con';
+        if (s.includes('tạm vắng')) return 'badge-st-tamvang';
+        if (s.includes('mất') || s.includes('chết')) return 'badge-st-mat';
+        return 'badge-st-chuyendi';
+      }
+
+      function getGenderBadgeClass(gender) {
+        const g = String(gender || '').trim().toLowerCase();
+        if (g === 'nam') return 'badge-nam';
+        if (g === 'nữ') return 'badge-nu';
+        return 'badge-muted';
+      }
+
+      function renderCategoryPills() {
+        const grid = document.getElementById('categoryPillGrid');
+        if (!grid) return;
+        const total = state.records.length;
+        const baseCats = [
+          { name: 'Thường trú', dot: '#2563EB', bg: '#EFF6FF', color: '#1E40AF' },
+          { name: 'Tạm trú', dot: '#7C3AED', bg: '#F5F3FF', color: '#5B21B6' },
+          { name: 'Người cao tuổi', dot: '#EA580C', bg: '#FFF7ED', color: '#9A3412' },
+          { name: 'Hộ nghèo', dot: '#DC2626', bg: '#FEF2F2', color: '#991B1B' },
+          { name: 'Hộ cận nghèo', dot: '#D97706', bg: '#FFFBEB', color: '#92400E' },
+          { name: 'Trẻ em', dot: '#DB2777', bg: '#FDF2F8', color: '#9D174D' }
+        ];
+
+        const counts = new Map();
+        state.records.forEach(r => {
+          const raw = String(r['Phân loại'] || '').trim();
+          if (!raw) return;
+          counts.set(raw, (counts.get(raw) || 0) + 1);
+        });
+
+        const items = baseCats.map(b => {
+          let cnt = 0;
+          counts.forEach((v, k) => {
+            if (k.toLowerCase() === b.name.toLowerCase()) cnt += v;
+          });
+          return { ...b, count: cnt };
+        });
+
+        grid.innerHTML = items.map(it => {
+          const pct = total ? Math.round((it.count * 100) / total) : 0;
+          return `<button type="button" class="cat-pill" data-filter-cat="${escapeHtml(it.name)}" style="background:${it.bg}; border-color:${it.dot}33;">
+            <div class="cat-pill-top">
+              <span class="cat-pill-count" style="color:${it.color};">${it.count}</span>
+              <span class="cat-pill-dot" style="background:${it.dot};"></span>
+            </div>
+            <div class="cat-pill-name">${escapeHtml(it.name)}</div>
+            <div class="cat-pill-pct">${pct}% tổng nhân khẩu</div>
+          </button>`;
+        }).join('');
+      }
+
       function renderKPIs() {
         const list = state.records;
         const total = list.length;
@@ -1928,7 +2175,10 @@ function doPost(e) {
         document.getElementById('kpiHouseholds').textContent = hhCount.toLocaleString('vi-VN');
         document.getElementById('kpiAvgHH').textContent = hhCount ? `TB ${(total / hhCount).toFixed(1)} người/hộ` : 'Chưa có mã hộ';
         document.getElementById('kpiActive').textContent = active.toLocaleString('vi-VN');
-        document.getElementById('kpiLeftSub').textContent = `${left} vắng / chuyển đi`;
+        document.getElementById('kpiActivePct').textContent = total ? `${Math.round(active * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
+        document.getElementById('kpiLeft').textContent = left.toLocaleString('vi-VN');
+        document.getElementById('kpiLeftSub').textContent = total ? `${Math.round(left * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
+        renderCategoryPills();
         document.getElementById('kpiBhyt').textContent = bhyt.toLocaleString('vi-VN');
         document.getElementById('kpiBhytPct').textContent = total ? `${Math.round(bhyt * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
         document.getElementById('kpiHealth').textContent = health.toLocaleString('vi-VN');
@@ -1969,10 +2219,12 @@ function doPost(e) {
           mobileList.innerHTML = '<div class="empty-state" style="padding:24px;"><p>Không tìm thấy nhân khẩu phù hợp.</p></div>';
         } else {
           slice.forEach((r, idx) => {
-            const active = isActiveHere(r['Còn ở']);
             const bhyt = isBhytYes(r['BHYT']);
             const health = isHealthYes(r['Khám sức khỏe']);
             const sttShow = r['STT'] || (start + idx + 1);
+            const catMeta = getCategoryMeta(r['Phân loại']);
+            const stClass = getStatusBadgeClass(r['Còn ở']);
+            const genClass = getGenderBadgeClass(r['Giới tính']);
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
@@ -1983,7 +2235,7 @@ function doPost(e) {
               </td>
               <td>
                 <div>${escapeHtml(r['Ngày sinh'] || '—')}</div>
-                <div class="cell-sub">${escapeHtml(r['Giới tính'] || '—')}</div>
+                <div style="margin-top:3px;"><span class="badge ${genClass}">${escapeHtml(r['Giới tính'] || '—')}</span></div>
               </td>
               <td>
                 <div>${escapeHtml(r['Họ và tên chủ hộ'] || '—')}</div>
@@ -1991,8 +2243,8 @@ function doPost(e) {
               </td>
               <td>${escapeHtml(r['SĐT'] || '—')}</td>
               <td>
-                <span class="badge ${active ? 'badge-ok' : 'badge-muted'}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
-                ${r['Phân loại'] ? `<div style="margin-top:4px;"><span class="badge badge-primary">${escapeHtml(r['Phân loại'])}</span></div>` : ''}
+                <span class="badge ${stClass}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
+                ${r['Phân loại'] ? `<div style="margin-top:4px;"><span class="badge ${catMeta.badge}">${escapeHtml(r['Phân loại'])}</span></div>` : ''}
               </td>
               <td>
                 <span class="badge ${bhyt ? 'badge-accent' : 'badge-warn'}">${bhyt ? 'Có BHYT' : 'Chưa BHYT'}</span>
@@ -2007,17 +2259,17 @@ function doPost(e) {
             tbody.appendChild(tr);
 
             const card = document.createElement('div');
-            card.className = 'resident-card';
+            card.className = 'resident-card ' + catMeta.card;
             card.innerHTML = `
               <div class="resident-card-top">
                 <div>
                   <div class="cell-name">${escapeHtml(r['Họ và tên'] || '—')}</div>
                   <div class="cell-sub">STT ${escapeHtml(sttShow)} • ${escapeHtml(r['Số ĐDCN/ CCCD/ CMND'] || 'Chưa có CCCD')}</div>
                 </div>
-                <span class="badge ${active ? 'badge-ok' : 'badge-muted'}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
+                <span class="badge ${stClass}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
               </div>
               <div class="resident-meta">
-                <div><span class="lbl">Ngày sinh / GT</span>${escapeHtml(r['Ngày sinh'] || '—')} (${escapeHtml(r['Giới tính'] || '—')})</div>
+                <div><span class="lbl">Ngày sinh / GT</span>${escapeHtml(r['Ngày sinh'] || '—')} <span class="badge ${genClass}" style="margin-left:2px;">${escapeHtml(r['Giới tính'] || '—')}</span></div>
                 <div><span class="lbl">SĐT</span>${escapeHtml(r['SĐT'] || '—')}</div>
                 <div><span class="lbl">Chủ hộ</span>${escapeHtml(r['Họ và tên chủ hộ'] || '—')}</div>
                 <div><span class="lbl">STT hộ / Tổ</span>${escapeHtml(r['STT hộ'] || '—')} • ${escapeHtml(r['Tổ'] || '—')}</div>
@@ -2025,7 +2277,7 @@ function doPost(e) {
               <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
                 <span class="badge ${bhyt ? 'badge-accent' : 'badge-warn'}">${bhyt ? 'Có BHYT' : 'Chưa BHYT'}</span>
                 <span class="badge ${health ? 'badge-ok' : 'badge-muted'}">${health ? 'Đã KSK' : 'Chưa KSK'}</span>
-                ${r['Phân loại'] ? `<span class="badge badge-primary">${escapeHtml(r['Phân loại'])}</span>` : ''}
+                ${r['Phân loại'] ? `<span class="badge ${catMeta.badge}">${escapeHtml(r['Phân loại'])}</span>` : ''}
               </div>
               <div class="resident-card-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${escapeHtml(r._id)}">Chi tiết</button>
@@ -2150,13 +2402,15 @@ function doPost(e) {
           sortedTos.forEach(t => {
             const d = toMap.get(t);
             const tr = document.createElement('tr');
+            const bp = d.total ? Math.round(d.bhyt * 100 / d.total) : 0;
+            const hp = d.total ? Math.round(d.health * 100 / d.total) : 0;
             tr.innerHTML = `
               <td><strong>${escapeHtml(t)}</strong></td>
               <td>${d.hh.size}</td>
               <td>${d.total}</td>
-              <td>${d.active}</td>
-              <td>${d.bhyt}</td>
-              <td>${d.health}</td>
+              <td><span class="badge badge-st-con">${d.active}</span></td>
+              <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill" style="width:${bp}%;"></div></div><span>${d.bhyt}</span></div></td>
+              <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill health" style="width:${hp}%;"></div></div><span>${d.health}</span></div></td>
             `;
             tbody.appendChild(tr);
           });
@@ -2177,7 +2431,7 @@ function doPost(e) {
             datasets: [{
               label: 'Nhân khẩu',
               data: sortedTos.length ? sortedTos.map(t => toMap.get(t).total) : [0],
-              backgroundColor: '#1E3A5F',
+              backgroundColor: ['#1D4ED8', '#0D9488', '#4F46E5', '#0284C7', '#D97706', '#7C3AED'],
               borderRadius: 6
             }]
           },
@@ -2656,6 +2910,37 @@ function doPost(e) {
         document.getElementById('csvFileInput').addEventListener('change', handleCsvImport);
         document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
         document.getElementById('btnCopyGas').addEventListener('click', copyGasCode);
+
+        // Dashboard quick action buttons
+        document.getElementById('btnDashAdd').addEventListener('click', () => openAddModal());
+        document.getElementById('btnDashViewList').addEventListener('click', () => switchTab('residents'));
+        document.getElementById('btnDashExport').addEventListener('click', exportCsv);
+
+        // Clickable category pills filter residents directly
+        document.getElementById('categoryPillGrid').addEventListener('click', e => {
+          const pill = e.target.closest('[data-filter-cat]');
+          if (!pill) return;
+          const cat = pill.dataset.filterCat;
+          const sel = document.getElementById('filterCategory');
+          let exists = false;
+          for (let i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value.toLowerCase() === cat.toLowerCase()) {
+              sel.value = sel.options[i].value;
+              exists = true;
+              break;
+            }
+          }
+          if (!exists) {
+            const opt = document.createElement('option');
+            opt.value = cat;
+            opt.textContent = cat;
+            sel.appendChild(opt);
+            sel.value = cat;
+          }
+          state.page = 1;
+          applyFilters();
+          switchTab('residents');
+        });
 
         // Delegated clicks for View/Edit/Delete & Add Household member
         document.addEventListener('click', e => {
