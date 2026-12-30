@@ -10,28 +10,49 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --primary: #0F4C5C;
-      --primary-hover: #0B3A47;
-      --accent: #1B8A7A;
-      --accent-hover: #146E61;
-      --bg: #F4F7F8;
+      --sidebar-bg: #0F1E3A;
+      --sidebar-hover: rgba(255, 255, 255, 0.08);
+      --sidebar-text: rgba(226, 234, 248, 0.78);
+      --sidebar-text-active: #FFFFFF;
+      --sidebar-width: 244px;
+
+      --primary: #1D6CF2;
+      --primary-hover: #1557C9;
+      --primary-soft: #EBF3FF;
+      --navy: #0F1E3A;
+
+      --bg: #F3F6FB;
       --surface: #FFFFFF;
-      --surface-alt: #F8FAFB;
-      --border: #E2E8EC;
-      --border-strong: #C9D3DA;
-      --text: #1B2A32;
-      --text-muted: #5F707A;
-      --danger: #A1312A;
-      --danger-soft: #FCECEB;
-      --warning: #9A5B06;
-      --warning-soft: #FDF3E1;
-      --success: #0F6A4A;
-      --success-soft: #E6F5EF;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 1px 3px rgba(15, 76, 92, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 76, 92, 0.12);
+      --surface-alt: #F8FAFD;
+      --border: #E5ECF4;
+      --border-strong: #CBD5E1;
+
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      --success: #10B981;
+      --success-dark: #047857;
+      --success-soft: #E8FAF3;
+      --warning: #F59E0B;
+      --warning-dark: #B45309;
+      --warning-soft: #FEF5E6;
+      --danger: #EF4444;
+      --danger-dark: #B91C1C;
+      --danger-soft: #FEECEC;
+      --purple: #7C3AED;
+      --purple-soft: #F3EEFF;
+      --sky: #0EA5E9;
+      --sky-soft: #E8F6FE;
+      --rose: #E11D48;
+      --rose-soft: #FDECEF;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(15, 30, 58, 0.04);
+      --shadow-sm: 0 2px 10px rgba(15, 30, 58, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 30, 58, 0.14);
       --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -46,58 +67,251 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    button, input, select, textarea { font-family: inherit; font-size: 0.92rem; }
+    button, input, select, textarea { font-family: inherit; font-size: 0.9rem; }
     .sr-only { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .hidden { display: none !important; }
 
-    /* Header */
-    .app-header {
-      background: linear-gradient(120deg, var(--primary) 0%, #15616D 100%);
-      color: #FFFFFF;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: var(--shadow-sm);
-    }
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 10px 16px;
+    /* App Shell */
+    .app-shell {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      min-height: 100vh;
+      width: 100%;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--sidebar-bg);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 50;
+      transition: transform 0.22s ease;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.16);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(29, 108, 242, 0.35);
     }
-    .brand-title { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.25; }
-    .brand-sub { margin: 0; font-size: 0.76rem; color: rgba(255, 255, 255, 0.82); }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title { margin: 0; font-size: 0.98rem; font-weight: 700; line-height: 1.25; color: #FFFFFF; }
+    .brand-sub { margin: 1px 0 0; font-size: 0.74rem; color: var(--sidebar-text); }
 
+    .sidebar-nav {
+      flex: 1 1 auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+    .nav-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(226, 234, 248, 0.45);
+      padding: 6px 12px 4px;
+    }
+    .tab-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--sidebar-text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .tab-btn svg { flex-shrink: 0; opacity: 0.85; }
+    .tab-btn:hover { background: var(--sidebar-hover); color: #FFFFFF; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--sidebar-text-active);
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(29, 108, 242, 0.35);
+    }
+    .tab-btn.active svg { opacity: 1; }
+
+    .sidebar-footer {
+      padding: 14px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sidebar-status-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-status-title {
+      font-size: 0.72rem;
+      color: rgba(226, 234, 248, 0.62);
+      font-weight: 500;
+    }
+    .sidebar-status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; flex-shrink: 0; }
+    .status-dot.connected { background: #34D399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2); }
+    .status-dot.error { background: #F87171; }
+    .sidebar-close-btn {
+      display: none;
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 30, 58, 0.45);
+      z-index: 45;
+    }
+    .sidebar-overlay.open { display: block; }
+
+    /* Main Content Wrapper */
+    .main-area {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 64px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .menu-toggle:hover { background: var(--surface-alt); }
+
+    .global-search {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+    }
+    .global-search input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px 0 38px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    .global-search input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 108, 242, 0.12);
+      outline: none;
+    }
+    .global-search .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .conn-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 7px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 500;
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--warning-soft);
+      color: var(--warning-dark);
+      border: 1px solid #F7DFB3;
+      white-space: nowrap;
     }
-    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #FBBF24; }
-    .conn-badge.connected .conn-dot { background: #34D399; }
-    .conn-badge.error .conn-dot { background: #F87171; }
+    .conn-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warning); }
+    .conn-badge.connected {
+      background: var(--success-soft);
+      color: var(--success-dark);
+      border-color: #B7EED8;
+    }
+    .conn-badge.connected .conn-dot { background: var(--success); }
+    .conn-badge.error {
+      background: var(--danger-soft);
+      color: var(--danger-dark);
+      border-color: #F8C4C4;
+    }
+    .conn-badge.error .conn-dot { background: var(--danger); }
 
     /* Buttons */
     .btn {
@@ -105,94 +319,100 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
       white-space: nowrap;
     }
-    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .cat-pill:focus-visible {
-      outline: 2px solid var(--accent);
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .cat-pill:focus-visible, .tab-btn:focus-visible {
+      outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
-    .btn-primary { background: var(--primary); color: #FFFFFF; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-accent { background: var(--accent); color: #FFFFFF; }
-    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-primary, .btn-accent { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover, .btn-accent:hover { background: var(--primary-hover); box-shadow: 0 3px 10px rgba(29, 108, 242, 0.24); }
     .btn-danger { background: var(--danger); color: #FFFFFF; }
-    .btn-danger:hover { background: #83251F; }
-    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .btn-danger:hover { background: var(--danger-dark); }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--text-secondary); }
     .btn-outline:hover { background: var(--surface-alt); border-color: var(--primary); color: var(--primary); }
-    .btn-header { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.28); color: #FFFFFF; font-size: 0.84rem; padding: 6px 11px; }
-    .btn-header:hover { background: rgba(255, 255, 255, 0.25); }
-    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
+    .btn-ghost:hover { background: var(--bg); color: var(--text); }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
     .btn-icon {
-      padding: 5px 8px;
-      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text-muted);
-      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
     }
-    .btn-icon:hover { background: #E8F3F5; color: var(--primary); border-color: #B4D4DA; }
-    .btn-icon.del:hover { background: var(--danger-soft); color: var(--danger); border-color: #F3C4C1; }
+    .btn-icon:hover { background: var(--primary-soft); color: var(--primary); border-color: #BFD7FD; }
+    .btn-icon.del:hover { background: var(--danger-soft); color: var(--danger-dark); border-color: #F8C4C4; }
 
-    /* Layout & Tabs */
-    .container { max-width: 1280px; margin: 0 auto; padding: 12px 14px 28px; }
+    /* Container & Panels */
+    .content {
+      padding: 20px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .page-title { margin: 0; font-size: 1.38rem; font-weight: 700; color: var(--navy); line-height: 1.25; }
+    .page-subtitle { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
 
     .notice-banner {
       background: var(--warning-soft);
-      border: 1px solid #F2D7A1;
-      color: #6E4104;
+      border: 1px solid #F6DDA9;
+      color: #7A4404;
       border-radius: var(--radius-md);
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
-
-    .nav-tabs {
-      display: flex;
-      gap: 2px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .tab-btn {
-      padding: 9px 14px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-    }
-    .tab-btn:hover { color: var(--primary); }
-    .tab-btn.active { color: var(--primary); border-bottom-color: var(--accent); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
 
     /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
     .card-header {
-      padding: 12px 14px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -200,43 +420,103 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .card-title { margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--text); }
-    .card-body { padding: 12px 14px; }
+    .card-title { margin: 0; font-size: 0.98rem; font-weight: 700; color: var(--navy); }
+    .card-body { padding: 16px 18px; }
 
-    /* KPI Grid */
+    /* KPI Grid (matching reference image icon-box cards) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
     @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (min-width: 1080px) { .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) { .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .kpi-label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); margin-bottom: 3px; }
-    .kpi-value { font-size: 1.42rem; font-weight: 700; line-height: 1.2; color: var(--primary); }
-    .kpi-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 30, 58, 0.08);
+    }
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+    }
+    .kpi-blue .kpi-icon   { background: linear-gradient(135deg, #2B7BFF, #1460E5); }
+    .kpi-green .kpi-icon  { background: linear-gradient(135deg, #22C55E, #10B981); }
+    .kpi-amber .kpi-icon  { background: linear-gradient(135deg, #FBBF24, #F59E0B); }
+    .kpi-purple .kpi-icon { background: linear-gradient(135deg, #9362F7, #7C3AED); }
+    .kpi-sky .kpi-icon    { background: linear-gradient(135deg, #38BDF8, #0EA5E9); }
+    .kpi-rose .kpi-icon   { background: linear-gradient(135deg, #FB7185, #E11D48); }
 
-    .kpi-teal   { border-left-color: #0F4C5C; background: linear-gradient(135deg, #FFF 65%, #EDF4F6 100%); }
-    .kpi-plum   { border-left-color: #5B3E96; background: linear-gradient(135deg, #FFF 65%, #F3EFFB 100%); }
-    .kpi-green  { border-left-color: #0F6A4A; background: linear-gradient(135deg, #FFF 65%, #EBF7F2 100%); }
-    .kpi-amber  { border-left-color: #C47A12; background: linear-gradient(135deg, #FFF 65%, #FEF6E8 100%); }
-    .kpi-jade   { border-left-color: #1B8A7A; background: linear-gradient(135deg, #FFF 65%, #EAF6F4 100%); }
-    .kpi-sky    { border-left-color: #1D5A8A; background: linear-gradient(135deg, #FFF 65%, #ECF4FB 100%); }
+    .kpi-content { min-width: 0; flex: 1 1 auto; }
+    .kpi-value { font-size: 1.32rem; font-weight: 700; line-height: 1.15; color: var(--navy); letter-spacing: -0.01em; }
+    .kpi-label { font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-sub { font-size: 0.71rem; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .kpi-teal .kpi-value  { color: #0F4C5C; }
-    .kpi-plum .kpi-value  { color: #4C3280; }
-    .kpi-green .kpi-value { color: #0F6A4A; }
-    .kpi-amber .kpi-value { color: #9A5B06; }
-    .kpi-jade .kpi-value  { color: #146E61; }
-    .kpi-sky .kpi-value   { color: #1D5A8A; }
+    /* Analytics Grids (asymmetric like the reference monitor!) */
+    .analytics-row-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 1024px) {
+      .analytics-row-main { grid-template-columns: 1.65fr 1fr; }
+    }
+    .analytics-row-sub {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .analytics-row-sub { grid-template-columns: 1fr 1.2fr; }
+    }
+    .chart-container { position: relative; height: 248px; width: 100%; }
+    .donut-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    @media (min-width: 520px) {
+      .donut-layout { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .donut-canvas-wrap { position: relative; width: 196px; height: 196px; flex-shrink: 0; }
+    .donut-legend {
+      flex: 1 1 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .donut-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .donut-legend-left { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-weight: 500; }
+    .donut-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .donut-pct { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
 
     /* Category Pills (3 grouped columns) */
     .cat-pill-grid {
@@ -245,87 +525,85 @@
       gap: 12px;
     }
     @media (min-width: 768px) { .cat-pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1040px) { .cat-pill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1120px) { .cat-pill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
     .cat-group {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
     .cat-group-title {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      padding-bottom: 5px;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
     }
-    .cat-group-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .cat-group-list { display: flex; flex-direction: column; gap: 7px; }
     .cat-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding: 9px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      border: 1px solid transparent;
       text-align: left;
       cursor: pointer;
-      transition: box-shadow 0.15s;
+      transition: transform 0.12s, box-shadow 0.12s;
     }
-    .cat-pill:hover { box-shadow: var(--shadow-sm); }
+    .cat-pill:hover { transform: translateX(2px); box-shadow: var(--shadow-xs); }
     .cat-pill-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .cat-pill-top { display: flex; align-items: center; gap: 6px; }
-    .cat-pill-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-    .cat-pill-name { font-size: 0.82rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cat-pill-pct { font-size: 0.72rem; color: var(--text-muted); }
-    .cat-pill-count { font-size: 1.18rem; font-weight: 700; line-height: 1.1; }
+    .cat-pill-top { display: flex; align-items: center; gap: 7px; }
+    .cat-pill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cat-pill-name { font-size: 0.84rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cat-pill-pct { font-size: 0.72rem; color: var(--text-muted); padding-left: 15px; }
+    .cat-pill-count { font-size: 1.12rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
     /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 600;
       white-space: nowrap;
       border: 1px solid transparent;
     }
-    .b-ok       { background: #E6F5EF; color: #0F6A4A; border-color: #BFE5D6; }
-    .b-warn     { background: #FDF3E1; color: #9A5B06; border-color: #F4DAA7; }
-    .b-danger   { background: #FCECEB; color: #A1312A; border-color: #F3C4C1; }
-    .b-plum     { background: #F2EEFB; color: #5B3E96; border-color: #DDD2F4; }
-    .b-sky      { background: #E8F3FC; color: #1D5A8A; border-color: #C3DDF2; }
-    .b-jade     { background: #E6F4F2; color: #146E61; border-color: #B9DFD9; }
-    .b-orange   { background: #FEF0E6; color: #9C4210; border-color: #F6CFB4; }
-    .b-pink     { background: #FBEDF3; color: #9B2C5E; border-color: #F1C9DC; }
-    .b-muted    { background: #EEF2F5; color: #495A65; border-color: #DCE3E8; }
+    .b-ok     { background: #E8FAF3; color: #047857; border-color: #B7EED8; }
+    .b-warn   { background: #FEF5E6; color: #B45309; border-color: #F7DFB3; }
+    .b-danger { background: #FEECEC; color: #B91C1C; border-color: #F8C4C4; }
+    .b-plum   { background: #F3EEFF; color: #6D28D9; border-color: #DDD0FE; }
+    .b-sky    { background: #E8F6FE; color: #0369A1; border-color: #BAE6FD; }
+    .b-blue   { background: #EBF3FF; color: #1557C9; border-color: #C2DAFE; }
+    .b-jade   { background: #E6F7F4; color: #0F766E; border-color: #B4E5DC; }
+    .b-orange { background: #FFF1E6; color: #C2410C; border-color: #FDD3B4; }
+    .b-pink   { background: #FCEEF5; color: #BE185D; border-color: #F6C8DE; }
+    .b-muted  { background: #EEF2F7; color: #475569; border-color: #D8E0EA; }
 
     /* Toolbar & Filters */
-    .toolbar { padding: 12px 14px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-    .toolbar-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-    .search-box { position: relative; flex: 1 1 220px; max-width: 420px; }
+    .toolbar { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .toolbar-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .search-box { position: relative; flex: 1 1 240px; max-width: 420px; }
     .search-box input {
       width: 100%;
-      padding: 8px 12px 8px 34px;
+      height: 38px;
+      padding: 0 12px 0 36px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--text);
+      font-size: 0.88rem;
     }
-    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
-    .action-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
     .filter-row {
       display: grid;
@@ -335,15 +613,16 @@
     @media (min-width: 768px) { .filter-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
     .filter-row select {
       width: 100%;
-      padding: 7px 10px;
+      height: 36px;
+      padding: 0 10px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    /* Table & Mobile Cards */
+    /* Tables & Mobile Cards */
     .table-wrap { width: 100%; overflow-x: auto; display: none; }
     .mobile-list { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
     @media (min-width: 980px) {
@@ -351,91 +630,84 @@
       .mobile-list { display: none; }
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
     th {
       background: var(--surface-alt);
       color: var(--text-muted);
       font-weight: 600;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
       white-space: nowrap;
     }
-    tbody tr:nth-child(even) { background: #FAFDFE; }
-    tbody tr:hover { background: #EEF6F7; }
-    tbody td { padding: 12px 11px; border-bottom: 1.5px solid #D8E2E8; }
-    .cell-name { font-weight: 700; color: var(--text); }
+    tbody tr:hover { background: #F4F8FE; }
+    tbody td { padding: 12px 14px; }
+    .cell-name { font-weight: 700; color: var(--navy); }
     .cell-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
-    .info-line { font-size: 0.8rem; color: var(--text); line-height: 1.45; margin-top: 3px; word-break: break-word; }
+    .info-line { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; margin-top: 2px; word-break: break-word; }
     .info-line .k { color: var(--text-muted); font-weight: 600; }
-    .info-note { margin-top: 5px; padding: 4px 8px; border-radius: 5px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; }
-    .card-block { padding: 7px 0; border-top: 1px dashed var(--border); font-size: 0.81rem; }
-    .card-block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    .info-note { margin-top: 6px; padding: 5px 8px; border-radius: 6px; background: var(--surface-alt); border: 1px solid var(--border); font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; }
+    .card-block { padding: 8px 0; border-top: 1px dashed var(--border); font-size: 0.82rem; }
+    .card-block-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
     .card-block .k { color: var(--text-muted); font-size: 0.72rem; font-weight: 600; display: block; }
 
     .resident-card {
       border: 1px solid var(--border);
       border-left: 4px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 11px 12px;
+      padding: 12px 13px;
       background: var(--surface);
+      box-shadow: var(--shadow-xs);
     }
-    .resident-card.accent-ok     { border-left-color: #0F6A4A; }
-    .resident-card.accent-danger { border-left-color: #A1312A; }
-    .resident-card.accent-sky    { border-left-color: #1D5A8A; }
-    .resident-card.accent-plum   { border-left-color: #5B3E96; }
-    .resident-card.accent-orange { border-left-color: #C47A12; }
-    .resident-card.accent-pink   { border-left-color: #9B2C5E; }
-
+    .resident-card.accent-ok     { border-left-color: var(--success); }
+    .resident-card.accent-danger { border-left-color: var(--danger); }
+    .resident-card.accent-sky    { border-left-color: var(--primary); }
+    .resident-card.accent-plum   { border-left-color: var(--purple); }
+    .resident-card.accent-orange { border-left-color: var(--warning); }
+    .resident-card.accent-pink   { border-left-color: var(--rose); }
     .resident-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-    .resident-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 0.82rem; margin-bottom: 8px; }
-    .resident-meta .lbl { color: var(--text-muted); display: block; font-size: 0.72rem; }
     .resident-card-actions { display: flex; justify-content: flex-end; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
 
     .pagination {
-      padding: 10px 14px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
+    /* Mini Progress Bars */
+    .mini-bar-wrap { display: flex; align-items: center; gap: 7px; min-width: 82px; }
+    .mini-bar { flex: 1; height: 6px; background: #E5ECF4; border-radius: 999px; overflow: hidden; }
+    .mini-bar-fill { height: 100%; border-radius: 999px; background: var(--primary); }
+    .mini-bar-fill.green { background: var(--success); }
+
     /* Households */
-    .household-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .household-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .household-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .hh-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
-    .hh-header { padding: 10px 14px; background: var(--surface-alt); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .hh-title { margin: 0; font-size: 0.94rem; font-weight: 700; color: var(--primary); }
+    .hh-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .hh-header { padding: 12px 16px; background: var(--surface-alt); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .hh-title { margin: 0; font-size: 0.94rem; font-weight: 700; color: var(--navy); }
     .hh-members { list-style: none; margin: 0; padding: 0; }
-    .hh-member-item { padding: 9px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.88rem; }
+    .hh-member-item { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.87rem; }
     .hh-member-item:last-child { border-bottom: none; }
 
-    /* Charts & Mini bars */
-    .charts-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 900px) { .charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .chart-container { position: relative; height: 230px; width: 100%; }
-
-    .mini-bar-wrap { display: flex; align-items: center; gap: 6px; min-width: 76px; }
-    .mini-bar { flex: 1; height: 6px; background: #E2E8EC; border-radius: 999px; overflow: hidden; }
-    .mini-bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
-    .mini-bar-fill.sky { background: #1D5A8A; }
-
     /* States */
-    .empty-state { text-align: center; padding: 34px 16px; color: var(--text-muted); }
-    .empty-state h3 { margin: 6px 0 4px; color: var(--text); font-size: 1rem; }
-    .spinner { width: 26px; height: 26px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 10px; }
+    .empty-state { text-align: center; padding: 38px 16px; color: var(--text-muted); }
+    .empty-state h3 { margin: 8px 0 4px; color: var(--navy); font-size: 1rem; }
+    .spinner { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 10px; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Modals */
+    /* Modals (matching "Biểu mẫu nhập liệu" card style) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 36, 44, 0.52);
+      background: rgba(15, 30, 58, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
@@ -457,78 +729,105 @@
     }
     .modal.modal-sm { max-width: 440px; }
     .modal > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
-    .modal-header { flex-shrink: 0; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .modal-title { margin: 0; font-size: 1.04rem; font-weight: 700; color: var(--primary); }
-    .modal-body { padding: 18px; overflow-y: auto; flex: 1 1 auto; min-height: 0; -webkit-overflow-scrolling: touch; }
-    .modal-footer { flex-shrink: 0; padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .modal-header { flex-shrink: 0; padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1 1 auto; min-height: 0; -webkit-overflow-scrolling: touch; }
+    .modal-footer { flex-shrink: 0; padding: 13px 20px; border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
     body.modal-open { overflow: hidden; }
 
     /* Forms & Details */
-    .form-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+    .form-section-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); margin: 16px 0 9px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
     .form-section-title:first-child { margin-top: 0; }
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
     @media (min-width: 640px) {
       .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .form-group.full { grid-column: 1 / -1; }
     }
-    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
     .form-group .req { color: var(--danger); }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
       color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .form-group textarea { min-height: 66px; resize: vertical; }
-    .form-error { color: var(--danger); font-size: 0.8rem; margin-top: 4px; }
-    .form-hint { color: var(--text-muted); font-size: 0.78rem; margin-top: 4px; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 108, 242, 0.12);
+      outline: none;
+    }
+    .form-group textarea { min-height: 68px; resize: vertical; }
+    .form-error { color: var(--danger-dark); font-size: 0.79rem; margin-top: 4px; }
+    .form-hint { color: var(--text-muted); font-size: 0.79rem; margin-top: 4px; }
     .pin-input { letter-spacing: 0.28em; font-size: 1.15rem; text-align: center; }
 
-    .detail-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
     @media (min-width: 600px) { .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .detail-item { padding: 8px 11px; background: var(--surface-alt); border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    .detail-item { padding: 9px 12px; background: var(--surface-alt); border-radius: var(--radius-sm); border: 1px solid var(--border); }
     .detail-item.full { grid-column: 1 / -1; }
-    .detail-lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
-    .detail-val { font-size: 0.92rem; color: var(--text); margin-top: 2px; word-break: break-word; }
+    .detail-lbl { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; }
+    .detail-val { font-size: 0.91rem; color: var(--text); margin-top: 2px; word-break: break-word; }
 
     /* Guide */
-    .guide-steps { padding-left: 20px; margin: 0 0 14px; font-size: 0.92rem; }
+    .guide-steps { padding-left: 20px; margin: 0 0 14px; font-size: 0.9rem; color: var(--text-secondary); }
     .guide-steps li { margin-bottom: 8px; }
     .code-box {
-      background: #132229;
-      color: #DCE7EC;
+      background: #0F1E3A;
+      color: #DBE7FA;
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 14px 16px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
       overflow-x: auto;
       max-height: 320px;
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre;
     }
 
     /* Toast */
     .toast-container { position: fixed; bottom: 18px; right: 16px; left: 16px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
-    .toast { pointer-events: auto; max-width: 380px; padding: 11px 15px; border-radius: var(--radius-md); color: #FFFFFF; font-size: 0.88rem; font-weight: 500; box-shadow: var(--shadow-md); background: var(--primary); }
-    .toast.success { background: var(--success); }
-    .toast.error { background: var(--danger); }
-    .toast.warning { background: var(--warning); }
+    .toast { pointer-events: auto; max-width: 380px; padding: 11px 16px; border-radius: 10px; color: #FFFFFF; font-size: 0.87rem; font-weight: 500; box-shadow: var(--shadow-md); background: var(--navy); }
+    .toast.success { background: var(--success-dark); }
+    .toast.error { background: var(--danger-dark); }
+    .toast.warning { background: var(--warning-dark); }
+
+    /* Responsive Mobile Shell */
+    @media (max-width: 1023px) {
+      .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-close-btn { display: inline-flex; }
+      .main-area { margin-left: 0; }
+      .menu-toggle { display: inline-flex; }
+      .topbar { padding: 0 12px; }
+      .content { padding: 14px 12px 24px; }
+    }
+    @media (max-width: 640px) {
+      .conn-badge { display: none; }
+      .topbar-right .btn span.label-desktop { display: none; }
+      .kpi-card { padding: 12px; gap: 10px; }
+      .kpi-icon { width: 38px; height: 38px; border-radius: 10px; }
+      .kpi-value { font-size: 1.18rem; }
+    }
 
     @media print {
-      .app-header, .nav-tabs, .toolbar, .notice-banner, .pagination, .resident-card-actions, .no-print { display: none !important; }
+      .sidebar, .sidebar-overlay, .topbar, .toolbar, .notice-banner, .pagination, .resident-card-actions, .no-print { display: none !important; }
+      .main-area { margin-left: 0 !important; }
       body { background: #FFFFFF; }
-      .card { border: none; }
+      .card { box-shadow: none; border-color: #CBD5E1; }
     }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand">
+  <div class="app-shell">
+    <!-- Sidebar tối bên trái (đồng bộ bố cục hình mẫu, không có phần tài khoản) -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -536,293 +835,461 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">Quản Lý Dân Cư — Ấp Hải Vân</h1>
-          <p class="brand-sub">CSDL dùng chung • Google Sheets</p>
+          <h1 class="brand-title">Ấp Hải Vân</h1>
+          <p class="brand-sub">Quản lý dân cư</p>
         </div>
+        <button type="button" class="sidebar-close-btn" id="btnCloseSidebar" aria-label="Đóng menu">✕</button>
       </div>
-      <div class="header-actions">
-        <span id="connBadge" class="conn-badge" aria-live="polite">
-          <span class="conn-dot"></span>
-          <span id="connText">Chưa kết nối</span>
-        </span>
-        <button type="button" class="btn btn-header" id="btnRefresh">Làm mới</button>
-        <button type="button" class="btn btn-header" id="btnOpenSettings">Kết nối Sheet</button>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <div id="modeBanner" class="notice-banner" role="status">
-      <span><strong>Chế độ cục bộ:</strong> Dữ liệu đang lưu tạm trên thiết bị này. Bấm <strong>Kết nối Sheet</strong> để đồng bộ dữ liệu chung của ấp.</span>
-      <div class="action-group">
-        <button type="button" class="btn btn-sm btn-outline" id="btnBannerGuide">Hướng dẫn</button>
-        <button type="button" class="btn btn-sm btn-accent" id="btnBannerConnect">Kết nối ngay</button>
-      </div>
-    </div>
+      <nav class="sidebar-nav" role="tablist" aria-label="Danh mục chức năng">
+        <div class="nav-label">Menu chính</div>
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="stats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path>
+          </svg>
+          <span>Tổng quan</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="residents">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line>
+          </svg>
+          <span>Danh sách dân cư</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="households">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M9 21v-4h6v4"></path><path d="M8 7h2"></path><path d="M14 7h2"></path><path d="M8 11h2"></path><path d="M14 11h2"></path>
+          </svg>
+          <span>Quản lý theo hộ</span>
+        </button>
 
-    <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="stats">Tổng quan</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="residents">Danh sách dân cư</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="households">Quản lý theo hộ</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">Cài đặt &amp; Hướng dẫn</button>
-    </nav>
+        <div class="nav-label" style="margin-top:10px;">Hệ thống</div>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Cài đặt &amp; Hướng dẫn</span>
+        </button>
+      </nav>
 
-    <!-- Tab: Tổng quan -->
-    <section id="tab-stats" class="tab-panel active" role="tabpanel">
-      <section class="kpi-grid" aria-label="Thống kê nhanh">
-        <div class="kpi-card kpi-teal">
-          <div class="kpi-label">Tổng nhân khẩu</div>
-          <div class="kpi-value" id="kpiTotal">0</div>
-          <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
-        </div>
-        <div class="kpi-card kpi-plum">
-          <div class="kpi-label">Số hộ gia đình</div>
-          <div class="kpi-value" id="kpiHouseholds">0</div>
-          <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
-        </div>
-        <div class="kpi-card kpi-green">
-          <div class="kpi-label">Còn ở địa phương</div>
-          <div class="kpi-value" id="kpiActive">0</div>
-          <div class="kpi-sub" id="kpiActivePct">0% nhân khẩu</div>
-        </div>
-        <div class="kpi-card kpi-amber">
-          <div class="kpi-label">Vắng / Chuyển đi</div>
-          <div class="kpi-value" id="kpiLeft">0</div>
-          <div class="kpi-sub" id="kpiLeftSub">0% nhân khẩu</div>
-        </div>
-        <div class="kpi-card kpi-jade">
-          <div class="kpi-label">Có BHYT</div>
-          <div class="kpi-value" id="kpiBhyt">0</div>
-          <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
-        </div>
-        <div class="kpi-card kpi-sky">
-          <div class="kpi-label">Đã khám sức khỏe</div>
-          <div class="kpi-value" id="kpiHealth">0</div>
-          <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
-        </div>
-      </section>
-
-      <div class="card" style="margin-bottom:12px;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Phân loại nhanh</h2>
-            <div class="cell-sub">Chạm vào từng nhóm màu để lọc trong Danh sách dân cư</div>
+      <div class="sidebar-footer">
+        <div class="sidebar-status-box">
+          <div class="sidebar-status-title">CSDL Google Sheets</div>
+          <div class="sidebar-status-row">
+            <span id="sidebarStatusDot" class="status-dot"></span>
+            <span id="sidebarStatusText">Chế độ cục bộ</span>
           </div>
-          <div class="action-group no-print">
-            <button type="button" class="btn btn-accent btn-sm" id="btnDashAdd">+ Thêm nhân khẩu</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnDashViewList">Xem danh sách</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnDashExport">Xuất CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSidebarConnect" style="width:100%;">Kết nối Sheet</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Khu vực nội dung chính -->
+    <div class="main-area">
+      <!-- Thanh công cụ phía trên (sạch, chỉ có tìm kiếm & trạng thái, không có tài khoản) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="btnOpenSidebar" aria-label="Mở menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="global-search">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="globalSearchInput" class="sr-only">Tìm nhanh nhân khẩu</label>
+            <input type="search" id="globalSearchInput" placeholder="Tìm họ tên, CCCD, SĐT, chủ hộ...">
           </div>
         </div>
-        <div class="card-body">
-          <div id="categoryPillGrid" class="cat-pill-grid"></div>
+        <div class="topbar-right">
+          <span id="connBadge" class="conn-badge" aria-live="polite">
+            <span class="conn-dot"></span>
+            <span id="connText">Chưa kết nối</span>
+          </span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRefresh" title="Làm mới dữ liệu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span class="label-desktop">Làm mới</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenSettings">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span class="label-desktop">Kết nối Sheet</span>
+          </button>
         </div>
-      </div>
+      </header>
 
-      <div class="charts-grid">
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">Phân bố nhân khẩu theo Tổ</h2></div>
-          <div class="card-body"><div class="chart-container"><canvas id="chartByTo"></canvas></div></div>
-        </div>
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">Tỷ lệ BHYT &amp; Khám sức khỏe</h2></div>
-          <div class="card-body"><div class="chart-container"><canvas id="chartHealth"></canvas></div></div>
-        </div>
-        <div class="card">
-          <div class="card-header"><h2 class="card-title">Phân bố theo nhóm tuổi</h2></div>
-          <div class="card-body"><div class="chart-container"><canvas id="chartAge"></canvas></div></div>
-        </div>
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Tổng hợp theo Tổ</h2>
-            <button type="button" class="btn btn-outline btn-sm no-print" id="btnPrintReport">In báo cáo</button>
+      <main class="content">
+        <div id="modeBanner" class="notice-banner" role="status">
+          <span><strong>Chế độ cục bộ:</strong> Dữ liệu đang lưu tạm trên thiết bị này. Bấm <strong>Kết nối Sheet</strong> để đồng bộ dữ liệu chung của ấp.</span>
+          <div class="action-group">
+            <button type="button" class="btn btn-sm btn-outline" id="btnBannerGuide">Hướng dẫn</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnBannerConnect">Kết nối ngay</button>
           </div>
-          <div class="card-body" style="padding:0;">
-            <div style="overflow-x:auto;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Tổ</th>
-                    <th>Số hộ</th>
-                    <th>Nhân khẩu</th>
-                    <th>Còn ở</th>
-                    <th>Có BHYT</th>
-                    <th>Đã KSK</th>
-                  </tr>
-                </thead>
-                <tbody id="summaryByToBody"></tbody>
-              </table>
+        </div>
+
+        <!-- Tab: Tổng quan -->
+        <section id="tab-stats" class="tab-panel active" role="tabpanel">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Tổng quan</h2>
+              <p class="page-subtitle">Bảng điều khiển số liệu dân cư Ấp Hải Vân</p>
+            </div>
+            <div class="action-group no-print">
+              <span class="date-pill" id="todayPill">Cập nhật hôm nay</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnDashExport">Xuất CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnDashAdd">+ Thêm nhân khẩu</button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Tab: Danh sách dân cư -->
-    <section id="tab-residents" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <div class="toolbar">
-          <div class="toolbar-top">
-            <div class="search-box">
-              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <label for="searchInput" class="sr-only">Tìm kiếm nhân khẩu</label>
-              <input type="search" id="searchInput" placeholder="Tìm họ tên, CCCD, SĐT, chủ hộ, STT hộ...">
+          <section class="kpi-grid" aria-label="Thống kê nhanh">
+            <div class="kpi-card kpi-blue">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpiTotal">0</div>
+                <div class="kpi-label">Tổng nhân khẩu</div>
+                <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
+              </div>
+            </div>
+
+            <div class="kpi-card kpi-green">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpiActive">0</div>
+                <div class="kpi-label">Còn ở địa phương</div>
+                <div class="kpi-sub" id="kpiActivePct">0% nhân khẩu</div>
+              </div>
+            </div>
+
+            <div class="kpi-card kpi-amber">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpiLeft">0</div>
+                <div class="kpi-label">Vắng / Chuyển đi</div>
+                <div class="kpi-sub" id="kpiLeftSub">0% nhân khẩu</div>
+              </div>
+            </div>
+
+            <div class="kpi-card kpi-purple">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path>
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpiHouseholds">0</div>
+                <div class="kpi-label">Số hộ gia đình</div>
+                <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
+              </div>
+            </div>
+
+            <div class="kpi-card kpi-sky">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpiBhyt">0</div>
+                <div class="kpi-label">Có BHYT</div>
+                <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
+              </div>
+            </div>
+
+            <div class="kpi-card kpi-rose">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </div>
+              <div class="kpi-content">
+                <div class="kpi-value" id="kpiHealth">0</div>
+                <div class="kpi-label">Đã khám SK</div>
+                <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Hàng biểu đồ chính (tỉ lệ 1.65 : 1 giống hình mẫu) -->
+          <div class="analytics-row-main">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Phân bố nhân khẩu theo Tổ</h3>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnDashViewList">Xem danh sách</button>
+              </div>
+              <div class="card-body">
+                <div class="chart-container"><canvas id="chartByTo"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Phân bố theo nhóm tuổi</h3>
+              </div>
+              <div class="card-body">
+                <div class="donut-layout">
+                  <div class="donut-canvas-wrap">
+                    <canvas id="chartAge"></canvas>
+                  </div>
+                  <div class="donut-legend" id="ageLegend"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phân loại nhanh 3 cột -->
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Phân loại nhanh</h3>
+                <div class="cell-sub">Chạm vào từng nhóm để lọc thẳng sang Danh sách dân cư</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="categoryPillGrid" class="cat-pill-grid"></div>
+            </div>
+          </div>
+
+          <!-- Hàng biểu đồ & bảng phụ -->
+          <div class="analytics-row-sub">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Tỷ lệ BHYT &amp; Khám sức khỏe</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container"><canvas id="chartHealth"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Tổng hợp theo Tổ</h3>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="btnPrintReport">In báo cáo</button>
+              </div>
+              <div class="card-body" style="padding:0;">
+                <div style="overflow-x:auto;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Tổ</th>
+                        <th>Số hộ</th>
+                        <th>Nhân khẩu</th>
+                        <th>Còn ở</th>
+                        <th>Có BHYT</th>
+                        <th>Đã KSK</th>
+                      </tr>
+                    </thead>
+                    <tbody id="summaryByToBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Danh sách dân cư -->
+        <section id="tab-residents" class="tab-panel" role="tabpanel">
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Danh sách dân cư</h2>
+              <p class="page-subtitle">Tra cứu, lọc, thêm, sửa và xuất dữ liệu nhân khẩu</p>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-outline btn-sm" id="btnImportCsv">Nhập CSV</button>
               <input type="file" id="csvFileInput" accept=".csv" class="hidden">
               <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Xuất CSV</button>
-              <button type="button" class="btn btn-accent btn-sm" id="btnAddResident">+ Thêm</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnAddResident">+ Thêm nhân khẩu</button>
             </div>
           </div>
-          <div class="filter-row">
-            <div><label for="filterTo" class="sr-only">Lọc theo tổ</label><select id="filterTo"><option value="">Tất cả Tổ</option></select></div>
+
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-top">
+                <div class="search-box">
+                  <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <label for="searchInput" class="sr-only">Tìm kiếm nhân khẩu</label>
+                  <input type="search" id="searchInput" placeholder="Tìm họ tên, CCCD, SĐT, chủ hộ, STT hộ...">
+                </div>
+                <div id="activeAgeFilterBar" class="hidden" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.82rem;">
+                  <span class="badge b-blue" id="activeAgeFilterLabel"></span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnClearAgeFilter" style="padding:3px 9px; font-size:0.76rem;">Bỏ lọc</button>
+                </div>
+              </div>
+              <div class="filter-row">
+                <div><label for="filterTo" class="sr-only">Lọc theo tổ</label><select id="filterTo"><option value="">Tất cả Tổ</option></select></div>
+                <div>
+                  <label for="filterGender" class="sr-only">Lọc giới tính</label>
+                  <select id="filterGender">
+                    <option value="">Tất cả giới tính</option>
+                    <option value="Nam">Nam</option>
+                    <option value="Nữ">Nữ</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="filterStatus" class="sr-only">Lọc cư trú</label>
+                  <select id="filterStatus">
+                    <option value="">Tất cả cư trú</option>
+                    <option value="Còn ở">Còn ở</option>
+                    <option value="Vắng mặt">Vắng mặt / Vắng</option>
+                    <option value="Bán nhà">Bán nhà</option>
+                    <option value="Nước ngoài">Nước ngoài</option>
+                    <option value="Chết">Chết</option>
+                    <option value="Khác">Khác / Trống</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="filterBhyt" class="sr-only">Lọc BHYT</label>
+                  <select id="filterBhyt">
+                    <option value="">Tất cả BHYT</option>
+                    <option value="Có">Có BHYT</option>
+                    <option value="Chưa">Chưa có BHYT</option>
+                  </select>
+                </div>
+                <div><label for="filterCategory" class="sr-only">Lọc phân loại</label><select id="filterCategory"><option value="">Tất cả phân loại</option></select></div>
+              </div>
+            </div>
+
+            <div id="loadingBox" class="empty-state hidden">
+              <div class="spinner"></div>
+              <p>Đang tải dữ liệu từ Google Sheets...</p>
+            </div>
+
+            <div id="errorBox" class="empty-state hidden">
+              <h3 style="color:var(--danger-dark);">Không thể tải dữ liệu</h3>
+              <p id="errorBoxMsg"></p>
+              <button type="button" class="btn btn-outline btn-sm" id="btnRetry">Thử lại</button>
+            </div>
+
+            <div id="emptyBox" class="empty-state hidden">
+              <h3>Chưa có dữ liệu nhân khẩu</h3>
+              <p>Thêm nhân khẩu mới, nhập từ file CSV, hoặc nạp dữ liệu giả lập để thử giao diện.</p>
+              <div class="action-group" style="justify-content:center; margin-top:10px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnEmptyAdd">+ Thêm nhân khẩu</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnLoadDemo">Nạp 6 dòng giả lập</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" id="desktopTableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:76px;">STT / Hộ</th>
+                    <th style="min-width:210px;">Thông tin nhân khẩu</th>
+                    <th style="min-width:200px;">Hộ &amp; Gia đình</th>
+                    <th style="min-width:230px;">Địa chỉ cư trú</th>
+                    <th style="min-width:190px;">Trạng thái &amp; Ghi chú</th>
+                    <th style="text-align:right; width:136px;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="mobile-list" id="mobileList"></div>
+
+            <div class="pagination">
+              <span id="pageInfo">0 kết quả</span>
+              <div class="action-group">
+                <button type="button" class="btn btn-outline btn-sm" id="btnPrevPage">Trước</button>
+                <span id="pageNumber" style="font-weight:600; color:var(--navy);">1 / 1</span>
+                <button type="button" class="btn btn-outline btn-sm" id="btnNextPage">Sau</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab: Quản lý theo hộ -->
+        <section id="tab-households" class="tab-panel" role="tabpanel">
+          <div class="page-header">
             <div>
-              <label for="filterGender" class="sr-only">Lọc giới tính</label>
-              <select id="filterGender">
-                <option value="">Tất cả giới tính</option>
-                <option value="Nam">Nam</option>
-                <option value="Nữ">Nữ</option>
-              </select>
+              <h2 class="page-title">Quản lý theo hộ</h2>
+              <p class="page-subtitle">Tự động gom nhóm thành viên theo STT hộ và tên chủ hộ</p>
             </div>
+            <div class="search-box" style="max-width:320px; width:100%;">
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="hhSearch" class="sr-only">Tìm hộ gia đình</label>
+              <input type="search" id="hhSearch" placeholder="Tìm chủ hộ, STT hộ, tổ...">
+            </div>
+          </div>
+          <div id="householdContainer" class="household-grid"></div>
+          <div id="householdEmpty" class="card empty-state hidden">
+            <h3>Không tìm thấy hộ gia đình</h3>
+            <p>Điền <strong>STT hộ</strong> hoặc <strong>Họ và tên chủ hộ</strong> để tự động gom nhóm.</p>
+          </div>
+        </section>
+
+        <!-- Tab: Cài đặt & Hướng dẫn -->
+        <section id="tab-guide" class="tab-panel" role="tabpanel">
+          <div class="page-header">
             <div>
-              <label for="filterStatus" class="sr-only">Lọc cư trú</label>
-              <select id="filterStatus">
-                <option value="">Tất cả cư trú</option>
-                <option value="Còn ở">Còn ở</option>
-                <option value="Vắng mặt">Vắng mặt / Vắng</option>
-                <option value="Bán nhà">Bán nhà</option>
-                <option value="Nước ngoài">Nước ngoài</option>
-                <option value="Chết">Chết</option>
-                <option value="Khác">Khác / Trống</option>
-              </select>
+              <h2 class="page-title">Cài đặt &amp; Hướng dẫn</h2>
+              <p class="page-subtitle">Kết nối Google Sheets Apps Script và triển khai lên GitHub Pages</p>
             </div>
-            <div>
-              <label for="filterBhyt" class="sr-only">Lọc BHYT</label>
-              <select id="filterBhyt">
-                <option value="">Tất cả BHYT</option>
-                <option value="Có">Có BHYT</option>
-                <option value="Chưa">Chưa có BHYT</option>
-              </select>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-header">
+              <h3 class="card-title">Bước 1 — Gắn mã Apps Script vào Google Sheets</h3>
+              <a href="https://docs.google.com/spreadsheets/d/15oRVGim4gKpd4P6KAhobH2bwfsRYYEwLgeA748gHhQw/edit" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Mở Google Sheet</a>
             </div>
-            <div><label for="filterCategory" class="sr-only">Lọc phân loại</label><select id="filterCategory"><option value="">Tất cả phân loại</option></select></div>
+            <div class="card-body">
+              <ol class="guide-steps">
+                <li>Mở bảng tính <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong> (tab <strong>Danh sách chia hộ</strong>, 20 cột A–T).</li>
+                <li>Chọn <strong>Tiện ích mở rộng → Apps Script</strong>, dán toàn bộ mã <code>Code.gs</code> bên dưới.</li>
+                <li>Đặt <strong>Mã PIN</strong> đăng nhập tại dòng <code>ACCESS_PIN</code> (chạy trên máy chủ Google, không lộ trên GitHub).</li>
+                <li>Bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi: <strong>Tôi</strong>, Quyền truy cập: <strong>Bất kỳ ai</strong>).</li>
+                <li>Bấm <strong>Kết nối Sheet</strong> trên thanh đầu trang để nhập Mã PIN và tải dữ liệu.</li>
+              </ol>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                <strong>Mã <code>Code.gs</code></strong>
+                <button type="button" class="btn btn-primary btn-sm" id="btnCopyGas">Sao chép mã Code.gs</button>
+              </div>
+              <div class="code-box" id="gasCodeBox"></div>
+            </div>
           </div>
-          <div id="activeAgeFilterBar" class="hidden" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.82rem;">
-            <span class="badge b-sky" id="activeAgeFilterLabel"></span>
-            <button type="button" class="btn btn-outline btn-sm" id="btnClearAgeFilter" style="padding:2px 8px; font-size:0.76rem;">Bỏ lọc độ tuổi</button>
+
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Bước 2 — Đưa lên GitHub Pages</h3></div>
+            <div class="card-body">
+              <ol class="guide-steps" style="margin-bottom:6px;">
+                <li>Tạo repository trên GitHub và tải file <code>index.html</code> lên thư mục gốc (<code>/</code>).</li>
+                <li>Vào <strong>Settings → Pages</strong> → chọn Branch <strong>main</strong>, thư mục <strong>/(root)</strong> → <strong>Save</strong>.</li>
+                <li>Chia sẻ link GitHub Pages kèm Mã PIN cho lãnh đạo ấp. Mỗi thiết bị chỉ cần nhập Mã PIN đúng 1 lần.</li>
+              </ol>
+              <p class="form-hint" style="margin:0;">File HTML công khai <strong>không chứa dữ liệu thật</strong> và <strong>không chứa Mã PIN</strong>.</p>
+            </div>
           </div>
-        </div>
-
-        <div id="loadingBox" class="empty-state hidden">
-          <div class="spinner"></div>
-          <p>Đang tải dữ liệu từ Google Sheets...</p>
-        </div>
-
-        <div id="errorBox" class="empty-state hidden">
-          <h3 style="color:var(--danger);">Không thể tải dữ liệu</h3>
-          <p id="errorBoxMsg"></p>
-          <button type="button" class="btn btn-outline btn-sm" id="btnRetry">Thử lại</button>
-        </div>
-
-        <div id="emptyBox" class="empty-state hidden">
-          <h3>Chưa có dữ liệu nhân khẩu</h3>
-          <p>Thêm nhân khẩu mới, nhập từ file CSV, hoặc nạp dữ liệu giả lập để thử giao diện.</p>
-          <div class="action-group" style="justify-content:center; margin-top:10px;">
-            <button type="button" class="btn btn-accent btn-sm" id="btnEmptyAdd">+ Thêm nhân khẩu</button>
-            <button type="button" class="btn btn-outline btn-sm" id="btnLoadDemo">Nạp 6 dòng giả lập</button>
-          </div>
-        </div>
-
-        <div class="table-wrap" id="desktopTableWrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:72px;">STT / Hộ</th>
-                <th style="min-width:210px;">Thông tin nhân khẩu</th>
-                <th style="min-width:200px;">Hộ &amp; Gia đình</th>
-                <th style="min-width:240px;">Địa chỉ cư trú</th>
-                <th style="min-width:200px;">Trạng thái &amp; Ghi chú</th>
-                <th style="text-align:right; width:130px;">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-        </div>
-
-        <div class="mobile-list" id="mobileList"></div>
-
-        <div class="pagination">
-          <span id="pageInfo">0 kết quả</span>
-          <div class="action-group">
-            <button type="button" class="btn btn-outline btn-sm" id="btnPrevPage">Trước</button>
-            <span id="pageNumber">1 / 1</span>
-            <button type="button" class="btn btn-outline btn-sm" id="btnNextPage">Sau</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab: Quản lý theo hộ -->
-    <section id="tab-households" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:12px;">
-        <div class="card-header">
-          <h2 class="card-title">Danh sách hộ gia đình</h2>
-          <div class="search-box" style="max-width:320px;">
-            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <label for="hhSearch" class="sr-only">Tìm hộ gia đình</label>
-            <input type="search" id="hhSearch" placeholder="Tìm chủ hộ, STT hộ, tổ...">
-          </div>
-        </div>
-      </div>
-      <div id="householdContainer" class="household-grid"></div>
-      <div id="householdEmpty" class="card empty-state hidden">
-        <h3>Không tìm thấy hộ gia đình</h3>
-        <p>Điền <strong>STT hộ</strong> hoặc <strong>Họ và tên chủ hộ</strong> để tự động gom nhóm.</p>
-      </div>
-    </section>
-
-    <!-- Tab: Cài đặt & Hướng dẫn -->
-    <section id="tab-guide" class="tab-panel" role="tabpanel">
-      <div class="card" style="margin-bottom:12px;">
-        <div class="card-header">
-          <h2 class="card-title">Bước 1 — Gắn mã Apps Script vào Google Sheets</h2>
-          <a href="https://docs.google.com/spreadsheets/d/15oRVGim4gKpd4P6KAhobH2bwfsRYYEwLgeA748gHhQw/edit" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Mở Google Sheet</a>
-        </div>
-        <div class="card-body">
-          <ol class="guide-steps">
-            <li>Mở bảng tính <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong> (tab <strong>Danh sách chia hộ</strong>, 20 cột A–T).</li>
-            <li>Chọn <strong>Tiện ích mở rộng → Apps Script</strong>, dán toàn bộ mã <code>Code.gs</code> bên dưới.</li>
-            <li>Đặt <strong>Mã PIN</strong> đăng nhập tại dòng <code>ACCESS_PIN</code> (chạy trên máy chủ Google, không lộ trên GitHub).</li>
-            <li>Bấm <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi: <strong>Tôi</strong>, Quyền truy cập: <strong>Bất kỳ ai</strong>).</li>
-            <li>Bấm <strong>Kết nối Sheet</strong> trên thanh đầu trang để nhập Mã PIN và tải dữ liệu.</li>
-          </ol>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-            <strong>Mã <code>Code.gs</code></strong>
-            <button type="button" class="btn btn-accent btn-sm" id="btnCopyGas">Sao chép mã Code.gs</button>
-          </div>
-          <div class="code-box" id="gasCodeBox"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header"><h2 class="card-title">Bước 2 — Đưa lên GitHub Pages</h2></div>
-        <div class="card-body">
-          <ol class="guide-steps" style="margin-bottom:6px;">
-            <li>Tạo repository trên GitHub và tải file <code>index.html</code> lên thư mục gốc (<code>/</code>).</li>
-            <li>Vào <strong>Settings → Pages</strong> → chọn Branch <strong>main</strong>, thư mục <strong>/(root)</strong> → <strong>Save</strong>.</li>
-            <li>Chia sẻ link GitHub Pages kèm Mã PIN cho lãnh đạo ấp. Mỗi thiết bị chỉ cần nhập Mã PIN đúng 1 lần.</li>
-          </ol>
-          <p class="form-hint" style="margin:0;">File HTML công khai <strong>không chứa dữ liệu thật</strong> và <strong>không chứa Mã PIN</strong>.</p>
-        </div>
-      </div>
-    </section>
-  </main>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <!-- Modal: Thêm / Sửa nhân khẩu -->
   <div id="residentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="residentModalTitle">
@@ -925,7 +1392,7 @@
   <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2 class="modal-title" id="deleteModalTitle" style="color:var(--danger);">Xác nhận xóa</h2>
+        <h2 class="modal-title" id="deleteModalTitle" style="color:var(--danger-dark);">Xác nhận xóa</h2>
         <button type="button" class="btn-icon" id="btnCloseDeleteModal" aria-label="Đóng">✕</button>
       </div>
       <div class="modal-body">
@@ -947,11 +1414,11 @@
       </div>
       <form id="settingsForm">
         <div class="modal-body">
-          <div class="form-group" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:11px;">
             <label for="cfgGasUrl">URL Google Apps Script Web App</label>
             <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
           </div>
-          <div class="form-group" style="margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:11px;">
             <label for="cfgApiKey">Mã PIN đăng nhập</label>
             <input type="password" id="cfgApiKey" inputmode="numeric" placeholder="••••••••" autocomplete="off">
           </div>
@@ -962,7 +1429,7 @@
           <button type="button" class="btn btn-outline btn-sm" id="btnDisconnectSheet">Ngắt kết nối</button>
           <div class="action-group">
             <button type="button" class="btn btn-outline" id="btnCancelSettings">Đóng</button>
-            <button type="submit" class="btn btn-accent">Lưu &amp; Tải</button>
+            <button type="submit" class="btn btn-primary">Lưu &amp; Tải</button>
           </div>
         </div>
       </form>
@@ -987,7 +1454,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" id="btnAuthOpenSettings">Đổi URL</button>
-          <button type="submit" class="btn btn-accent">Đăng nhập</button>
+          <button type="submit" class="btn btn-primary">Đăng nhập</button>
         </div>
       </form>
     </div>
@@ -1170,7 +1637,7 @@ function doPost(e) {
         const c = String(cat || '').trim().toLowerCase();
         if (c.includes('hộ không rõ')) return { badge: 'b-danger', card: 'accent-danger' };
         if (c.includes('hộ rõ')) return { badge: 'b-ok', card: 'accent-ok' };
-        if (c.includes('thường trú')) return { badge: 'b-sky', card: 'accent-sky' };
+        if (c.includes('thường trú')) return { badge: 'b-blue', card: 'accent-sky' };
         if (c.includes('tạm trú')) return { badge: 'b-plum', card: 'accent-plum' };
         if (c.includes('cao tuổi')) return { badge: 'b-orange', card: 'accent-orange' };
         if (c.includes('nghèo')) return { badge: 'b-danger', card: 'accent-danger' };
@@ -1193,6 +1660,11 @@ function doPost(e) {
         b.classList.remove('connected', 'error');
         if (cls) b.classList.add(cls);
         $('connText').textContent = text;
+
+        const sd = $('sidebarStatusDot');
+        sd.classList.remove('connected', 'error');
+        if (cls) sd.classList.add(cls);
+        $('sidebarStatusText').textContent = text;
       }
 
       function hideStates() {
@@ -1301,29 +1773,29 @@ function doPost(e) {
           {
             title: 'Quản lý hộ & Giới tính',
             items: [
-              { name: 'Hộ rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ rõ'), type: 'cat', val: 'Hộ rõ', dot: '#0F6A4A', bg: '#E6F5EF', color: '#0F6A4A' },
-              { name: 'Hộ không rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ không rõ'), type: 'cat', val: 'Hộ không rõ', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' },
-              { name: 'Tổng Nam', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nam'), type: 'gen', val: 'Nam', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
-              { name: 'Tổng Nữ', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ'), type: 'gen', val: 'Nữ', dot: '#9B2C5E', bg: '#FBEDF3', color: '#9B2C5E' }
+              { name: 'Hộ rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ rõ'), type: 'cat', val: 'Hộ rõ', dot: '#10B981', bg: '#E8FAF3', color: '#047857' },
+              { name: 'Hộ không rõ', count: countBy(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ không rõ'), type: 'cat', val: 'Hộ không rõ', dot: '#EF4444', bg: '#FEECEC', color: '#B91C1C' },
+              { name: 'Tổng Nam', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nam'), type: 'gen', val: 'Nam', dot: '#1D6CF2', bg: '#EBF3FF', color: '#1557C9' },
+              { name: 'Tổng Nữ', count: countBy(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ'), type: 'gen', val: 'Nữ', dot: '#EC4899', bg: '#FCEEF5', color: '#BE185D' }
             ]
           },
           {
             title: 'Tình trạng cư trú',
             items: [
-              { name: 'Còn ở', count: countBy(r => isActive(r['Còn ở'])), type: 'st', val: 'Còn ở', dot: '#1B8A7A', bg: '#E6F4F2', color: '#146E61' },
-              { name: 'Vắng mặt', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('vắng')), type: 'st', val: 'Vắng mặt', dot: '#C47A12', bg: '#FDF3E1', color: '#9A5B06' },
-              { name: 'Bán nhà', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('bán nhà')), type: 'st', val: 'Bán nhà', dot: '#5B3E96', bg: '#F2EEFB', color: '#5B3E96' },
-              { name: 'Nước ngoài', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('nước ngoài')), type: 'st', val: 'Nước ngoài', dot: '#1D5A8A', bg: '#E8F3FC', color: '#1D5A8A' },
-              { name: 'Chết', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('chết')), type: 'st', val: 'Chết', dot: '#5F707A', bg: '#EEF2F5', color: '#495A65' }
+              { name: 'Còn ở', count: countBy(r => isActive(r['Còn ở'])), type: 'st', val: 'Còn ở', dot: '#10B981', bg: '#E8FAF3', color: '#047857' },
+              { name: 'Vắng mặt', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('vắng')), type: 'st', val: 'Vắng mặt', dot: '#F59E0B', bg: '#FEF5E6', color: '#B45309' },
+              { name: 'Bán nhà', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('bán nhà')), type: 'st', val: 'Bán nhà', dot: '#7C3AED', bg: '#F3EEFF', color: '#6D28D9' },
+              { name: 'Nước ngoài', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('nước ngoài')), type: 'st', val: 'Nước ngoài', dot: '#0EA5E9', bg: '#E8F6FE', color: '#0369A1' },
+              { name: 'Chết', count: countBy(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('chết')), type: 'st', val: 'Chết', dot: '#64748B', bg: '#EEF2F7', color: '#334155' }
             ]
           },
           {
             title: 'Quản lý độ tuổi',
             items: [
-              { name: 'Dưới 16 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a < 16; }), type: 'age', val: 'u16', dot: '#0284C7', bg: '#F0F9FF', color: '#075985' },
-              { name: 'Từ 18–27 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a >= 18 && a <= 27; }), type: 'age', val: '18_27', dot: '#0F6A4A', bg: '#ECFDF5', color: '#0F6A4A' },
-              { name: 'Trên 60 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 60; }), type: 'age', val: 'o60', dot: '#9C4210', bg: '#FEF0E6', color: '#9C4210' },
-              { name: 'Trên 75 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 75; }), type: 'age', val: 'o75', dot: '#A1312A', bg: '#FCECEB', color: '#A1312A' }
+              { name: 'Dưới 16 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a < 16; }), type: 'age', val: 'u16', dot: '#0EA5E9', bg: '#E8F6FE', color: '#0369A1' },
+              { name: 'Từ 18–27 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a >= 18 && a <= 27; }), type: 'age', val: '18_27', dot: '#10B981', bg: '#E8FAF3', color: '#047857' },
+              { name: 'Trên 60 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 60; }), type: 'age', val: 'o60', dot: '#F59E0B', bg: '#FEF5E6', color: '#B45309' },
+              { name: 'Trên 75 tuổi', count: countBy(r => { const a = calcAge(r['Ngày sinh']); return a !== null && a > 75; }), type: 'age', val: 'o75', dot: '#E11D48', bg: '#FDECEF', color: '#BE123C' }
             ]
           }
         ];
@@ -1334,7 +1806,7 @@ function doPost(e) {
             <div class="cat-group-list">
               ${g.items.map(it => {
                 const pct = total ? ((it.count * 100) / total).toFixed(1) : '0.0';
-                return `<button type="button" class="cat-pill" data-filter-type="${it.type}" data-filter-val="${esc(it.val)}" style="background:${it.bg}; border-color:${it.dot}33;">
+                return `<button type="button" class="cat-pill" data-filter-type="${it.type}" data-filter-val="${esc(it.val)}" style="background:${it.bg}; border-color:${it.dot}2E;">
                   <div class="cat-pill-left">
                     <div class="cat-pill-top">
                       <span class="cat-pill-dot" style="background:${it.dot};"></span>
@@ -1451,7 +1923,7 @@ function doPost(e) {
         const slice = state.filtered.slice(start, start + PAGE_SIZE);
 
         if (slice.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Không tìm thấy nhân khẩu phù hợp.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:26px; color:var(--text-muted);">Không tìm thấy nhân khẩu phù hợp.</td></tr>';
           mobile.innerHTML = '<div class="empty-state" style="padding:20px;"><p>Không tìm thấy nhân khẩu phù hợp.</p></div>';
         } else {
           slice.forEach((r, idx) => {
@@ -1459,7 +1931,7 @@ function doPost(e) {
             const bhyt = isYes(r['BHYT']), health = isYes(r['Khám sức khỏe']);
             const cat = getCategoryMeta(r['Phân loại']);
             const stCls = getStatusBadge(r['Còn ở']);
-            const genCls = String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ' ? 'b-pink' : 'b-sky';
+            const genCls = String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ' ? 'b-pink' : 'b-blue';
 
             const noteParts = [r['Ghi chú'], r['Ghi nhận thêm']].filter(v => String(v || '').trim());
             const noteText = noteParts.join(' • ');
@@ -1499,7 +1971,7 @@ function doPost(e) {
                   ${r['Phân loại'] ? `<span class="badge ${cat.badge}">${esc(r['Phân loại'])}</span>` : ''}
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;">
-                  <span class="badge ${bhyt ? 'b-jade' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
+                  <span class="badge ${bhyt ? 'b-sky' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
                   <span class="badge ${health ? 'b-ok' : 'b-muted'}">${health ? 'KSK: Có' : 'KSK: Chưa'}</span>
                 </div>
                 ${noteText ? `<div class="info-note">${esc(noteText)}</div>` : ''}
@@ -1539,7 +2011,7 @@ function doPost(e) {
               <div class="card-block">
                 <div class="action-group">
                   ${r['Phân loại'] ? `<span class="badge ${cat.badge}">${esc(r['Phân loại'])}</span>` : ''}
-                  <span class="badge ${bhyt ? 'b-jade' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
+                  <span class="badge ${bhyt ? 'b-sky' : 'b-warn'}">${bhyt ? 'BHYT: Có' : 'BHYT: Chưa'}</span>
                   <span class="badge ${health ? 'b-ok' : 'b-muted'}">${health ? 'KSK: Có' : 'KSK: Chưa'}</span>
                 </div>
                 ${noteText ? `<div class="info-note">${esc(noteText)}</div>` : ''}
@@ -1547,7 +2019,7 @@ function doPost(e) {
               <div class="resident-card-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${esc(r._id)}">Chi tiết</button>
                 <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${esc(r._id)}">Sửa</button>
-                <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#F3C4C1;" data-action="delete" data-id="${esc(r._id)}">Xóa</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger-dark); border-color:#F8C4C4;" data-action="delete" data-id="${esc(r._id)}">Xóa</button>
               </div>`;
             mobile.appendChild(card);
           });
@@ -1581,10 +2053,10 @@ function doPost(e) {
           card.innerHTML = `
             <div class="hh-header">
               <div><h3 class="hh-title">Hộ ${esc(g.sttHo)} — ${esc(g.chuHo)}</h3><div class="cell-sub">Tổ ${esc(g.to)} ${g.addr ? '• ' + esc(g.addr) : ''}</div></div>
-              <span class="badge b-sky">${g.members.length} người</span>
+              <span class="badge b-blue">${g.members.length} người</span>
             </div>
             <ul class="hh-members">${g.members.map(m => `<li class="hh-member-item"><div><strong>${esc(m['Họ và tên'] || '—')}</strong><div class="cell-sub">${esc(m['Ngày sinh'] || '—')} • ${esc(m['Giới tính'] || '—')}</div></div><button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${esc(m._id)}">Xem</button></li>`).join('')}</ul>
-            <div style="padding:8px 14px; background:var(--surface-alt); border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
+            <div style="padding:9px 16px; background:var(--surface-alt); border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
               <button type="button" class="btn btn-outline btn-sm" data-add-hh-stt="${esc(g.sttHo === 'Chưa rõ' ? '' : g.sttHo)}" data-add-hh-head="${esc(g.chuHo === 'Chưa ghi tên' ? '' : g.chuHo)}" data-add-hh-to="${esc(g.to === '—' ? '' : g.to)}">+ Thêm thành viên</button>
             </div>`;
           container.appendChild(card);
@@ -1630,9 +2102,22 @@ function doPost(e) {
             <td>${d.total}</td>
             <td><span class="badge b-ok">${d.active}</span></td>
             <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill" style="width:${bp}%;"></div></div><span>${d.bhyt}</span></div></td>
-            <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill sky" style="width:${hp}%;"></div></div><span>${d.health}</span></div></td>
+            <td><div class="mini-bar-wrap"><div class="mini-bar"><div class="mini-bar-fill green" style="width:${hp}%;"></div></div><span>${d.health}</span></div></td>
           </tr>`;
-        }).join('') : '<tr><td colspan="6" style="text-align:center; padding:18px; color:var(--text-muted);">Chưa có dữ liệu</td></tr>';
+        }).join('') : '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Chưa có dữ liệu</td></tr>';
+
+        // Custom right-side donut legend (matches "Nguồn truy cập" in reference image)
+        const ageColors = ['#0EA5E9', '#1D6CF2', '#10B981', '#F59E0B', '#94A3B8'];
+        const ageKeys = Object.keys(ageBins);
+        const ageVals = Object.values(ageBins);
+        const ageSum = ageVals.reduce((a, b) => a + b, 0);
+        $('ageLegend').innerHTML = ageKeys.map((k, idx) => {
+          const pct = ageSum ? Math.round((ageVals[idx] * 100) / ageSum) : 0;
+          return `<div class="donut-legend-row">
+            <div class="donut-legend-left"><span class="donut-dot" style="background:${ageColors[idx]};"></span><span>${esc(k)}</span></div>
+            <span class="donut-pct">${pct}%</span>
+          </div>`;
+        }).join('');
 
         if (typeof Chart === 'undefined') return;
         Object.values(state.charts).forEach(c => c && c.destroy());
@@ -1641,9 +2126,43 @@ function doPost(e) {
           type: 'bar',
           data: {
             labels: sortedTos.length ? sortedTos.map(t => isNaN(Number(t)) ? t : 'Tổ ' + t) : ['Chưa có'],
-            datasets: [{ label: 'Nhân khẩu', data: sortedTos.length ? sortedTos.map(t => toMap.get(t).total) : [0], backgroundColor: ['#0F4C5C', '#1B8A7A', '#1D5A8A', '#5B3E96', '#C47A12', '#2E7D6F'], borderRadius: 5 }]
+            datasets: [{
+              label: 'Nhân khẩu',
+              data: sortedTos.length ? sortedTos.map(t => toMap.get(t).total) : [0],
+              backgroundColor: sortedTos.length ? sortedTos.map((_, i) => i % 2 === 0 ? '#1D6CF2' : '#5EA0FF') : ['#CBD5E1'],
+              borderRadius: 6,
+              maxBarThickness: 36
+            }]
           },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#64748B', font: { size: 11 } } },
+              y: { beginAtZero: true, grid: { color: '#EEF2F7' }, ticks: { precision: 0, color: '#64748B', font: { size: 11 } } }
+            }
+          }
+        });
+
+        state.charts.age = new Chart($('chartAge'), {
+          type: 'doughnut',
+          data: {
+            labels: ageKeys,
+            datasets: [{
+              data: ageSum ? ageVals : [1],
+              backgroundColor: ageSum ? ageColors : ['#E5ECF4'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF',
+              hoverOffset: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '64%',
+            plugins: { legend: { display: false } }
+          }
         });
 
         state.charts.health = new Chart($('chartHealth'), {
@@ -1651,20 +2170,19 @@ function doPost(e) {
           data: {
             labels: ['BHYT', 'Khám sức khỏe'],
             datasets: [
-              { label: 'Có / Đã khám', data: [bhytYes, healthYes], backgroundColor: '#1B8A7A', borderRadius: 5 },
-              { label: 'Chưa / Trống', data: [Math.max(0, list.length - bhytYes), Math.max(0, list.length - healthYes)], backgroundColor: '#CFD8DF', borderRadius: 5 }
+              { label: 'Có / Đã khám', data: [bhytYes, healthYes], backgroundColor: '#1D6CF2', borderRadius: 6, maxBarThickness: 54 },
+              { label: 'Chưa / Trống', data: [Math.max(0, list.length - bhytYes), Math.max(0, list.length - healthYes)], backgroundColor: '#DCE5F2', borderRadius: 6, maxBarThickness: 54 }
             ]
           },
-          options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }
-        });
-
-        state.charts.age = new Chart($('chartAge'), {
-          type: 'doughnut',
-          data: {
-            labels: Object.keys(ageBins),
-            datasets: [{ data: Object.values(ageBins), backgroundColor: ['#4BA3C3', '#0F4C5C', '#1B8A7A', '#C47A12', '#B0BEC5'] }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, color: '#475569' } } },
+            scales: {
+              x: { stacked: true, grid: { display: false } },
+              y: { stacked: true, beginAtZero: true, grid: { color: '#EEF2F7' }, ticks: { precision: 0 } }
+            }
+          }
         });
       }
 
@@ -1675,6 +2193,16 @@ function doPost(e) {
         renderHouseholds();
         renderStats();
       }
+
+      // Sidebar mobile helpers
+      const closeSidebar = () => {
+        $('sidebar').classList.remove('open');
+        $('sidebarOverlay').classList.remove('open');
+      };
+      const openSidebar = () => {
+        $('sidebar').classList.add('open');
+        $('sidebarOverlay').classList.add('open');
+      };
 
       // Modals & CRUD
       const syncBodyScroll = () => document.body.classList.toggle('modal-open', Boolean(document.querySelector('.modal-backdrop.open')));
@@ -1876,10 +2404,12 @@ function doPost(e) {
           b.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+        closeSidebar();
         if (name === 'stats') setTimeout(renderStats, 30);
       }
 
       function openSettings() {
+        closeSidebar();
         $('cfgGasUrl').value = state.cfg.url || DEFAULT_GAS_URL || '';
         $('cfgApiKey').value = state.cfg.key || '';
         openModal('settingsModal');
@@ -1888,16 +2418,39 @@ function doPost(e) {
       // Wire events
       document.addEventListener('DOMContentLoaded', () => {
         $('gasCodeBox').textContent = GAS_SCRIPT;
+        const now = new Date();
+        $('todayPill').textContent = `Ngày ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+
         document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        $('btnOpenSidebar').addEventListener('click', openSidebar);
+        $('btnCloseSidebar').addEventListener('click', closeSidebar);
+        $('sidebarOverlay').addEventListener('click', closeSidebar);
 
         $('btnBannerGuide').addEventListener('click', () => switchTab('guide'));
         $('btnBannerConnect').addEventListener('click', openSettings);
         $('btnOpenSettings').addEventListener('click', openSettings);
+        $('btnSidebarConnect').addEventListener('click', openSettings);
         $('btnRefresh').addEventListener('click', () => state.cfg.url ? fetchFromSheet() : refreshAll());
         $('btnRetry').addEventListener('click', fetchFromSheet);
 
-        ['searchInput', 'filterTo', 'filterGender', 'filterStatus', 'filterBhyt', 'filterCategory'].forEach(id => {
-          $(id).addEventListener(id === 'searchInput' ? 'input' : 'change', () => { state.page = 1; applyFilters(); });
+        // Sync global search box with resident search
+        $('globalSearchInput').addEventListener('input', e => {
+          const v = e.target.value;
+          $('searchInput').value = v;
+          state.page = 1;
+          applyFilters();
+          if (v.trim() && !$('tab-residents').classList.contains('active')) {
+            switchTab('residents');
+          }
+        });
+        $('searchInput').addEventListener('input', e => {
+          $('globalSearchInput').value = e.target.value;
+          state.page = 1;
+          applyFilters();
+        });
+
+        ['filterTo', 'filterGender', 'filterStatus', 'filterBhyt', 'filterCategory'].forEach(id => {
+          $(id).addEventListener('change', () => { state.page = 1; applyFilters(); });
         });
         $('hhSearch').addEventListener('input', renderHouseholds);
 
@@ -2013,7 +2566,7 @@ function doPost(e) {
         });
 
         document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) { bd.classList.remove('open'); syncBodyScroll(); } }));
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); syncBodyScroll(); } });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSidebar(); document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); syncBodyScroll(); } });
 
         // Init: ?gas= > localStorage > DEFAULT_GAS_URL
         const paramGas = (new URLSearchParams(location.search).get('gas') || '').trim();
