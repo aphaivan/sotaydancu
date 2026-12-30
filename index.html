@@ -967,7 +967,7 @@
     }
     @media (min-width: 1080px) {
       .kpi-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
     .kpi-card {
@@ -1001,7 +1001,13 @@
     .badge-cat-ngheo     { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
     .badge-cat-canngheo  { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
     .badge-cat-treem     { background: #FCE7F3; color: #9D174D; border: 1px solid #FBCFE8; }
+    .badge-cat-horo      { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+    .badge-cat-hokhongro { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
     .badge-cat-khac      { background: #E0F2FE; color: #075985; border: 1px solid #BAE6FD; }
+    .badge-st-bannha     { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+    .badge-st-nuocngoai  { background: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .resident-card.cat-horo      { border-left-color: #059669; }
+    .resident-card.cat-hokhongro { border-left-color: #DC2626; }
 
     /* Status color badges */
     .badge-st-con      { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
@@ -1247,7 +1253,11 @@
               <select id="filterStatus">
                 <option value="">Tất cả cư trú</option>
                 <option value="Còn ở">Còn ở</option>
-                <option value="Chuyển đi">Đã chuyển đi / Vắng</option>
+                <option value="Vắng mặt">Vắng mặt / Vắng</option>
+                <option value="Bán nhà">Bán nhà</option>
+                <option value="Chết">Chết</option>
+                <option value="Nước ngoài">Nước ngoài</option>
+                <option value="Chuyển đi">Khác / Chưa rõ</option>
               </select>
             </div>
             <div>
@@ -1548,15 +1558,19 @@
               <label for="f_active">Còn ở</label>
               <select id="f_active">
                 <option value="Còn ở">Còn ở</option>
-                <option value="Tạm vắng">Tạm vắng</option>
-                <option value="Chuyển đi">Chuyển đi</option>
-                <option value="Đã mất">Đã mất</option>
+                <option value="Vắng mặt">Vắng mặt</option>
+                <option value="Bán nhà">Bán nhà</option>
+                <option value="Nước ngoài">Nước ngoài</option>
+                <option value="Chết">Chết</option>
+                <option value="Chuyển đi">Chuyển đi / Khác</option>
               </select>
             </div>
             <div class="form-group">
               <label for="f_category">Phân loại</label>
               <input type="text" id="f_category" list="categorySuggestions" placeholder="VD: Thường trú, Tạm trú, Hộ nghèo...">
               <datalist id="categorySuggestions">
+                <option value="Hộ rõ"></option>
+                <option value="Hộ không rõ"></option>
                 <option value="Thường trú"></option>
                 <option value="Tạm trú"></option>
                 <option value="Người cao tuổi"></option>
@@ -1924,7 +1938,7 @@ function doPost(e) {
 
       function isActiveHere(v) {
         const s = String(v || '').trim().toLowerCase();
-        if (!s) return true;
+        if (!s) return false;
         return s.includes('còn') || s === 'có';
       }
 
@@ -2073,8 +2087,15 @@ function doPost(e) {
           }
           if (fTo && String(r['Tổ'] || '').trim() !== fTo) return false;
           if (fGen && String(r['Giới tính'] || '').trim() !== fGen) return false;
-          if (fSt === 'Còn ở' && !isActiveHere(r['Còn ở'])) return false;
-          if (fSt === 'Chuyển đi' && isActiveHere(r['Còn ở'])) return false;
+          if (fSt) {
+            const st = String(r['Còn ở'] || '').trim().toLowerCase();
+            if (fSt === 'Còn ở' && !isActiveHere(r['Còn ở'])) return false;
+            else if (fSt === 'Vắng mặt' && !st.includes('vắng')) return false;
+            else if (fSt === 'Bán nhà' && !st.includes('bán nhà')) return false;
+            else if (fSt === 'Chết' && !st.includes('chết')) return false;
+            else if (fSt === 'Nước ngoài' && !st.includes('nước ngoài')) return false;
+            else if (fSt === 'Chuyển đi' && (isActiveHere(r['Còn ở']) || st.includes('vắng') || st.includes('bán nhà') || st.includes('chết') || st.includes('nước ngoài'))) return false;
+          }
           if (fBhyt === 'Có' && !isBhytYes(r['BHYT'])) return false;
           if (fBhyt === 'Chưa' && isBhytYes(r['BHYT'])) return false;
           if (fCat && String(r['Phân loại'] || '').trim() !== fCat) return false;
@@ -2089,6 +2110,8 @@ function doPost(e) {
       // Color-coding helpers for categories, status, gender
       function getCategoryMeta(cat) {
         const c = String(cat || '').trim().toLowerCase();
+        if (c.includes('hộ không rõ')) return { badge: 'badge-cat-hokhongro', card: 'cat-hokhongro', dot: '#DC2626', key: 'Hộ không rõ' };
+        if (c.includes('hộ rõ')) return { badge: 'badge-cat-horo', card: 'cat-horo', dot: '#059669', key: 'Hộ rõ' };
         if (c.includes('thường trú')) return { badge: 'badge-cat-thuongtru', card: 'cat-thuongtru', dot: '#2563EB', key: 'Thường trú' };
         if (c.includes('tạm trú')) return { badge: 'badge-cat-tamtru', card: 'cat-tamtru', dot: '#7C3AED', key: 'Tạm trú' };
         if (c.includes('cao tuổi')) return { badge: 'badge-cat-nct', card: 'cat-nct', dot: '#EA580C', key: 'Người cao tuổi' };
@@ -2100,8 +2123,10 @@ function doPost(e) {
 
       function getStatusBadgeClass(status) {
         const s = String(status || '').trim().toLowerCase();
-        if (!s || s.includes('còn') || s === 'có') return 'badge-st-con';
-        if (s.includes('tạm vắng')) return 'badge-st-tamvang';
+        if (s.includes('còn') || s === 'có') return 'badge-st-con';
+        if (s.includes('vắng')) return 'badge-st-tamvang';
+        if (s.includes('bán nhà')) return 'badge-st-bannha';
+        if (s.includes('nước ngoài')) return 'badge-st-nuocngoai';
         if (s.includes('mất') || s.includes('chết')) return 'badge-st-mat';
         return 'badge-st-chuyendi';
       }
@@ -2116,36 +2141,32 @@ function doPost(e) {
       function renderCategoryPills() {
         const grid = document.getElementById('categoryPillGrid');
         if (!grid) return;
-        const total = state.records.length;
-        const baseCats = [
-          { name: 'Thường trú', dot: '#2563EB', bg: '#EFF6FF', color: '#1E40AF' },
-          { name: 'Tạm trú', dot: '#7C3AED', bg: '#F5F3FF', color: '#5B21B6' },
-          { name: 'Người cao tuổi', dot: '#EA580C', bg: '#FFF7ED', color: '#9A3412' },
-          { name: 'Hộ nghèo', dot: '#DC2626', bg: '#FEF2F2', color: '#991B1B' },
-          { name: 'Hộ cận nghèo', dot: '#D97706', bg: '#FFFBEB', color: '#92400E' },
-          { name: 'Trẻ em', dot: '#DB2777', bg: '#FDF2F8', color: '#9D174D' }
+        const list = state.records;
+        const total = list.length;
+
+        const cHoRo = list.filter(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ rõ').length;
+        const cHoKoRo = list.filter(r => String(r['Phân loại'] || '').trim().toLowerCase() === 'hộ không rõ').length;
+        const cConO = list.filter(r => isActiveHere(r['Còn ở'])).length;
+        const cVang = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('vắng')).length;
+        const cBanNha = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('bán nhà')).length;
+        const cNuocNgoai = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('nước ngoài')).length;
+        const cChet = list.filter(r => String(r['Còn ở'] || '').trim().toLowerCase().includes('chết')).length;
+
+        const items = [
+          { name: 'Hộ rõ', count: cHoRo, filterType: 'cat', val: 'Hộ rõ', dot: '#059669', bg: '#ECFDF5', color: '#065F46' },
+          { name: 'Hộ không rõ', count: cHoKoRo, filterType: 'cat', val: 'Hộ không rõ', dot: '#DC2626', bg: '#FEF2F2', color: '#991B1B' },
+          { name: 'Còn ở', count: cConO, filterType: 'st', val: 'Còn ở', dot: '#10B981', bg: '#F0FDF4', color: '#047857' },
+          { name: 'Vắng mặt', count: cVang, filterType: 'st', val: 'Vắng mặt', dot: '#D97706', bg: '#FFFBEB', color: '#92400E' },
+          { name: 'Bán nhà', count: cBanNha, filterType: 'st', val: 'Bán nhà', dot: '#7C3AED', bg: '#F5F3FF', color: '#5B21B6' },
+          { name: 'Nước ngoài', count: cNuocNgoai, filterType: 'st', val: 'Nước ngoài', dot: '#2563EB', bg: '#EFF6FF', color: '#1E40AF' },
+          { name: 'Chết', count: cChet, filterType: 'st', val: 'Chết', dot: '#475569', bg: '#F1F5F9', color: '#334155' }
         ];
 
-        const counts = new Map();
-        state.records.forEach(r => {
-          const raw = String(r['Phân loại'] || '').trim();
-          if (!raw) return;
-          counts.set(raw, (counts.get(raw) || 0) + 1);
-        });
-
-        const items = baseCats.map(b => {
-          let cnt = 0;
-          counts.forEach((v, k) => {
-            if (k.toLowerCase() === b.name.toLowerCase()) cnt += v;
-          });
-          return { ...b, count: cnt };
-        });
-
         grid.innerHTML = items.map(it => {
-          const pct = total ? Math.round((it.count * 100) / total) : 0;
-          return `<button type="button" class="cat-pill" data-filter-cat="${escapeHtml(it.name)}" style="background:${it.bg}; border-color:${it.dot}33;">
+          const pct = total ? ((it.count * 100) / total).toFixed(1) : '0.0';
+          return `<button type="button" class="cat-pill" data-filter-type="${it.filterType}" data-filter-val="${escapeHtml(it.val)}" style="background:${it.bg}; border-color:${it.dot}44;">
             <div class="cat-pill-top">
-              <span class="cat-pill-count" style="color:${it.color};">${it.count}</span>
+              <span class="cat-pill-count" style="color:${it.color};">${it.count.toLocaleString('vi-VN')}</span>
               <span class="cat-pill-dot" style="background:${it.dot};"></span>
             </div>
             <div class="cat-pill-name">${escapeHtml(it.name)}</div>
@@ -2395,7 +2416,11 @@ function doPost(e) {
         // Summary table
         const tbody = document.getElementById('summaryByToBody');
         tbody.innerHTML = '';
-        const sortedTos = Array.from(toMap.keys()).sort();
+        const sortedTos = Array.from(toMap.keys()).sort((a, b) => {
+          const na = parseInt(a, 10), nb = parseInt(b, 10);
+          if (!isNaN(na) && !isNaN(nb)) return na - nb;
+          return a.localeCompare(b, 'vi');
+        });
         if (sortedTos.length === 0) {
           tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Chưa có dữ liệu thống kê</td></tr>';
         } else {
@@ -2918,24 +2943,31 @@ function doPost(e) {
 
         // Clickable category pills filter residents directly
         document.getElementById('categoryPillGrid').addEventListener('click', e => {
-          const pill = e.target.closest('[data-filter-cat]');
+          const pill = e.target.closest('[data-filter-val]');
           if (!pill) return;
-          const cat = pill.dataset.filterCat;
-          const sel = document.getElementById('filterCategory');
-          let exists = false;
-          for (let i = 0; i < sel.options.length; i++) {
-            if (sel.options[i].value.toLowerCase() === cat.toLowerCase()) {
-              sel.value = sel.options[i].value;
-              exists = true;
-              break;
+          const fType = pill.dataset.filterType;
+          const fVal = pill.dataset.filterVal;
+          document.getElementById('filterCategory').value = '';
+          document.getElementById('filterStatus').value = '';
+          if (fType === 'st') {
+            document.getElementById('filterStatus').value = fVal;
+          } else {
+            const sel = document.getElementById('filterCategory');
+            let exists = false;
+            for (let i = 0; i < sel.options.length; i++) {
+              if (sel.options[i].value.toLowerCase() === fVal.toLowerCase()) {
+                sel.value = sel.options[i].value;
+                exists = true;
+                break;
+              }
             }
-          }
-          if (!exists) {
-            const opt = document.createElement('option');
-            opt.value = cat;
-            opt.textContent = cat;
-            sel.appendChild(opt);
-            sel.value = cat;
+            if (!exists) {
+              const opt = document.createElement('option');
+              opt.value = fVal;
+              opt.textContent = fVal;
+              sel.appendChild(opt);
+              sel.value = fVal;
+            }
           }
           state.page = 1;
           applyFilters();
