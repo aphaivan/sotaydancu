@@ -249,6 +249,33 @@
     }
     .menu-toggle:hover { background: var(--surface-alt); }
 
+    /* Live Real-time Clock (Top Left) */
+    .live-clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-clock svg { color: var(--primary); flex-shrink: 0; }
+    .live-clock-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .live-clock-time { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    .live-clock-date { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .live-clock { padding: 4px 8px; gap: 5px; border-radius: 9px; }
+      .live-clock svg { display: none; }
+      .live-clock-time { font-size: 0.78rem; }
+      .live-clock-date { font-size: 0.64rem; }
+      .live-clock-weekday { display: none; }
+    }
+
     .global-search {
       position: relative;
       width: 100%;
@@ -1050,6 +1077,16 @@
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
+          <div class="live-clock" id="liveClock" aria-label="Ngày giờ hiện tại" aria-live="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <div class="live-clock-text">
+              <span class="live-clock-time" id="liveClockTime">--:--:--</span>
+              <span class="live-clock-date"><span class="live-clock-weekday" id="liveClockWeekday"></span><span id="liveClockDate">--/--/----</span></span>
+            </div>
+          </div>
           <div class="global-search">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
@@ -2825,8 +2862,23 @@ function doPost(e) {
       // Wire events
       document.addEventListener('DOMContentLoaded', () => {
         $('gasCodeBox').textContent = GAS_SCRIPT;
-        const now = new Date();
-        $('todayPill').textContent = `Ngày ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+        const WEEKDAYS_VI = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        function updateLiveClock() {
+          const d = new Date();
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          const ss = String(d.getSeconds()).padStart(2, '0');
+          const dd = String(d.getDate()).padStart(2, '0');
+          const mo = String(d.getMonth() + 1).padStart(2, '0');
+          const yyyy = d.getFullYear();
+          const dateStr = `${dd}/${mo}/${yyyy}`;
+          $('liveClockTime').textContent = `${hh}:${mm}:${ss}`;
+          $('liveClockWeekday').textContent = `${WEEKDAYS_VI[d.getDay()]}, `;
+          $('liveClockDate').textContent = dateStr;
+          $('todayPill').textContent = `Ngày ${dateStr}`;
+        }
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
 
         document.querySelectorAll('.tab-btn, .mobile-nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
         $('btnOpenSidebar').addEventListener('click', openSidebar);
