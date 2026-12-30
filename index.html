@@ -1120,6 +1120,38 @@
     .mini-bar-fill.health {
       background: #0284C7;
     }
+    /* Streamlined, calmer spacing & layout */
+    .header-inner { padding: 10px 16px; }
+    .brand-icon { width: 34px; height: 34px; border-radius: 8px; }
+    .brand-title { font-size: 1.02rem; }
+    .brand-sub { font-size: 0.76rem; }
+    .container { padding: 12px 14px 28px; }
+    .nav-tabs { margin-bottom: 14px; gap: 2px; }
+    .tab-btn { padding: 9px 13px; font-size: 0.88rem; }
+    .kpi-grid { gap: 10px; margin-bottom: 14px; }
+    .kpi-card { padding: 12px 14px; box-shadow: none; }
+    .kpi-card:hover { transform: none; box-shadow: var(--shadow-sm); }
+    .kpi-value { font-size: 1.4rem; }
+    .kpi-label { font-size: 0.76rem; }
+    .kpi-sub { font-size: 0.74rem; }
+    .card { box-shadow: none; border-radius: 10px; }
+    .card-header { padding: 12px 14px; }
+    .card-title { font-size: 0.96rem; }
+    .card-body { padding: 12px 14px; }
+    .toolbar { padding: 12px 14px; gap: 10px; }
+    .chart-container { height: 230px; }
+    .charts-grid { gap: 12px; }
+    .cat-pill-grid { gap: 8px; }
+    .cat-pill { padding: 9px 11px; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+    .cat-pill-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .cat-pill-top { justify-content: flex-start; gap: 6px; }
+    .cat-pill-count { font-size: 1.15rem; }
+    .cat-pill-name { font-size: 0.8rem; }
+    .cat-pill-pct { font-size: 0.72rem; }
+    .cat-pill:hover { transform: none; }
+    th, td { padding: 9px 10px; font-size: 0.86rem; }
+    .resident-card { padding: 11px 12px; }
+    .resident-meta { font-size: 0.82rem; gap: 4px 10px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -1136,7 +1168,7 @@
         </div>
         <div>
           <h1 class="brand-title">Quản Lý Dân Cư — Ấp Hải Vân</h1>
-          <p class="brand-sub">CSDL Google Sheets • Triển khai tĩnh GitHub Pages</p>
+          <p class="brand-sub">CSDL dùng chung • Ấp Hải Vân</p>
         </div>
       </div>
       <div class="header-actions">
@@ -1165,44 +1197,10 @@
       </div>
     </div>
 
-    <!-- KPI Cards (Color-coded) -->
-    <section class="kpi-grid" aria-label="Thống kê nhanh">
-      <div class="kpi-card kpi-blue">
-        <div class="kpi-label">Tổng nhân khẩu</div>
-        <div class="kpi-value" id="kpiTotal">0</div>
-        <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
-      </div>
-      <div class="kpi-card kpi-indigo">
-        <div class="kpi-label">Số hộ gia đình</div>
-        <div class="kpi-value" id="kpiHouseholds">0</div>
-        <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
-      </div>
-      <div class="kpi-card kpi-green">
-        <div class="kpi-label">Còn ở địa phương</div>
-        <div class="kpi-value" id="kpiActive">0</div>
-        <div class="kpi-sub" id="kpiActivePct">0% nhân khẩu</div>
-      </div>
-      <div class="kpi-card kpi-amber">
-        <div class="kpi-label">Vắng / Chuyển đi</div>
-        <div class="kpi-value" id="kpiLeft">0</div>
-        <div class="kpi-sub" id="kpiLeftSub">0% nhân khẩu</div>
-      </div>
-      <div class="kpi-card kpi-teal">
-        <div class="kpi-label">Có BHYT</div>
-        <div class="kpi-value" id="kpiBhyt">0</div>
-        <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
-      </div>
-      <div class="kpi-card kpi-sky">
-        <div class="kpi-label">Đã khám sức khỏe</div>
-        <div class="kpi-value" id="kpiHealth">0</div>
-        <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
-      </div>
-    </section>
-
     <!-- Tabs -->
     <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="stats">
-        Tổng quan (Dashboard)
+        Tổng quan
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="residents">
         Danh sách dân cư
@@ -1350,11 +1348,46 @@
 
     <!-- Tab Tổng quan (Dashboard) -->
     <section id="tab-stats" class="tab-panel active" role="tabpanel">
+    <!-- KPI Cards (Color-coded) -->
+    <section class="kpi-grid" aria-label="Thống kê nhanh">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-label">Tổng nhân khẩu</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
+      </div>
+      <div class="kpi-card kpi-indigo">
+        <div class="kpi-label">Số hộ gia đình</div>
+        <div class="kpi-value" id="kpiHouseholds">0</div>
+        <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-label">Còn ở địa phương</div>
+        <div class="kpi-value" id="kpiActive">0</div>
+        <div class="kpi-sub" id="kpiActivePct">0% nhân khẩu</div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-label">Vắng / Chuyển đi</div>
+        <div class="kpi-value" id="kpiLeft">0</div>
+        <div class="kpi-sub" id="kpiLeftSub">0% nhân khẩu</div>
+      </div>
+      <div class="kpi-card kpi-teal">
+        <div class="kpi-label">Có BHYT</div>
+        <div class="kpi-value" id="kpiBhyt">0</div>
+        <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
+      </div>
+      <div class="kpi-card kpi-sky">
+        <div class="kpi-label">Đã khám sức khỏe</div>
+        <div class="kpi-value" id="kpiHealth">0</div>
+        <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
+      </div>
+    </section>
+
+
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Phân loại dân cư theo màu sắc</h2>
-            <div class="cell-sub">Bấm vào từng nhóm để lọc nhanh trong Danh sách dân cư</div>
+            <h2 class="card-title">Phân loại nhanh</h2>
+            <div class="cell-sub">Chạm vào nhóm để lọc ngay</div>
           </div>
           <div class="quick-actions-row no-print">
             <button type="button" class="btn btn-accent btn-sm" id="btnDashAdd">+ Thêm nhân khẩu</button>
@@ -2164,13 +2197,15 @@ function doPost(e) {
 
         grid.innerHTML = items.map(it => {
           const pct = total ? ((it.count * 100) / total).toFixed(1) : '0.0';
-          return `<button type="button" class="cat-pill" data-filter-type="${it.filterType}" data-filter-val="${escapeHtml(it.val)}" style="background:${it.bg}; border-color:${it.dot}44;">
-            <div class="cat-pill-top">
-              <span class="cat-pill-count" style="color:${it.color};">${it.count.toLocaleString('vi-VN')}</span>
-              <span class="cat-pill-dot" style="background:${it.dot};"></span>
+          return `<button type="button" class="cat-pill" data-filter-type="${it.filterType}" data-filter-val="${escapeHtml(it.val)}" style="background:${it.bg}; border-color:${it.dot}33;">
+            <div class="cat-pill-left">
+              <div class="cat-pill-top">
+                <span class="cat-pill-dot" style="background:${it.dot};"></span>
+                <span class="cat-pill-name">${escapeHtml(it.name)}</span>
+              </div>
+              <div class="cat-pill-pct">${pct}% nhân khẩu</div>
             </div>
-            <div class="cat-pill-name">${escapeHtml(it.name)}</div>
-            <div class="cat-pill-pct">${pct}% tổng nhân khẩu</div>
+            <span class="cat-pill-count" style="color:${it.color};">${it.count.toLocaleString('vi-VN')}</span>
           </button>`;
         }).join('');
       }
