@@ -456,10 +456,12 @@
       overflow: hidden;
     }
     .modal.modal-sm { max-width: 440px; }
-    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+    .modal-header { flex-shrink: 0; padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .modal-title { margin: 0; font-size: 1.04rem; font-weight: 700; color: var(--primary); }
-    .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
-    .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .modal-body { padding: 18px; overflow-y: auto; flex: 1 1 auto; min-height: 0; -webkit-overflow-scrolling: touch; }
+    .modal-footer { flex-shrink: 0; padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    body.modal-open { overflow: hidden; }
 
     /* Forms & Details */
     .form-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
@@ -1675,8 +1677,9 @@ function doPost(e) {
       }
 
       // Modals & CRUD
-      const openModal = id => $(id).classList.add('open');
-      const closeModal = id => $(id).classList.remove('open');
+      const syncBodyScroll = () => document.body.classList.toggle('modal-open', Boolean(document.querySelector('.modal-backdrop.open')));
+      const openModal = id => { $(id).classList.add('open'); syncBodyScroll(); };
+      const closeModal = id => { $(id).classList.remove('open'); syncBodyScroll(); };
       const clearErr = () => ['err_name', 'err_cccd', 'err_phone'].forEach(i => $(i).textContent = '');
 
       function openAddModal(prefill) {
@@ -1691,7 +1694,7 @@ function doPost(e) {
           if (prefill.chuHo) $('f_head').value = prefill.chuHo;
           if (prefill.to) $('f_to').value = prefill.to;
         }
-        openModal('residentModal');
+        const mb = $('residentModal').querySelector('.modal-body'); if (mb) mb.scrollTop = 0; openModal('residentModal');
         setTimeout(() => $('f_name').focus(), 40);
       }
 
@@ -1710,7 +1713,7 @@ function doPost(e) {
           f_category: 'Phân loại', f_bhyt: 'BHYT', f_health: 'Khám sức khỏe'
         };
         Object.entries(map).forEach(([elId, col]) => { $(elId).value = r[col] || ''; });
-        openModal('residentModal');
+        const mb = $('residentModal').querySelector('.modal-body'); if (mb) mb.scrollTop = 0; openModal('residentModal');
       }
 
       function openDetailModal(id) {
@@ -2009,8 +2012,8 @@ function doPost(e) {
           fetchFromSheet();
         });
 
-        document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); });
+        document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) { bd.classList.remove('open'); syncBodyScroll(); } }));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); syncBodyScroll(); } });
 
         // Init: ?gas= > localStorage > DEFAULT_GAS_URL
         const paramGas = (new URLSearchParams(location.search).get('gas') || '').trim();
