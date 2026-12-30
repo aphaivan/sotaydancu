@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Lý Dân Cư — Ấp Hải Vân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1E3A5F;
+      --primary-hover: #152A45;
+      --primary-soft: #EBF1F8;
+      --accent: #0F766E;
+      --accent-hover: #0B5C56;
+      --accent-soft: #E6F4F2;
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #1F2937;
+      --text-muted: #64748B;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --warning: #B45309;
+      --warning-soft: #FFFBEB;
+      --success: #047857;
+      --success-soft: #ECFDF5;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FBBF24;
+    }
+
+    .conn-badge.connected .conn-dot {
+      background: #34D399;
+    }
+
+    .conn-badge.error .conn-dot {
+      background: #F87171;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #F8FAFC;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background: #991B1B;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
+
+    .btn-icon {
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #BFDBFE;
+    }
+
+    .btn-icon.del:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #FECACA;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Notice Banner */
+    .notice-banner {
+      background: var(--warning-soft);
+      border: 1px solid #FDE68A;
+      color: #78350F;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .notice-banner.hidden {
+      display: none;
+    }
+
+    .notice-banner-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1 1 260px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Card / Toolbar */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .toolbar {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 440px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .filter-row select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    /* Table (desktop) & Cards (mobile) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .table-wrap {
+        display: block;
+      }
+      .mobile-list {
+        display: none;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #F8FAFC;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: #F8FAFC;
+    }
+
+    .cell-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cell-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mobile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .resident-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: var(--surface);
+    }
+
+    .resident-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .resident-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .resident-meta span.lbl {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.76rem;
+    }
+
+    .resident-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .badge-warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-muted {
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Pagination */
+    .pagination {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Household Cards */
+    .household-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .household-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .hh-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .hh-header {
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .hh-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hh-members {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .hh-member-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .hh-member-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .charts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .chart-container {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    /* Empty & Loading States */
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 8px 0 4px;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal.modal-sm {
+      max-width: 480px;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Form Grid */
+    .form-section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 16px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-group.full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .form-group label .req {
+      color: var(--danger);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .form-group textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-error {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .form-hint {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    /* Detail Grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .detail-item {
+      padding: 8px 12px;
+      background: #F8FAFC;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .detail-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      font-size: 0.94rem;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    /* Code Block in Guide */
+    .code-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      max-height: 360px;
+      line-height: 1.5;
+      white-space: pre;
+    }
+
+    .guide-steps {
+      padding-left: 20px;
+      margin: 0 0 16px;
+    }
+
+    .guide-steps li {
+      margin-bottom: 10px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      left: 16px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      max-width: 400px;
+      width: auto;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      background: #1E293B;
+    }
+
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+    .toast.warning { background: var(--warning); }
+
+    @media print {
+      .app-header, .nav-tabs, .toolbar, .notice-banner, .pagination, .resident-card-actions, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .card {
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Quản Lý Dân Cư — Ấp Hải Vân</h1>
+          <p class="brand-sub">CSDL Google Sheets • Triển khai tĩnh GitHub Pages</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="connBadge" class="conn-badge" aria-live="polite">
+          <span class="conn-dot"></span>
+          <span id="connText">Chưa kết nối Sheet</span>
+        </span>
+        <button type="button" class="btn btn-header" id="btnRefresh" title="Tải lại dữ liệu">
+          Làm mới
+        </button>
+        <button type="button" class="btn btn-header" id="btnOpenSettings">
+          Kết nối Sheet
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="modeBanner" class="notice-banner" role="status">
+      <div class="notice-banner-text">
+        <span><strong>Chế độ cục bộ:</strong> Dữ liệu đang lưu tạm trên trình duyệt này (chưa kết nối Google Sheets). Để nhiều cán bộ dùng chung dữ liệu từ sheet <em>QUAN_LY_DAN_CU_AP_HAI_VAN</em>, hãy cấu hình Web App Apps Script.</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-outline" id="btnBannerGuide">Xem hướng dẫn</button>
+        <button type="button" class="btn btn-sm btn-accent" id="btnBannerConnect">Kết nối ngay</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Thống kê nhanh">
+      <div class="kpi-card">
+        <div class="kpi-label">Tổng nhân khẩu</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">0 nam • 0 nữ</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Số hộ gia đình</div>
+        <div class="kpi-value" id="kpiHouseholds">0</div>
+        <div class="kpi-sub" id="kpiAvgHH">TB 0 người/hộ</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Còn ở địa phương</div>
+        <div class="kpi-value" id="kpiActive">0</div>
+        <div class="kpi-sub" id="kpiLeftSub">0 đã chuyển đi</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Có BHYT</div>
+        <div class="kpi-value" id="kpiBhyt">0</div>
+        <div class="kpi-sub" id="kpiBhytPct">0% nhân khẩu</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Khám sức khỏe</div>
+        <div class="kpi-value" id="kpiHealth">0</div>
+        <div class="kpi-sub" id="kpiHealthPct">0% nhân khẩu</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="residents">
+        Danh sách dân cư
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="households">
+        Quản lý theo hộ
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="stats">
+        Thống kê &amp; Báo cáo
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="guide">
+        Cài đặt Google Sheets &amp; GitHub
+      </button>
+    </nav>
+
+    <!-- Tab 1: Danh sách dân cư -->
+    <section id="tab-residents" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="searchInput" style="position:absolute;left:-9999px;">Tìm kiếm nhân khẩu</label>
+              <input type="search" id="searchInput" placeholder="Tìm theo họ tên, CCCD, SĐT, chủ hộ, STT hộ...">
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-outline btn-sm" id="btnImportCsv">Nhập CSV</button>
+              <input type="file" id="csvFileInput" accept=".csv" style="display:none;">
+              <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Xuất CSV</button>
+              <button type="button" class="btn btn-accent" id="btnAddResident">+ Thêm nhân khẩu</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <div>
+              <label for="filterTo" style="position:absolute;left:-9999px;">Lọc theo tổ</label>
+              <select id="filterTo"><option value="">Tất cả Tổ</option></select>
+            </div>
+            <div>
+              <label for="filterGender" style="position:absolute;left:-9999px;">Lọc giới tính</label>
+              <select id="filterGender">
+                <option value="">Tất cả giới tính</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterStatus" style="position:absolute;left:-9999px;">Lọc còn ở</label>
+              <select id="filterStatus">
+                <option value="">Tất cả cư trú</option>
+                <option value="Còn ở">Còn ở</option>
+                <option value="Chuyển đi">Đã chuyển đi / Vắng</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterBhyt" style="position:absolute;left:-9999px;">Lọc BHYT</label>
+              <select id="filterBhyt">
+                <option value="">Tất cả BHYT</option>
+                <option value="Có">Có BHYT</option>
+                <option value="Chưa">Chưa có BHYT</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterCategory" style="position:absolute;left:-9999px;">Lọc phân loại</label>
+              <select id="filterCategory"><option value="">Tất cả phân loại</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="loadingBox" class="empty-state" style="display:none;">
+          <div class="spinner"></div>
+          <p>Đang tải dữ liệu từ Google Sheets...</p>
+        </div>
+
+        <div id="errorBox" class="empty-state" style="display:none;">
+          <h3 style="color:var(--danger);">Không thể tải dữ liệu</h3>
+          <p id="errorBoxMsg"></p>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRetry">Thử lại</button>
+        </div>
+
+        <div id="emptyBox" class="empty-state" style="display:none;">
+          <h3>Chưa có dữ liệu nhân khẩu</h3>
+          <p>Google Sheet <em>Danh sách chia hộ</em> hiện chưa có dòng dữ liệu nào. Bạn có thể thêm nhân khẩu mới, nhập từ file CSV, hoặc nạp dữ liệu giả lập để trải nghiệm giao diện.</p>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-accent" id="btnEmptyAdd">+ Thêm nhân khẩu đầu tiên</button>
+            <button type="button" class="btn btn-outline" id="btnLoadDemo">Nạp 6 dòng dữ liệu giả lập</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="desktopTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Họ và tên / CCCD</th>
+                <th>Ngày sinh / GT</th>
+                <th>Hộ gia đình / Tổ</th>
+                <th>SĐT</th>
+                <th>Còn ở / Phân loại</th>
+                <th>BHYT / KSK</th>
+                <th style="text-align:right;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-list" id="mobileList"></div>
+
+        <div class="pagination" id="paginationBar">
+          <span id="pageInfo">Hiển thị 0 kết quả</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPrevPage">Trước</button>
+            <span id="pageNumber">1 / 1</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btnNextPage">Sau</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Quản lý theo hộ -->
+    <section id="tab-households" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <h2 class="card-title">Danh sách hộ gia đình</h2>
+          <div class="search-box" style="max-width:340px;">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="hhSearch" style="position:absolute;left:-9999px;">Tìm hộ gia đình</label>
+            <input type="search" id="hhSearch" placeholder="Tìm tên chủ hộ, STT hộ, tổ...">
+          </div>
+        </div>
+      </div>
+      <div id="householdContainer" class="household-grid"></div>
+      <div id="householdEmpty" class="card empty-state" style="display:none;">
+        <h3>Không tìm thấy hộ gia đình</h3>
+        <p>Hãy thêm nhân khẩu và điền cột <strong>STT hộ</strong> hoặc <strong>Họ và tên chủ hộ</strong> để tự động gom nhóm theo hộ.</p>
+      </div>
+    </section>
+
+    <!-- Tab 3: Thống kê & Báo cáo -->
+    <section id="tab-stats" class="tab-panel" role="tabpanel">
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Phân bố nhân khẩu theo Tổ</h2>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="chartByTo"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tỷ lệ BHYT &amp; Khám sức khỏe</h2>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="chartHealth"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Phân bố theo nhóm tuổi</h2>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="chartAge"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tổng hợp theo Tổ</h2>
+            <button type="button" class="btn btn-outline btn-sm no-print" id="btnPrintReport">In báo cáo</button>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tổ</th>
+                    <th>Số hộ</th>
+                    <th>Nhân khẩu</th>
+                    <th>Còn ở</th>
+                    <th>Có BHYT</th>
+                    <th>Đã KSK</th>
+                  </tr>
+                </thead>
+                <tbody id="summaryByToBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Hướng dẫn triển khai -->
+    <section id="tab-guide" class="tab-panel" role="tabpanel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <h2 class="card-title">Bước 1 — Gắn mã Google Apps Script vào Google Sheets</h2>
+          <a href="https://docs.google.com/spreadsheets/d/15oRVGim4gKpd4P6KAhobH2bwfsRYYEwLgeA748gHhQw/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Mở Google Sheet gốc</a>
+        </div>
+        <div class="card-body">
+          <ol class="guide-steps">
+            <li>Mở Google Sheet <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong> (tab <strong>Danh sách chia hộ</strong>, đúng 20 cột từ A đến T).</li>
+            <li>Chọn menu <strong>Tiện ích mở rộng (Extensions)</strong> → <strong>Apps Script</strong>.</li>
+            <li>Xóa toàn bộ mã cũ trong <code>Code.gs</code>, bấm nút <strong>Sao chép mã Code.gs</strong> bên dưới và dán vào.</li>
+            <li>Nếu muốn bảo vệ quyền ghi/đọc, đổi dòng <code>API_KEY</code> trong mã thành mật khẩu riêng của bạn (để trống nếu chưa cần).</li>
+            <li>Bấm <strong>Triển khai (Deploy)</strong> → <strong>Tùy chọn triển khai mới (New deployment)</strong> → chọn loại <strong>Ứng dụng web (Web app)</strong>.</li>
+            <li>Phần <em>Thực thi dưới dạng</em>: chọn <strong>Tôi (Me)</strong>. Phần <em>Người có quyền truy cập</em>: chọn <strong>Bất kỳ ai (Anyone)</strong> (khuyến nghị đặt <code>API_KEY</code> để chặn người ngoài xem dữ liệu cá nhân).</li>
+            <li>Bấm <strong>Triển khai</strong>, cấp quyền, rồi sao chép URL dạng <code>https://script.google.com/macros/s/.../exec</code>.</li>
+            <li>Quay lại trang web này → bấm nút <strong>Kết nối Sheet</strong> trên thanh đầu trang → dán URL (và mã <code>API_KEY</code> nếu có) → bấm <strong>Lưu &amp; Tải dữ liệu</strong>.</li>
+          </ol>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+            <strong>Nội dung file <code>Code.gs</code></strong>
+            <button type="button" class="btn btn-accent btn-sm" id="btnCopyGas">Sao chép mã Code.gs</button>
+          </div>
+          <div class="code-box" id="gasCodeBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Bước 2 — Đưa trang web lên GitHub Pages</h2>
+        </div>
+        <div class="card-body">
+          <ol class="guide-steps">
+            <li>Đăng nhập GitHub, tạo một repository mới (ví dụ: <code>quan-ly-dan-cu-hai-van</code>), nên chọn <strong>Private</strong> hoặc lưu ý tuyệt đối <strong>không ghi URL Apps Script hay mật khẩu trực tiếp vào file HTML</strong>.</li>
+            <li>Đổi tên file web này thành <code>index.html</code> rồi tải lên (<strong>Add file → Upload files</strong>) và bấm <strong>Commit changes</strong>.</li>
+            <li>Vào <strong>Settings</strong> → <strong>Pages</strong> → mục <em>Branch</em> chọn <strong>main</strong>, thư mục <strong>/(root)</strong> → bấm <strong>Save</strong>.</li>
+            <li>Sau 1–2 phút, GitHub sẽ cấp đường dẫn web. Mở trang trên điện thoại hoặc máy tính của cán bộ, vào <strong>Kết nối Sheet</strong> để nhập URL Apps Script và mã truy cập.</li>
+          </ol>
+          <p class="form-hint" style="margin:0;">
+            <strong>Lưu ý bảo mật dữ liệu công dân:</strong> File HTML đưa lên GitHub hoàn toàn <em>không chứa dữ liệu thật</em> và <em>không chứa mật khẩu</em>. Mọi dữ liệu cá nhân (CCCD, SĐT, địa chỉ) chỉ nằm trong Google Sheet riêng của bạn và truyền qua HTTPS.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Thêm / Sửa nhân khẩu -->
+  <div id="residentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="residentModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="residentModalTitle">Thêm nhân khẩu mới</h2>
+        <button type="button" class="btn-icon" id="btnCloseResidentModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="residentForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="editRowKey">
+
+          <div class="form-section-title">1. Thông tin cá nhân</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="f_stt">STT</label>
+              <input type="text" id="f_stt" placeholder="Tự động nếu để trống">
+            </div>
+            <div class="form-group">
+              <label for="f_name">Họ và tên <span class="req">*</span></label>
+              <input type="text" id="f_name" required placeholder="Nguyễn Văn A">
+              <div class="form-error" id="err_name"></div>
+            </div>
+            <div class="form-group">
+              <label for="f_dob">Ngày sinh</label>
+              <input type="text" id="f_dob" placeholder="DD/MM/YYYY (VD: 15/08/1985)">
+              <div class="form-hint">Nhập DD/MM/YYYY hoặc chỉ năm sinh (VD: 1985)</div>
+            </div>
+            <div class="form-group">
+              <label for="f_gender">Giới tính</label>
+              <select id="f_gender">
+                <option value="">-- Chọn --</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f_cccd">Số ĐDCN/ CCCD/ CMND</label>
+              <input type="text" id="f_cccd" inputmode="numeric" placeholder="12 chữ số (hoặc 9 số CMND)">
+              <div class="form-error" id="err_cccd"></div>
+            </div>
+            <div class="form-group">
+              <label for="f_phone">SĐT</label>
+              <input type="tel" id="f_phone" inputmode="tel" placeholder="VD: 0901234567">
+              <div class="form-error" id="err_phone"></div>
+            </div>
+          </div>
+
+          <div class="form-section-title">2. Thông tin hộ gia đình &amp; cư trú</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="f_head">Họ và tên chủ hộ</label>
+              <input type="text" id="f_head" placeholder="Họ tên chủ hộ">
+            </div>
+            <div class="form-group">
+              <label for="f_hst">HST (Quan hệ với chủ hộ / Mã hộ)</label>
+              <input type="text" id="f_hst" placeholder="VD: Chủ hộ, Vợ, Con...">
+            </div>
+            <div class="form-group">
+              <label for="f_hh_stt">STT hộ</label>
+              <input type="text" id="f_hh_stt" placeholder="VD: H001 hoặc 1">
+            </div>
+            <div class="form-group">
+              <label for="f_to">Tổ</label>
+              <input type="text" id="f_to" placeholder="VD: Tổ 1">
+            </div>
+            <div class="form-group full">
+              <label for="f_perm_addr">Nơi thường trú</label>
+              <input type="text" id="f_perm_addr" placeholder="Ấp Hải Vân, ...">
+            </div>
+            <div class="form-group full">
+              <label for="f_curr_addr">Nơi ở hiện tại</label>
+              <input type="text" id="f_curr_addr" placeholder="Nếu giống thường trú có thể ghi lại">
+            </div>
+            <div class="form-group">
+              <label for="f_father">Họ tên cha</label>
+              <input type="text" id="f_father">
+            </div>
+            <div class="form-group">
+              <label for="f_mother">Họ tên mẹ</label>
+              <input type="text" id="f_mother">
+            </div>
+          </div>
+
+          <div class="form-section-title">3. Theo dõi quản lý, BHYT &amp; sức khỏe</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="f_active">Còn ở</label>
+              <select id="f_active">
+                <option value="Còn ở">Còn ở</option>
+                <option value="Tạm vắng">Tạm vắng</option>
+                <option value="Chuyển đi">Chuyển đi</option>
+                <option value="Đã mất">Đã mất</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f_category">Phân loại</label>
+              <input type="text" id="f_category" list="categorySuggestions" placeholder="VD: Thường trú, Tạm trú, Hộ nghèo...">
+              <datalist id="categorySuggestions">
+                <option value="Thường trú"></option>
+                <option value="Tạm trú"></option>
+                <option value="Người cao tuổi"></option>
+                <option value="Hộ nghèo"></option>
+                <option value="Hộ cận nghèo"></option>
+                <option value="Trẻ em"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="f_bhyt">BHYT</label>
+              <input type="text" id="f_bhyt" list="bhytSuggestions" placeholder="VD: Có / Chưa / Mã thẻ">
+              <datalist id="bhytSuggestions">
+                <option value="Có"></option>
+                <option value="Chưa"></option>
+                <option value="Hết hạn"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="f_health">Khám sức khỏe</label>
+              <input type="text" id="f_health" list="healthSuggestions" placeholder="VD: Đã khám / Chưa khám / Ngày khám">
+              <datalist id="healthSuggestions">
+                <option value="Đã khám"></option>
+                <option value="Chưa khám"></option>
+              </datalist>
+            </div>
+            <div class="form-group full">
+              <label for="f_note">Ghi chú</label>
+              <textarea id="f_note" placeholder="Thông tin lưu ý..."></textarea>
+            </div>
+            <div class="form-group full">
+              <label for="f_extra">Ghi nhận thêm</label>
+              <textarea id="f_extra" placeholder="Ghi nhận bổ sung từ các đợt rà soát..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelResident">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveResident">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Xem chi tiết -->
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailModalTitle">Chi tiết nhân khẩu</h2>
+        <button type="button" class="btn-icon" id="btnCloseDetailModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnDetailEdit">Chỉnh sửa</button>
+        <button type="button" class="btn btn-primary" id="btnDetailOk">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Xác nhận xóa -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="deleteModalTitle" style="color:var(--danger);">Xác nhận xóa nhân khẩu</h2>
+        <button type="button" class="btn-icon" id="btnCloseDeleteModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;">Bạn có chắc chắn muốn xóa hồ sơ của <strong id="deleteTargetName"></strong>? Thao tác này sẽ xóa dòng tương ứng khỏi danh sách (và khỏi Google Sheets nếu đang kết nối).</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnCancelDelete">Hủy</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDelete">Xóa hồ sơ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Cài đặt kết nối Google Sheets -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="settingsModalTitle">Kết nối Google Sheets</h2>
+        <button type="button" class="btn-icon" id="btnCloseSettingsModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="settingsForm">
+        <div class="modal-body">
+          <p class="form-hint" style="margin-top:0;">Thông tin kết nối chỉ lưu trên trình duyệt của thiết bị này, không đưa lên mã nguồn GitHub.</p>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="cfgGasUrl">URL Google Apps Script Web App</label>
+            <input type="url" id="cfgGasUrl" placeholder="https://script.google.com/macros/s/.../exec">
+            <div class="form-hint">Xem tab <strong>Cài đặt Google Sheets &amp; GitHub</strong> để lấy mã và cách triển khai.</div>
+          </div>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="cfgApiKey">Mã bảo mật API_KEY (tùy chọn)</label>
+            <input type="password" id="cfgApiKey" placeholder="Nhập nếu bạn đã đặt API_KEY trong Code.gs" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label>Bảng tính mục tiêu</label>
+            <div style="font-size:0.86rem; color:var(--text-muted); padding:8px 10px; background:#F8FAFC; border:1px solid var(--border); border-radius:6px;">
+              <strong>QUAN_LY_DAN_CU_AP_HAI_VAN</strong><br>
+              Tab: <code>Danh sách chia hộ</code> (20 cột A–T)
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn btn-outline btn-sm" id="btnDisconnectSheet">Ngắt kết nối</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" id="btnCancelSettings">Đóng</button>
+            <button type="submit" class="btn btn-accent">Lưu &amp; Tải dữ liệu</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SHEET_NAME = 'Danh sách chia hộ';
+      const STORAGE_CFG = 'ql_dancu_haivan_cfg_v1';
+      const STORAGE_DATA = 'ql_dancu_haivan_local_v1';
+      const PAGE_SIZE = 15;
+
+      const COLUMNS = [
+        'STT',
+        'Họ và tên',
+        'Ngày sinh',
+        'Giới tính',
+        'Số ĐDCN/ CCCD/ CMND',
+        'SĐT',
+        'Họ và tên chủ hộ',
+        'HST',
+        'STT hộ',
+        'Tổ',
+        'Nơi thường trú',
+        'Nơi ở hiện tại',
+        'Họ tên cha',
+        'Họ tên mẹ',
+        'Còn ở',
+        'Ghi chú',
+        'Ghi nhận thêm',
+        'Phân loại',
+        'BHYT',
+        'Khám sức khỏe'
+      ];
+
+      const GAS_SCRIPT = `// Dán toàn bộ mã này vào Google Sheets -> Tiện ích mở rộng -> Apps Script
+// Đặt API_KEY riêng để bảo vệ dữ liệu (để '' nếu không dùng).
+const SHEET_NAME = 'Danh sách chia hộ';
+const API_KEY = '';
+
+const HEADERS = [
+  'STT', 'Họ và tên', 'Ngày sinh', 'Giới tính', 'Số ĐDCN/ CCCD/ CMND',
+  'SĐT', 'Họ và tên chủ hộ', 'HST', 'STT hộ', 'Tổ',
+  'Nơi thường trú', 'Nơi ở hiện tại', 'Họ tên cha', 'Họ tên mẹ',
+  'Còn ở', 'Ghi chú', 'Ghi nhận thêm', 'Phân loại', 'BHYT', 'Khám sức khỏe'
+];
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.getSheets()[0];
+  }
+  return sh;
+}
+
+function checkKey(provided) {
+  if (!API_KEY) return true;
+  return String(provided || '') === String(API_KEY);
+}
+
+function doGet(e) {
+  try {
+    const key = e && e.parameter ? e.parameter.key : '';
+    if (!checkKey(key)) {
+      return jsonResponse({ ok: false, error: 'Sai mã bảo mật API_KEY' });
+    }
+    const sh = getSheet();
+    const lastRow = sh.getLastRow();
+    if (lastRow < 2) {
+      return jsonResponse({ ok: true, records: [] });
+    }
+    const values = sh.getRange(2, 1, lastRow - 1, HEADERS.length).getDisplayValues();
+    const records = [];
+    values.forEach((row, idx) => {
+      const hasData = row.some(cell => String(cell).trim() !== '');
+      if (!hasData) return;
+      const obj = { _rowIndex: idx + 2 };
+      HEADERS.forEach((h, cIdx) => {
+        obj[h] = row[cIdx] !== undefined ? String(row[cIdx]) : '';
+      });
+      records.push(obj);
+    });
+    return jsonResponse({ ok: true, records: records });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const body = JSON.parse(e.postData.contents || '{}');
+    if (!checkKey(body.key)) {
+      return jsonResponse({ ok: false, error: 'Sai mã bảo mật API_KEY' });
+    }
+    const action = body.action;
+    const sh = getSheet();
+
+    if (action === 'create') {
+      const rec = body.record || {};
+      const row = HEADERS.map(h => rec[h] !== undefined ? String(rec[h]) : '');
+      if (!row[0]) row[0] = String(Math.max(1, sh.getLastRow()));
+      sh.appendRow(row);
+      return jsonResponse({ ok: true, rowIndex: sh.getLastRow() });
+    }
+
+    if (action === 'update') {
+      const rowIndex = Number(body.rowIndex);
+      if (!rowIndex || rowIndex < 2 || rowIndex > sh.getLastRow()) {
+        return jsonResponse({ ok: false, error: 'Không tìm thấy dòng cần cập nhật' });
+      }
+      const rec = body.record || {};
+      const row = HEADERS.map(h => rec[h] !== undefined ? String(rec[h]) : '');
+      sh.getRange(rowIndex, 1, 1, HEADERS.length).setValues([row]);
+      return jsonResponse({ ok: true });
+    }
+
+    if (action === 'delete') {
+      const rowIndex = Number(body.rowIndex);
+      if (!rowIndex || rowIndex < 2 || rowIndex > sh.getLastRow()) {
+        return jsonResponse({ ok: false, error: 'Không tìm thấy dòng cần xóa' });
+      }
+      sh.deleteRow(rowIndex);
+      return jsonResponse({ ok: true });
+    }
+
+    return jsonResponse({ ok: false, error: 'Hành động không hợp lệ: ' + action });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+      // State
+      const state = {
+        records: [],
+        filtered: [],
+        page: 1,
+        mode: 'local', // 'local' | 'sheet'
+        cfg: { url: '', key: '' },
+        deleteTargetId: null,
+        detailTargetId: null,
+        charts: {}
+      };
+
+      // Safe localStorage helpers
+      function readStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {
+          // ignore quota/sandbox errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, type = '') {
+        const box = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast ' + type;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 3600);
+      }
+
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function setBadge(status, text) {
+        const b = document.getElementById('connBadge');
+        b.classList.remove('connected', 'error');
+        if (status) b.classList.add(status);
+        document.getElementById('connText').textContent = text;
+      }
+
+      // Normalize record helpers
+      function isBhytYes(v) {
+        const s = String(v || '').trim().toLowerCase();
+        if (!s || s === 'chưa' || s === 'không' || s === 'hết hạn' || s === '0') return false;
+        return true;
+      }
+
+      function isHealthYes(v) {
+        const s = String(v || '').trim().toLowerCase();
+        if (!s || s.includes('chưa') || s === 'không' || s === '0') return false;
+        return true;
+      }
+
+      function isActiveHere(v) {
+        const s = String(v || '').trim().toLowerCase();
+        if (!s) return true;
+        return s.includes('còn') || s === 'có';
+      }
+
+      function extractBirthYear(dob) {
+        const s = String(dob || '').trim();
+        const m = s.match(/(\d{4})/);
+        if (m) {
+          const y = parseInt(m[1], 10);
+          if (y >= 1900 && y <= new Date().getFullYear()) return y;
+        }
+        return null;
+      }
+
+      // Data Loading
+      function loadLocalData() {
+        state.mode = 'local';
+        const saved = readStorage(STORAGE_DATA, []);
+        state.records = Array.isArray(saved) ? saved : [];
+        document.getElementById('modeBanner').classList.remove('hidden');
+        setBadge('', 'Chế độ cục bộ');
+        hideStates();
+        refreshAll();
+      }
+
+      function saveLocalData() {
+        writeStorage(STORAGE_DATA, state.records);
+      }
+
+      function hideStates() {
+        document.getElementById('loadingBox').style.display = 'none';
+        document.getElementById('errorBox').style.display = 'none';
+        document.getElementById('emptyBox').style.display = 'none';
+      }
+
+      async function fetchFromSheet() {
+        if (!state.cfg.url) {
+          loadLocalData();
+          return;
+        }
+        hideStates();
+        document.getElementById('loadingBox').style.display = 'block';
+        document.getElementById('desktopTableWrap').style.display = 'none';
+        document.getElementById('mobileList').style.display = 'none';
+        setBadge('', 'Đang đồng bộ...');
+
+        try {
+          const sep = state.cfg.url.includes('?') ? '&' : '?';
+          const url = state.cfg.url + sep + 'key=' + encodeURIComponent(state.cfg.key || '') + '&t=' + Date.now();
+          const res = await fetch(url, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Lỗi không xác định từ Apps Script');
+
+          state.mode = 'sheet';
+          state.records = (data.records || []).map(r => ({
+            ...r,
+            _id: 'row_' + r._rowIndex
+          }));
+          document.getElementById('modeBanner').classList.add('hidden');
+          setBadge('connected', 'Đã kết nối Sheet');
+          hideStates();
+          refreshAll();
+          showToast('Đã tải ' + state.records.length + ' nhân khẩu từ Google Sheets', 'success');
+        } catch (err) {
+          setBadge('error', 'Lỗi kết nối');
+          hideStates();
+          document.getElementById('errorBox').style.display = 'block';
+          document.getElementById('errorBoxMsg').textContent = 'Chi tiết: ' + err.message + '. Kiểm tra lại URL Web App, mã API_KEY và quyền truy cập "Bất kỳ ai".';
+          showToast('Không thể kết nối Google Sheets', 'error');
+        }
+      }
+
+      async function postToSheet(payload) {
+        const res = await fetch(state.cfg.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, key: state.cfg.key || '' })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Thao tác thất bại trên Google Sheets');
+        return data;
+      }
+
+      // Filtering & Rendering
+      function populateFilterOptions() {
+        const toSet = new Set();
+        const catSet = new Set();
+        state.records.forEach(r => {
+          const t = String(r['Tổ'] || '').trim();
+          const c = String(r['Phân loại'] || '').trim();
+          if (t) toSet.add(t);
+          if (c) catSet.add(c);
+        });
+
+        const toSel = document.getElementById('filterTo');
+        const oldTo = toSel.value;
+        toSel.innerHTML = '<option value="">Tất cả Tổ</option>';
+        Array.from(toSet).sort().forEach(t => {
+          const o = document.createElement('option');
+          o.value = t;
+          o.textContent = t;
+          toSel.appendChild(o);
+        });
+        toSel.value = oldTo;
+
+        const catSel = document.getElementById('filterCategory');
+        const oldCat = catSel.value;
+        catSel.innerHTML = '<option value="">Tất cả phân loại</option>';
+        Array.from(catSet).sort().forEach(c => {
+          const o = document.createElement('option');
+          o.value = c;
+          o.textContent = c;
+          catSel.appendChild(o);
+        });
+        catSel.value = oldCat;
+      }
+
+      function applyFilters() {
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        const fTo = document.getElementById('filterTo').value;
+        const fGen = document.getElementById('filterGender').value;
+        const fSt = document.getElementById('filterStatus').value;
+        const fBhyt = document.getElementById('filterBhyt').value;
+        const fCat = document.getElementById('filterCategory').value;
+
+        state.filtered = state.records.filter(r => {
+          if (q) {
+            const hay = [
+              r['Họ và tên'], r['Số ĐDCN/ CCCD/ CMND'], r['SĐT'],
+              r['Họ và tên chủ hộ'], r['STT hộ'], r['Tổ'], r['Nơi ở hiện tại']
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          if (fTo && String(r['Tổ'] || '').trim() !== fTo) return false;
+          if (fGen && String(r['Giới tính'] || '').trim() !== fGen) return false;
+          if (fSt === 'Còn ở' && !isActiveHere(r['Còn ở'])) return false;
+          if (fSt === 'Chuyển đi' && isActiveHere(r['Còn ở'])) return false;
+          if (fBhyt === 'Có' && !isBhytYes(r['BHYT'])) return false;
+          if (fBhyt === 'Chưa' && isBhytYes(r['BHYT'])) return false;
+          if (fCat && String(r['Phân loại'] || '').trim() !== fCat) return false;
+          return true;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+        renderResidents();
+      }
+
+      function renderKPIs() {
+        const list = state.records;
+        const total = list.length;
+        const male = list.filter(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nam').length;
+        const female = list.filter(r => String(r['Giới tính'] || '').trim().toLowerCase() === 'nữ').length;
+        const hhKeys = new Set();
+        list.forEach(r => {
+          const k = String(r['STT hộ'] || '').trim() || String(r['Họ và tên chủ hộ'] || '').trim();
+          if (k) hhKeys.add(k.toLowerCase());
+        });
+        const hhCount = hhKeys.size;
+        const active = list.filter(r => isActiveHere(r['Còn ở'])).length;
+        const left = total - active;
+        const bhyt = list.filter(r => isBhytYes(r['BHYT'])).length;
+        const health = list.filter(r => isHealthYes(r['Khám sức khỏe'])).length;
+
+        document.getElementById('kpiTotal').textContent = total.toLocaleString('vi-VN');
+        document.getElementById('kpiTotalSub').textContent = `${male} nam • ${female} nữ`;
+        document.getElementById('kpiHouseholds').textContent = hhCount.toLocaleString('vi-VN');
+        document.getElementById('kpiAvgHH').textContent = hhCount ? `TB ${(total / hhCount).toFixed(1)} người/hộ` : 'Chưa có mã hộ';
+        document.getElementById('kpiActive').textContent = active.toLocaleString('vi-VN');
+        document.getElementById('kpiLeftSub').textContent = `${left} vắng / chuyển đi`;
+        document.getElementById('kpiBhyt').textContent = bhyt.toLocaleString('vi-VN');
+        document.getElementById('kpiBhytPct').textContent = total ? `${Math.round(bhyt * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
+        document.getElementById('kpiHealth').textContent = health.toLocaleString('vi-VN');
+        document.getElementById('kpiHealthPct').textContent = total ? `${Math.round(health * 100 / total)}% nhân khẩu` : '0% nhân khẩu';
+      }
+
+      function renderResidents() {
+        const tbody = document.getElementById('tableBody');
+        const mobileList = document.getElementById('mobileList');
+        const emptyBox = document.getElementById('emptyBox');
+        const deskWrap = document.getElementById('desktopTableWrap');
+
+        tbody.innerHTML = '';
+        mobileList.innerHTML = '';
+
+        if (state.records.length === 0) {
+          emptyBox.style.display = 'block';
+          deskWrap.style.display = '';
+          mobileList.style.display = '';
+          document.getElementById('pageInfo').textContent = '0 kết quả';
+          document.getElementById('pageNumber').textContent = '1 / 1';
+          document.getElementById('btnPrevPage').disabled = true;
+          document.getElementById('btnNextPage').disabled = true;
+          return;
+        }
+
+        emptyBox.style.display = 'none';
+        deskWrap.style.display = '';
+        mobileList.style.display = '';
+
+        const total = state.filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        const start = (state.page - 1) * PAGE_SIZE;
+        const slice = state.filtered.slice(start, start + PAGE_SIZE);
+
+        if (slice.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">Không tìm thấy nhân khẩu phù hợp với bộ lọc hiện tại.</td></tr>';
+          mobileList.innerHTML = '<div class="empty-state" style="padding:24px;"><p>Không tìm thấy nhân khẩu phù hợp.</p></div>';
+        } else {
+          slice.forEach((r, idx) => {
+            const active = isActiveHere(r['Còn ở']);
+            const bhyt = isBhytYes(r['BHYT']);
+            const health = isHealthYes(r['Khám sức khỏe']);
+            const sttShow = r['STT'] || (start + idx + 1);
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${escapeHtml(sttShow)}</td>
+              <td>
+                <div class="cell-name">${escapeHtml(r['Họ và tên'] || '—')}</div>
+                <div class="cell-sub">${escapeHtml(r['Số ĐDCN/ CCCD/ CMND'] || 'Chưa có CCCD')}</div>
+              </td>
+              <td>
+                <div>${escapeHtml(r['Ngày sinh'] || '—')}</div>
+                <div class="cell-sub">${escapeHtml(r['Giới tính'] || '—')}</div>
+              </td>
+              <td>
+                <div>${escapeHtml(r['Họ và tên chủ hộ'] || '—')}</div>
+                <div class="cell-sub">Hộ: ${escapeHtml(r['STT hộ'] || '—')} • ${escapeHtml(r['Tổ'] || '—')}</div>
+              </td>
+              <td>${escapeHtml(r['SĐT'] || '—')}</td>
+              <td>
+                <span class="badge ${active ? 'badge-ok' : 'badge-muted'}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
+                ${r['Phân loại'] ? `<div style="margin-top:4px;"><span class="badge badge-primary">${escapeHtml(r['Phân loại'])}</span></div>` : ''}
+              </td>
+              <td>
+                <span class="badge ${bhyt ? 'badge-accent' : 'badge-warn'}">${bhyt ? 'Có BHYT' : 'Chưa BHYT'}</span>
+                <div style="margin-top:4px;"><span class="badge ${health ? 'badge-ok' : 'badge-muted'}">${health ? 'Đã KSK' : 'Chưa KSK'}</span></div>
+              </td>
+              <td style="text-align:right; white-space:nowrap;">
+                <button type="button" class="btn-icon" data-action="view" data-id="${escapeHtml(r._id)}" title="Xem chi tiết">Xem</button>
+                <button type="button" class="btn-icon" data-action="edit" data-id="${escapeHtml(r._id)}" title="Chỉnh sửa">Sửa</button>
+                <button type="button" class="btn-icon del" data-action="delete" data-id="${escapeHtml(r._id)}" title="Xóa">Xóa</button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+
+            const card = document.createElement('div');
+            card.className = 'resident-card';
+            card.innerHTML = `
+              <div class="resident-card-top">
+                <div>
+                  <div class="cell-name">${escapeHtml(r['Họ và tên'] || '—')}</div>
+                  <div class="cell-sub">STT ${escapeHtml(sttShow)} • ${escapeHtml(r['Số ĐDCN/ CCCD/ CMND'] || 'Chưa có CCCD')}</div>
+                </div>
+                <span class="badge ${active ? 'badge-ok' : 'badge-muted'}">${escapeHtml(r['Còn ở'] || 'Còn ở')}</span>
+              </div>
+              <div class="resident-meta">
+                <div><span class="lbl">Ngày sinh / GT</span>${escapeHtml(r['Ngày sinh'] || '—')} (${escapeHtml(r['Giới tính'] || '—')})</div>
+                <div><span class="lbl">SĐT</span>${escapeHtml(r['SĐT'] || '—')}</div>
+                <div><span class="lbl">Chủ hộ</span>${escapeHtml(r['Họ và tên chủ hộ'] || '—')}</div>
+                <div><span class="lbl">STT hộ / Tổ</span>${escapeHtml(r['STT hộ'] || '—')} • ${escapeHtml(r['Tổ'] || '—')}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                <span class="badge ${bhyt ? 'badge-accent' : 'badge-warn'}">${bhyt ? 'Có BHYT' : 'Chưa BHYT'}</span>
+                <span class="badge ${health ? 'badge-ok' : 'badge-muted'}">${health ? 'Đã KSK' : 'Chưa KSK'}</span>
+                ${r['Phân loại'] ? `<span class="badge badge-primary">${escapeHtml(r['Phân loại'])}</span>` : ''}
+              </div>
+              <div class="resident-card-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${escapeHtml(r._id)}">Chi tiết</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${escapeHtml(r._id)}">Sửa</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#FECACA;" data-action="delete" data-id="${escapeHtml(r._id)}">Xóa</button>
+              </div>
+            `;
+            mobileList.appendChild(card);
+          });
+        }
+
+        const from = total ? start + 1 : 0;
+        const to = Math.min(start + PAGE_SIZE, total);
+        document.getElementById('pageInfo').textContent = `Hiển thị ${from}–${to} / ${total} nhân khẩu`;
+        document.getElementById('pageNumber').textContent = `${state.page} / ${totalPages}`;
+        document.getElementById('btnPrevPage').disabled = state.page <= 1;
+        document.getElementById('btnNextPage').disabled = state.page >= totalPages;
+      }
+
+      function renderHouseholds() {
+        const container = document.getElementById('householdContainer');
+        const empty = document.getElementById('householdEmpty');
+        const q = document.getElementById('hhSearch').value.trim().toLowerCase();
+
+        const groups = new Map();
+        state.records.forEach(r => {
+          const sttHo = String(r['STT hộ'] || '').trim();
+          const chuHo = String(r['Họ và tên chủ hộ'] || '').trim();
+          const key = (sttHo || chuHo || 'Chưa phân hộ').toLowerCase();
+          if (!groups.has(key)) {
+            groups.set(key, {
+              sttHo: sttHo || 'Chưa rõ',
+              chuHo: chuHo || 'Chưa ghi tên chủ hộ',
+              to: r['Tổ'] || 'Chưa rõ',
+              addr: r['Nơi thường trú'] || r['Nơi ở hiện tại'] || '',
+              members: []
+            });
+          }
+          groups.get(key).members.push(r);
+        });
+
+        const arr = Array.from(groups.values()).filter(g => {
+          if (!q) return true;
+          return [g.sttHo, g.chuHo, g.to, g.addr].join(' ').toLowerCase().includes(q);
+        });
+
+        container.innerHTML = '';
+        if (arr.length === 0) {
+          empty.style.display = 'block';
+          return;
+        }
+        empty.style.display = 'none';
+
+        arr.forEach(g => {
+          const card = document.createElement('div');
+          card.className = 'hh-card';
+          const memberRows = g.members.map(m => `
+            <li class="hh-member-item">
+              <div>
+                <strong>${escapeHtml(m['Họ và tên'] || '—')}</strong>
+                <div class="cell-sub">${escapeHtml(m['HST'] || 'Thành viên')} • ${escapeHtml(m['Ngày sinh'] || '—')} • ${escapeHtml(m['Giới tính'] || '—')}</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-action="view" data-id="${escapeHtml(m._id)}">Xem</button>
+            </li>
+          `).join('');
+
+          card.innerHTML = `
+            <div class="hh-header">
+              <div>
+                <h3 class="hh-title">Hộ ${escapeHtml(g.sttHo)} — ${escapeHtml(g.chuHo)}</h3>
+                <div class="cell-sub">${escapeHtml(g.to)} ${g.addr ? '• ' + escapeHtml(g.addr) : ''}</div>
+              </div>
+              <span class="badge badge-primary">${g.members.length} người</span>
+            </div>
+            <ul class="hh-members">${memberRows}</ul>
+            <div style="padding:10px 16px; background:#F8FAFC; border-top:1px solid var(--border); display:flex; justify-content:flex-end;">
+              <button type="button" class="btn btn-outline btn-sm" data-add-hh-stt="${escapeHtml(g.sttHo === 'Chưa rõ' ? '' : g.sttHo)}" data-add-hh-head="${escapeHtml(g.chuHo === 'Chưa ghi tên chủ hộ' ? '' : g.chuHo)}" data-add-hh-to="${escapeHtml(g.to === 'Chưa rõ' ? '' : g.to)}">+ Thêm thành viên</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderStats() {
+        const list = state.records;
+        const toMap = new Map();
+        const ageBins = { '0–17': 0, '18–35': 0, '36–59': 0, '60+': 0, 'Chưa rõ': 0 };
+        const nowYear = new Date().getFullYear();
+        let bhytYes = 0, healthYes = 0;
+
+        list.forEach(r => {
+          const to = String(r['Tổ'] || '').trim() || 'Chưa phân tổ';
+          if (!toMap.has(to)) {
+            toMap.set(to, { hh: new Set(), total: 0, active: 0, bhyt: 0, health: 0 });
+          }
+          const st = toMap.get(to);
+          st.total++;
+          const hk = String(r['STT hộ'] || '').trim() || String(r['Họ và tên chủ hộ'] || '').trim();
+          if (hk) st.hh.add(hk.toLowerCase());
+          if (isActiveHere(r['Còn ở'])) st.active++;
+          if (isBhytYes(r['BHYT'])) { st.bhyt++; bhytYes++; }
+          if (isHealthYes(r['Khám sức khỏe'])) { st.health++; healthYes++; }
+
+          const y = extractBirthYear(r['Ngày sinh']);
+          if (!y) ageBins['Chưa rõ']++;
+          else {
+            const age = nowYear - y;
+            if (age < 18) ageBins['0–17']++;
+            else if (age <= 35) ageBins['18–35']++;
+            else if (age <= 59) ageBins['36–59']++;
+            else ageBins['60+']++;
+          }
+        });
+
+        // Summary table
+        const tbody = document.getElementById('summaryByToBody');
+        tbody.innerHTML = '';
+        const sortedTos = Array.from(toMap.keys()).sort();
+        if (sortedTos.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--text-muted);">Chưa có dữ liệu thống kê</td></tr>';
+        } else {
+          sortedTos.forEach(t => {
+            const d = toMap.get(t);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${escapeHtml(t)}</strong></td>
+              <td>${d.hh.size}</td>
+              <td>${d.total}</td>
+              <td>${d.active}</td>
+              <td>${d.bhyt}</td>
+              <td>${d.health}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        if (typeof Chart === 'undefined') return;
+
+        // Destroy old charts
+        Object.keys(state.charts).forEach(k => {
+          if (state.charts[k]) state.charts[k].destroy();
+        });
+
+        const toCtx = document.getElementById('chartByTo').getContext('2d');
+        state.charts.to = new Chart(toCtx, {
+          type: 'bar',
+          data: {
+            labels: sortedTos.length ? sortedTos : ['Chưa có'],
+            datasets: [{
+              label: 'Nhân khẩu',
+              data: sortedTos.length ? sortedTos.map(t => toMap.get(t).total) : [0],
+              backgroundColor: '#1E3A5F',
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+          }
+        });
+
+        const hCtx = document.getElementById('chartHealth').getContext('2d');
+        state.charts.health = new Chart(hCtx, {
+          type: 'bar',
+          data: {
+            labels: ['BHYT', 'Khám sức khỏe'],
+            datasets: [
+              { label: 'Đã có / Đã khám', data: [bhytYes, healthYes], backgroundColor: '#0F766E', borderRadius: 6 },
+              { label: 'Chưa có / Chưa khám', data: [Math.max(0, list.length - bhytYes), Math.max(0, list.length - healthYes)], backgroundColor: '#CBD5E1', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } }
+          }
+        });
+
+        const aCtx = document.getElementById('chartAge').getContext('2d');
+        state.charts.age = new Chart(aCtx, {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(ageBins),
+            datasets: [{
+              data: Object.values(ageBins),
+              backgroundColor: ['#38BDF8', '#1E3A5F', '#0F766E', '#B45309', '#94A3B8']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+          }
+        });
+      }
+
+      function refreshAll() {
+        populateFilterOptions();
+        renderKPIs();
+        applyFilters();
+        renderHouseholds();
+        renderStats();
+      }
+
+      // Modals
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      function clearFormErrors() {
+        ['err_name', 'err_cccd', 'err_phone'].forEach(id => {
+          document.getElementById(id).textContent = '';
+        });
+      }
+
+      function openAddModal(prefill) {
+        clearFormErrors();
+        document.getElementById('residentForm').reset();
+        document.getElementById('editRowKey').value = '';
+        document.getElementById('residentModalTitle').textContent = 'Thêm nhân khẩu mới';
+        document.getElementById('f_active').value = 'Còn ở';
+        document.getElementById('f_stt').value = String(state.records.length + 1);
+        if (prefill) {
+          if (prefill.sttHo) document.getElementById('f_hh_stt').value = prefill.sttHo;
+          if (prefill.chuHo) document.getElementById('f_head').value = prefill.chuHo;
+          if (prefill.to) document.getElementById('f_to').value = prefill.to;
+        }
+        openModal('residentModal');
+        setTimeout(() => document.getElementById('f_name').focus(), 50);
+      }
+
+      function openEditModal(id) {
+        const r = state.records.find(x => x._id === id);
+        if (!r) return;
+        clearFormErrors();
+        document.getElementById('editRowKey').value = r._id;
+        document.getElementById('residentModalTitle').textContent = 'Chỉnh sửa nhân khẩu';
+        document.getElementById('f_stt').value = r['STT'] || '';
+        document.getElementById('f_name').value = r['Họ và tên'] || '';
+        document.getElementById('f_dob').value = r['Ngày sinh'] || '';
+        document.getElementById('f_gender').value = r['Giới tính'] || '';
+        document.getElementById('f_cccd').value = r['Số ĐDCN/ CCCD/ CMND'] || '';
+        document.getElementById('f_phone').value = r['SĐT'] || '';
+        document.getElementById('f_head').value = r['Họ và tên chủ hộ'] || '';
+        document.getElementById('f_hst').value = r['HST'] || '';
+        document.getElementById('f_hh_stt').value = r['STT hộ'] || '';
+        document.getElementById('f_to').value = r['Tổ'] || '';
+        document.getElementById('f_perm_addr').value = r['Nơi thường trú'] || '';
+        document.getElementById('f_curr_addr').value = r['Nơi ở hiện tại'] || '';
+        document.getElementById('f_father').value = r['Họ tên cha'] || '';
+        document.getElementById('f_mother').value = r['Họ tên mẹ'] || '';
+        document.getElementById('f_active').value = r['Còn ở'] || 'Còn ở';
+        document.getElementById('f_note').value = r['Ghi chú'] || '';
+        document.getElementById('f_extra').value = r['Ghi nhận thêm'] || '';
+        document.getElementById('f_category').value = r['Phân loại'] || '';
+        document.getElementById('f_bhyt').value = r['BHYT'] || '';
+        document.getElementById('f_health').value = r['Khám sức khỏe'] || '';
+        openModal('residentModal');
+      }
+
+      function openDetailModal(id) {
+        const r = state.records.find(x => x._id === id);
+        if (!r) return;
+        state.detailTargetId = id;
+        const body = document.getElementById('detailBody');
+        body.innerHTML = '<div class="detail-grid">' + COLUMNS.map(col => {
+          const isWide = col.includes('Nơi') || col.includes('Ghi');
+          return `<div class="detail-item ${isWide ? 'full' : ''}">
+            <div class="detail-lbl">${escapeHtml(col)}</div>
+            <div class="detail-val">${escapeHtml(r[col] || '—')}</div>
+          </div>`;
+        }).join('') + '</div>';
+        openModal('detailModal');
+      }
+
+      function openDeleteModal(id) {
+        const r = state.records.find(x => x._id === id);
+        if (!r) return;
+        state.deleteTargetId = id;
+        document.getElementById('deleteTargetName').textContent = r['Họ và tên'] || 'hồ sơ này';
+        openModal('deleteModal');
+      }
+
+      // Form Submit
+      async function handleResidentSubmit(e) {
+        e.preventDefault();
+        clearFormErrors();
+
+        const name = document.getElementById('f_name').value.trim();
+        const cccd = document.getElementById('f_cccd').value.trim().replace(/\s+/g, '');
+        const phone = document.getElementById('f_phone').value.trim().replace(/\s+/g, '');
+
+        let valid = true;
+        if (!name) {
+          document.getElementById('err_name').textContent = 'Vui lòng nhập họ và tên.';
+          valid = false;
+        }
+        if (cccd && !/^\d{9}(\d{3})?$/.test(cccd)) {
+          document.getElementById('err_cccd').textContent = 'CCCD/CMND chỉ gồm 9 hoặc 12 chữ số.';
+          valid = false;
+        }
+        if (phone && !/^\d{9,11}$/.test(phone)) {
+          document.getElementById('err_phone').textContent = 'SĐT chỉ gồm 9 đến 11 chữ số.';
+          valid = false;
+        }
+        if (!valid) return;
+
+        const record = {
+          'STT': document.getElementById('f_stt').value.trim(),
+          'Họ và tên': name,
+          'Ngày sinh': document.getElementById('f_dob').value.trim(),
+          'Giới tính': document.getElementById('f_gender').value,
+          'Số ĐDCN/ CCCD/ CMND': cccd,
+          'SĐT': phone,
+          'Họ và tên chủ hộ': document.getElementById('f_head').value.trim(),
+          'HST': document.getElementById('f_hst').value.trim(),
+          'STT hộ': document.getElementById('f_hh_stt').value.trim(),
+          'Tổ': document.getElementById('f_to').value.trim(),
+          'Nơi thường trú': document.getElementById('f_perm_addr').value.trim(),
+          'Nơi ở hiện tại': document.getElementById('f_curr_addr').value.trim(),
+          'Họ tên cha': document.getElementById('f_father').value.trim(),
+          'Họ tên mẹ': document.getElementById('f_mother').value.trim(),
+          'Còn ở': document.getElementById('f_active').value,
+          'Ghi chú': document.getElementById('f_note').value.trim(),
+          'Ghi nhận thêm': document.getElementById('f_extra').value.trim(),
+          'Phân loại': document.getElementById('f_category').value.trim(),
+          'BHYT': document.getElementById('f_bhyt').value.trim(),
+          'Khám sức khỏe': document.getElementById('f_health').value.trim()
+        };
+
+        const editId = document.getElementById('editRowKey').value;
+        const saveBtn = document.getElementById('btnSaveResident');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Đang lưu...';
+
+        try {
+          if (state.mode === 'sheet') {
+            if (editId) {
+              const target = state.records.find(x => x._id === editId);
+              await postToSheet({ action: 'update', rowIndex: target._rowIndex, record });
+              showToast('Đã cập nhật lên Google Sheets', 'success');
+            } else {
+              await postToSheet({ action: 'create', record });
+              showToast('Đã thêm nhân khẩu vào Google Sheets', 'success');
+            }
+            closeModal('residentModal');
+            await fetchFromSheet();
+          } else {
+            if (editId) {
+              const idx = state.records.findIndex(x => x._id === editId);
+              if (idx !== -1) state.records[idx] = { ...record, _id: editId };
+              showToast('Đã cập nhật hồ sơ (cục bộ)', 'success');
+            } else {
+              state.records.push({ ...record, _id: uid() });
+              showToast('Đã thêm nhân khẩu (cục bộ)', 'success');
+            }
+            saveLocalData();
+            closeModal('residentModal');
+            refreshAll();
+          }
+        } catch (err) {
+          showToast('Lỗi khi lưu: ' + err.message, 'error');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Lưu thông tin';
+        }
+      }
+
+      async function confirmDelete() {
+        const id = state.deleteTargetId;
+        const target = state.records.find(x => x._id === id);
+        if (!target) return;
+
+        const btn = document.getElementById('btnConfirmDelete');
+        btn.disabled = true;
+        btn.textContent = 'Đang xóa...';
+
+        try {
+          if (state.mode === 'sheet') {
+            await postToSheet({ action: 'delete', rowIndex: target._rowIndex });
+            closeModal('deleteModal');
+            showToast('Đã xóa khỏi Google Sheets', 'success');
+            await fetchFromSheet();
+          } else {
+            state.records = state.records.filter(x => x._id !== id);
+            saveLocalData();
+            closeModal('deleteModal');
+            refreshAll();
+            showToast('Đã xóa hồ sơ (cục bộ)', 'success');
+          }
+        } catch (err) {
+          showToast('Lỗi khi xóa: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Xóa hồ sơ';
+        }
+      }
+
+      // CSV Export & Import
+      function csvEscape(v) {
+        const s = String(v == null ? '' : v);
+        if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function exportCsv() {
+        if (state.filtered.length === 0) {
+          showToast('Không có dữ liệu để xuất CSV', 'warning');
+          return;
+        }
+        const rows = [COLUMNS.map(csvEscape).join(',')];
+        state.filtered.forEach(r => {
+          rows.push(COLUMNS.map(c => csvEscape(r[c] || '')).join(','));
+        });
+        const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'quan-ly-dan-cu-ap-hai-van.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Đã xuất ' + state.filtered.length + ' dòng ra file CSV', 'success');
+      }
+
+      function parseCsvLine(line) {
+        const out = [];
+        let cur = '';
+        let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+            else inQ = !inQ;
+          } else if (ch === ',' && !inQ) {
+            out.push(cur);
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur);
+        return out;
+      }
+
+      function handleCsvImport(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const text = String(ev.target.result || '').replace(/^\uFEFF/, '');
+          const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+          if (lines.length < 2) {
+            showToast('File CSV không có dữ liệu', 'warning');
+            return;
+          }
+          const headers = parseCsvLine(lines[0]).map(h => h.trim());
+          let count = 0;
+          for (let i = 1; i < lines.length; i++) {
+            const cols = parseCsvLine(lines[i]);
+            const obj = { _id: uid() };
+            COLUMNS.forEach((c, idx) => {
+              const hIdx = headers.indexOf(c);
+              obj[c] = (hIdx !== -1 ? cols[hIdx] : cols[idx]) || '';
+            });
+            if (obj['Họ và tên'].trim()) {
+              state.records.push(obj);
+              count++;
+            }
+          }
+          if (state.mode === 'local') saveLocalData();
+          refreshAll();
+          showToast('Đã nhập ' + count + ' nhân khẩu vào chế độ xem cục bộ' + (state.mode === 'sheet' ? ' (bấm sửa/lưu để đẩy lên Sheet)' : ''), 'success');
+        };
+        reader.readAsText(file, 'UTF-8');
+        e.target.value = '';
+      }
+
+      function loadDemoRecords() {
+        const sample = [
+          {
+            _id: uid(), 'STT': '1', 'Họ và tên': 'Nguyễn Minh An (Mẫu)', 'Ngày sinh': '12/05/1978', 'Giới tính': 'Nam',
+            'Số ĐDCN/ CCCD/ CMND': '000000000001', 'SĐT': '0900000001', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)',
+            'HST': 'Chủ hộ', 'STT hộ': 'H01', 'Tổ': 'Tổ 1', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
+            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
+            'Ghi chú': 'Dữ liệu giả lập để thử giao diện', 'Ghi nhận thêm': '', 'Phân loại': 'Thường trú',
+            'BHYT': 'Có', 'Khám sức khỏe': 'Đã khám'
+          },
+          {
+            _id: uid(), 'STT': '2', 'Họ và tên': 'Trần Thị Bình (Mẫu)', 'Ngày sinh': '20/11/1982', 'Giới tính': 'Nữ',
+            'Số ĐDCN/ CCCD/ CMND': '000000000002', 'SĐT': '0900000002', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)',
+            'HST': 'Vợ', 'STT hộ': 'H01', 'Tổ': 'Tổ 1', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
+            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
+            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Thường trú', 'BHYT': 'Có', 'Khám sức khỏe': 'Chưa khám'
+          },
+          {
+            _id: uid(), 'STT': '3', 'Họ và tên': 'Nguyễn Gia Bảo (Mẫu)', 'Ngày sinh': '04/09/2012', 'Giới tính': 'Nam',
+            'Số ĐDCN/ CCCD/ CMND': '000000000003', 'SĐT': '', 'Họ và tên chủ hộ': 'Nguyễn Minh An (Mẫu)',
+            'HST': 'Con', 'STT hộ': 'H01', 'Tổ': 'Tổ 1', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
+            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': 'Nguyễn Minh An (Mẫu)', 'Họ tên mẹ': 'Trần Thị Bình (Mẫu)',
+            'Còn ở': 'Còn ở', 'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Trẻ em', 'BHYT': 'Có', 'Khám sức khỏe': 'Đã khám'
+          },
+          {
+            _id: uid(), 'STT': '4', 'Họ và tên': 'Lê Văn Cường (Mẫu)', 'Ngày sinh': '18/02/1960', 'Giới tính': 'Nam',
+            'Số ĐDCN/ CCCD/ CMND': '000000000004', 'SĐT': '0900000004', 'Họ và tên chủ hộ': 'Lê Văn Cường (Mẫu)',
+            'HST': 'Chủ hộ', 'STT hộ': 'H02', 'Tổ': 'Tổ 2', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
+            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
+            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Người cao tuổi', 'BHYT': 'Có', 'Khám sức khỏe': 'Đã khám'
+          },
+          {
+            _id: uid(), 'STT': '5', 'Họ và tên': 'Phạm Thu Dung (Mẫu)', 'Ngày sinh': '07/07/1995', 'Giới tính': 'Nữ',
+            'Số ĐDCN/ CCCD/ CMND': '000000000005', 'SĐT': '0900000005', 'Họ và tên chủ hộ': 'Phạm Thu Dung (Mẫu)',
+            'HST': 'Chủ hộ', 'STT hộ': 'H03', 'Tổ': 'Tổ 2', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
+            'Nơi ở hiện tại': 'Đi làm xa', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Tạm vắng',
+            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Thường trú', 'BHYT': 'Chưa', 'Khám sức khỏe': 'Chưa khám'
+          },
+          {
+            _id: uid(), 'STT': '6', 'Họ và tên': 'Võ Hoàng Em (Mẫu)', 'Ngày sinh': '15/03/2001', 'Giới tính': 'Nam',
+            'Số ĐDCN/ CCCD/ CMND': '000000000006', 'SĐT': '0900000006', 'Họ và tên chủ hộ': 'Võ Hoàng Em (Mẫu)',
+            'HST': 'Chủ hộ', 'STT hộ': 'H04', 'Tổ': 'Tổ 3', 'Nơi thường trú': 'Ấp Hải Vân (dữ liệu giả lập)',
+            'Nơi ở hiện tại': 'Ấp Hải Vân', 'Họ tên cha': '—', 'Họ tên mẹ': '—', 'Còn ở': 'Còn ở',
+            'Ghi chú': '', 'Ghi nhận thêm': '', 'Phân loại': 'Tạm trú', 'BHYT': 'Chưa', 'Khám sức khỏe': 'Đã khám'
+          }
+        ];
+        state.records = sample;
+        saveLocalData();
+        refreshAll();
+        showToast('Đã nạp 6 dòng dữ liệu giả lập (có thể xóa bất cứ lúc nào)', 'success');
+      }
+
+      // Tabs
+      function switchTab(name) {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === name;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'tab-' + name);
+        });
+        if (name === 'stats') {
+          setTimeout(renderStats, 30);
+        }
+      }
+
+      // Copy GAS
+      function copyGasCode() {
+        const text = GAS_SCRIPT;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Đã sao chép mã Code.gs', 'success');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Đã sao chép mã Code.gs', 'success');
+        } catch (err) {
+          showToast('Vui lòng bôi đen và sao chép thủ công', 'warning');
+        }
+        ta.remove();
+      }
+
+      // Event Listeners
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('gasCodeBox').textContent = GAS_SCRIPT;
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Banner buttons
+        document.getElementById('btnBannerGuide').addEventListener('click', () => switchTab('guide'));
+        document.getElementById('btnBannerConnect').addEventListener('click', () => openSettingsModal());
+
+        // Header buttons
+        document.getElementById('btnOpenSettings').addEventListener('click', () => openSettingsModal());
+        document.getElementById('btnRefresh').addEventListener('click', () => {
+          if (state.cfg.url) fetchFromSheet();
+          else refreshAll();
+        });
+        document.getElementById('btnRetry').addEventListener('click', fetchFromSheet);
+
+        // Filters & Search
+        ['searchInput', 'filterTo', 'filterGender', 'filterStatus', 'filterBhyt', 'filterCategory'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener(id === 'searchInput' ? 'input' : 'change', () => {
+            state.page = 1;
+            applyFilters();
+          });
+        });
+
+        document.getElementById('hhSearch').addEventListener('input', renderHouseholds);
+
+        // Pagination
+        document.getElementById('btnPrevPage').addEventListener('click', () => {
+          if (state.page > 1) { state.page--; renderResidents(); }
+        });
+        document.getElementById('btnNextPage').addEventListener('click', () => {
+          const tp = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+          if (state.page < tp) { state.page++; renderResidents(); }
+        });
+
+        // Actions
+        document.getElementById('btnAddResident').addEventListener('click', () => openAddModal());
+        document.getElementById('btnEmptyAdd').addEventListener('click', () => openAddModal());
+        document.getElementById('btnLoadDemo').addEventListener('click', loadDemoRecords);
+        document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+        document.getElementById('btnImportCsv').addEventListener('click', () => document.getElementById('csvFileInput').click());
+        document.getElementById('csvFileInput').addEventListener('change', handleCsvImport);
+        document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
+        document.getElementById('btnCopyGas').addEventListener('click', copyGasCode);
+
+        // Delegated clicks for View/Edit/Delete & Add Household member
+        document.addEventListener('click', e => {
+          const actBtn = e.target.closest('[data-action]');
+          if (actBtn) {
+            const act = actBtn.dataset.action;
+            const id = actBtn.dataset.id;
+            if (act === 'view') openDetailModal(id);
+            else if (act === 'edit') openEditModal(id);
+            else if (act === 'delete') openDeleteModal(id);
+            return;
+          }
+          const addHh = e.target.closest('[data-add-hh-stt]');
+          if (addHh) {
+            openAddModal({
+              sttHo: addHh.dataset.addHhStt,
+              chuHo: addHh.dataset.addHhHead,
+              to: addHh.dataset.addHhTo
+            });
+          }
+        });
+
+        // Resident Modal
+        document.getElementById('residentForm').addEventListener('submit', handleResidentSubmit);
+        document.getElementById('btnCloseResidentModal').addEventListener('click', () => closeModal('residentModal'));
+        document.getElementById('btnCancelResident').addEventListener('click', () => closeModal('residentModal'));
+
+        // Detail Modal
+        document.getElementById('btnCloseDetailModal').addEventListener('click', () => closeModal('detailModal'));
+        document.getElementById('btnDetailOk').addEventListener('click', () => closeModal('detailModal'));
+        document.getElementById('btnDetailEdit').addEventListener('click', () => {
+          closeModal('detailModal');
+          if (state.detailTargetId) openEditModal(state.detailTargetId);
+        });
+
+        // Delete Modal
+        document.getElementById('btnCloseDeleteModal').addEventListener('click', () => closeModal('deleteModal'));
+        document.getElementById('btnCancelDelete').addEventListener('click', () => closeModal('deleteModal'));
+        document.getElementById('btnConfirmDelete').addEventListener('click', confirmDelete);
+
+        // Settings Modal
+        function openSettingsModal() {
+          document.getElementById('cfgGasUrl').value = state.cfg.url || '';
+          document.getElementById('cfgApiKey').value = state.cfg.key || '';
+          openModal('settingsModal');
+        }
+        document.getElementById('btnCloseSettingsModal').addEventListener('click', () => closeModal('settingsModal'));
+        document.getElementById('btnCancelSettings').addEventListener('click', () => closeModal('settingsModal'));
+        document.getElementById('settingsForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const url = document.getElementById('cfgGasUrl').value.trim();
+          const key = document.getElementById('cfgApiKey').value.trim();
+          if (url && !url.startsWith('https://script.google.com/')) {
+            showToast('URL phải bắt đầu bằng https://script.google.com/', 'warning');
+            return;
+          }
+          state.cfg = { url, key };
+          writeStorage(STORAGE_CFG, state.cfg);
+          closeModal('settingsModal');
+          if (url) fetchFromSheet();
+          else loadLocalData();
+        });
+        document.getElementById('btnDisconnectSheet').addEventListener('click', () => {
+          state.cfg = { url: '', key: '' };
+          writeStorage(STORAGE_CFG, state.cfg);
+          closeModal('settingsModal');
+          loadLocalData();
+          showToast('Đã ngắt kết nối Google Sheets', '');
+        });
+
+        // Close modals on Escape or backdrop click
+        document.querySelectorAll('.modal-backdrop').forEach(bd => {
+          bd.addEventListener('click', e => {
+            if (e.target === bd) bd.classList.remove('open');
+          });
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          }
+        });
+
+        // Init
+        const savedCfg = readStorage(STORAGE_CFG, null);
+        if (savedCfg && savedCfg.url) {
+          state.cfg = savedCfg;
+          fetchFromSheet();
+        } else {
+          loadLocalData();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
