@@ -790,6 +790,7 @@
     body.role-viewer #btnLoadDemo,
     body.role-viewer #btnDetailEdit,
     body.role-viewer #btnHouseholdAddMember,
+    body.role-viewer #btnHouseholdEdit,
     body.role-viewer [data-action="edit"],
     body.role-viewer [data-action="delete"],
     body.role-viewer [data-add-hh-stt],
@@ -1641,9 +1642,86 @@
       </div>
       <div class="modal-body" id="householdModalBody"></div>
       <div class="modal-footer" style="justify-content:space-between;">
-        <button type="button" class="btn btn-outline" id="btnHouseholdAddMember">+ Thêm thành viên</button>
+        <div class="action-group">
+          <button type="button" class="btn btn-outline" id="btnHouseholdAddMember">+ Thêm thành viên</button>
+          <button type="button" class="btn btn-outline" id="btnHouseholdEdit">Sửa thông tin hộ</button>
+        </div>
         <button type="button" class="btn btn-primary" id="btnHouseholdOk">Đóng</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal: Sửa thông tin hộ (áp dụng hàng loạt cho cả hộ) -->
+  <div id="editHouseholdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editHouseholdModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="editHouseholdModalTitle">Sửa thông tin hộ</h2>
+        <button type="button" class="btn-icon" id="btnCloseEditHouseholdModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="editHouseholdForm" novalidate>
+        <div class="modal-body">
+          <div class="viewer-banner" id="ehCountHint" style="margin-bottom:14px;">Áp dụng thay đổi cho tất cả thành viên trong hộ.</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="eh_head">Họ và tên chủ hộ <span class="req">*</span></label>
+              <input type="text" id="eh_head" required>
+              <div class="form-error" id="err_eh_head"></div>
+            </div>
+            <div class="form-group">
+              <label for="eh_stt">STT hộ</label>
+              <input type="text" id="eh_stt" placeholder="Ví dụ: 415">
+            </div>
+            <div class="form-group">
+              <label for="eh_to">Tổ</label>
+              <input type="text" id="eh_to" placeholder="1–12">
+            </div>
+            <div class="form-group">
+              <label for="eh_hst">HST</label>
+              <input type="text" id="eh_hst" placeholder="Để trống nếu giữ nguyên">
+            </div>
+            <div class="form-group full">
+              <label for="eh_perm_addr">Nơi thường trú</label>
+              <input type="text" id="eh_perm_addr">
+            </div>
+            <div class="form-group full">
+              <label for="eh_curr_addr">Nơi ở hiện tại</label>
+              <input type="text" id="eh_curr_addr" placeholder="Để trống nếu giữ nguyên từng người">
+            </div>
+          </div>
+
+          <div class="form-section-title">Tùy chọn áp dụng chung (không bắt buộc)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="eh_active">Tình trạng cư trú (Còn ở)</label>
+              <select id="eh_active">
+                <option value="">-- Giữ nguyên từng người --</option>
+                <option value="Còn ở">Còn ở</option>
+                <option value="Vắng mặt">Vắng mặt</option>
+                <option value="Bán nhà">Bán nhà</option>
+                <option value="Nước ngoài">Nước ngoài</option>
+                <option value="Chết">Chết</option>
+                <option value="Chuyển đi">Chuyển đi / Khác</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eh_category">Phân loại hộ</label>
+              <input type="text" id="eh_category" list="catList" placeholder="Để trống nếu giữ nguyên">
+            </div>
+            <div class="form-group full">
+              <label for="eh_note">Ghi chú chung</label>
+              <textarea id="eh_note" placeholder="Chỉ ghi đè khi tick chọn bên dưới"></textarea>
+              <label style="display:flex; align-items:center; gap:7px; margin-top:6px; font-weight:500; font-size:0.83rem; cursor:pointer;">
+                <input type="checkbox" id="eh_apply_note" style="width:auto; min-height:auto;">
+                <span>Áp dụng ghi chú này cho toàn bộ thành viên trong hộ</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelEditHousehold">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveEditHousehold">Lưu cho cả hộ</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2571,6 +2649,121 @@ function doPost(e) {
         openModal('householdModal');
       }
 
+      function openEditHouseholdModal(key) {
+        if (isViewer() && state.mode === 'sheet') {
+          return toast('Chế độ chỉ xem, không được phép sửa thông tin hộ.', 'warning');
+        }
+        const groups = buildHouseholdGroups();
+        const g = groups.get(String(key || '').toLowerCase());
+        if (!g) return toast('Không tìm thấy thông tin hộ gia đình', 'warning');
+
+        state.activeHouseholdKey = g.key;
+        const headNorm = g.chuHo.trim().toLowerCase();
+        const rep = g.members.find(m => g.chuHo !== 'Chưa ghi tên' && String(m['Họ và tên'] || '').trim().toLowerCase() === headNorm) || g.members[0] || {};
+
+        $('err_eh_head').textContent = '';
+        $('editHouseholdModalTitle').textContent = `Sửa thông tin hộ ${g.sttHo}`;
+        $('ehCountHint').textContent = `Thay đổi sẽ được áp dụng đồng loạt cho toàn bộ ${g.members.length} thành viên trong hộ này.`;
+        $('eh_head').value = g.chuHo === 'Chưa ghi tên' ? '' : g.chuHo;
+        $('eh_stt').value = g.sttHo === 'Chưa rõ' ? '' : g.sttHo;
+        $('eh_to').value = g.to === '—' ? '' : g.to;
+        $('eh_hst').value = rep['HST'] || '';
+        $('eh_perm_addr').value = g.addr || '';
+        $('eh_curr_addr').value = g.currAddr || '';
+        $('eh_active').value = '';
+        $('eh_category').value = '';
+        $('eh_note').value = '';
+        $('eh_apply_note').checked = false;
+
+        closeModal('householdModal');
+        const mb = $('editHouseholdModal').querySelector('.modal-body');
+        if (mb) mb.scrollTop = 0;
+        openModal('editHouseholdModal');
+        setTimeout(() => $('eh_head').focus(), 40);
+      }
+
+      async function handleEditHouseholdSubmit(e) {
+        e.preventDefault();
+        if (isViewer() && state.mode === 'sheet') {
+          return toast('Chế độ chỉ xem, không được phép sửa thông tin hộ.', 'warning');
+        }
+        $('err_eh_head').textContent = '';
+        const newHead = $('eh_head').value.trim();
+        if (!newHead) {
+          $('err_eh_head').textContent = 'Vui lòng nhập họ và tên chủ hộ.';
+          return;
+        }
+        const groups = buildHouseholdGroups();
+        const g = groups.get(String(state.activeHouseholdKey || '').toLowerCase());
+        if (!g || !g.members.length) {
+          return toast('Không tìm thấy thành viên trong hộ để cập nhật.', 'error');
+        }
+
+        const newStt = $('eh_stt').value.trim();
+        const newTo = $('eh_to').value.trim();
+        const newHst = $('eh_hst').value.trim();
+        const newPerm = $('eh_perm_addr').value.trim();
+        const newCurr = $('eh_curr_addr').value.trim();
+        const newActive = $('eh_active').value;
+        const newCat = $('eh_category').value.trim();
+        const applyNote = $('eh_apply_note').checked;
+        const newNote = $('eh_note').value.trim();
+        const newKey = (newStt || newHead || 'Chưa phân hộ').toLowerCase();
+
+        const btn = $('btnSaveEditHousehold');
+        btn.disabled = true;
+        try {
+          if (state.mode === 'sheet') {
+            for (let i = 0; i < g.members.length; i++) {
+              const m = g.members[i];
+              btn.textContent = `Đang lưu ${i + 1}/${g.members.length}...`;
+              const updated = {};
+              COLUMNS.forEach(c => { updated[c] = m[c] !== undefined ? String(m[c]) : ''; });
+              updated['Họ và tên chủ hộ'] = newHead;
+              updated['STT hộ'] = newStt;
+              updated['Tổ'] = newTo;
+              if (newHst) updated['HST'] = newHst;
+              updated['Nơi thường trú'] = newPerm;
+              if (newCurr) updated['Nơi ở hiện tại'] = newCurr;
+              if (newActive) updated['Còn ở'] = newActive;
+              if (newCat) updated['Phân loại'] = newCat;
+              if (applyNote) updated['Ghi chú'] = newNote;
+              await postToSheet({ action: 'update', rowIndex: m._rowIndex, record: updated });
+            }
+            closeModal('editHouseholdModal');
+            toast(`Đã cập nhật thông tin hộ cho ${g.members.length} thành viên`, 'success');
+            await fetchFromSheet();
+            openHouseholdModal(newKey);
+          } else {
+            const memberIds = new Set(g.members.map(m => m._id));
+            state.records = state.records.map(m => {
+              if (!memberIds.has(m._id)) return m;
+              const updated = { ...m };
+              updated['Họ và tên chủ hộ'] = newHead;
+              updated['STT hộ'] = newStt;
+              updated['Tổ'] = newTo;
+              if (newHst) updated['HST'] = newHst;
+              updated['Nơi thường trú'] = newPerm;
+              if (newCurr) updated['Nơi ở hiện tại'] = newCurr;
+              if (newActive) updated['Còn ở'] = newActive;
+              if (newCat) updated['Phân loại'] = newCat;
+              if (applyNote) updated['Ghi chú'] = newNote;
+              return updated;
+            });
+            writeStorage(STORAGE_DATA, state.records);
+            closeModal('editHouseholdModal');
+            refreshAll();
+            toast(`Đã cập nhật thông tin hộ cho ${g.members.length} thành viên (cục bộ)`, 'success');
+            openHouseholdModal(newKey);
+          }
+        } catch (err) {
+          toast('Lỗi cập nhật hộ: ' + err.message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Lưu cho cả hộ';
+        }
+      }
+
       function renderHouseholds() {
         const container = $('householdContainer'), empty = $('householdEmpty'), note = $('householdCountNote');
         const q = $('hhSearch').value.trim().toLowerCase();
@@ -3119,6 +3312,11 @@ function doPost(e) {
 
         $('btnCloseHouseholdModal').addEventListener('click', () => closeModal('householdModal'));
         $('btnHouseholdOk').addEventListener('click', () => closeModal('householdModal'));
+        $('btnHouseholdEdit').addEventListener('click', () => openEditHouseholdModal(state.activeHouseholdKey));
+
+        $('editHouseholdForm').addEventListener('submit', handleEditHouseholdSubmit);
+        $('btnCloseEditHouseholdModal').addEventListener('click', () => closeModal('editHouseholdModal'));
+        $('btnCancelEditHousehold').addEventListener('click', () => closeModal('editHouseholdModal'));
 
         $('btnCloseDeleteModal').addEventListener('click', () => closeModal('deleteModal'));
         $('btnCancelDelete').addEventListener('click', () => closeModal('deleteModal'));
